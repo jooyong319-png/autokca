@@ -16,6 +16,18 @@ import styles from './Ballot.module.css';
 
 type Choice = 'a' | 'b';
 
+interface VoteReply extends Tally { myVote: Choice | null; note?: string; error?: string; wrote?: boolean }
+function validVoteReply(value: unknown): value is VoteReply {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as VoteReply;
+  return (v.myVote === null || v.myVote === 'a' || v.myVote === 'b') &&
+    Number.isSafeInteger(v.a) && v.a >= 0 && Number.isSafeInteger(v.b) && v.b >= 0 && typeof v.live === 'boolean' &&
+    (v.note === undefined || typeof v.note === 'string') &&
+    (v.error === undefined || typeof v.error === 'string') &&
+    (v.wrote === undefined || typeof v.wrote === 'boolean');
+}
+
+
 interface Props {
   question: Question;
   docNo: string;
@@ -80,15 +92,23 @@ export function Ballot({
   const [copied, setCopied] = useState(false);
   /** 서버가 기표를 거절한 이유. 잠긴 상태에서 다른 쪽을 누르면 채워진다. */
   const [denied, setDenied] = useState<string | null>(null);
+  const [feedbackError, setFeedbackError] = useState(false);
   /** 이 카드에서 방금 사유를 올렸는지. 서버 값(`server.wrote`)과 OR로 합친다 —
    *  올린 직후 다시 물어보지 않고도 기표가 잠겨야 한다. */
   const [justWrote, setJustWrote] = useState(false);
   const busy = useRef(false);
+  const attempted = useRef(false);
+  const [submission, setSubmission] = useState<'idle' | 'saving' | 'uncertain' | 'checking'>('idle');
   /** "다음 안건"이 DOM에서 자기 위치를 찾을 때 쓴다(위 `goNext` 참고) */
   const root = useRef<HTMLElement | null>(null);
+  const resultDetails = useRef<HTMLDivElement | null>(null);
+  const showResultDetails = () => {
+    resultDetails.current?.focus({ preventScroll: true });
+    resultDetails.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
-  /* 🔴 투표 여부의 진실은 **서버 쿠키**에 있다. localStorage는 첫 화면을 빠르게 그리는
-     힌트로만 쓰고, 서버 응답이 오면 그 값으로 덮는다. 둘이 어긋나면 사용자가
+  /* 🔴 투표 여부의 진실은 **서버 쿠키**에 있다. 완료 표시는 서버 응답 이후에만 그린다.
+     localStorage 기록만으로 완료를 표시하지 않는다. 둘이 어긋나면 사용자가
      "투표한 것처럼 보이는데 댓글도 못 쓰고 다시 투표도 못 하는" 상태에 갇힌다. */
   const { state: server } = useVoteState(question.id, true);
   /* 🔴 사유를 제출하면 기표가 잠긴다. 진영이 기표 쿠키에서 나오므로 번복하면
@@ -122,12 +142,7 @@ export function Ballot({
   };
 
   useEffect(() => {
-    const mine = readJSON<Record<string, Choice>>(VOTED_KEY, {})[question.id];
-    if (mine) setChoice(mine);
-  }, [question.id]);
-
-  useEffect(() => {
-    if (!server) return;
+    if (!server || !validVoteReply(server) || attempted.current) return;
     setChoice(server.myVote);
     if (server.live) setTally({ a: server.a, b: server.b, live: true });
 
@@ -141,97 +156,80 @@ export function Ballot({
     writeJSON(VOTED_KEY, voted);
   }, [question.id, server]);
 
-  const vote = useCallback(
-    async (ch: Choice) => {
-      if (busy.current) return;
-      /* 같은 쪽을 다시 누른 것 — 아무 일도 하지 않는다.
-         취소가 없으므로 "다시 눌러 해제"가 되면 안 된다. */
-      if (choice === ch) return;
-      /* 사유를 제출한 뒤에는 잠긴다 — 진영이 기표 쿠키에서 나오므로 여기서 바꾸면
-         내가 쓴 의견이 "반대편" 칼럼에 남는다(`/api/vote` 주석 참고). */
-      if (choice !== null && locked) return;
-      busy.current = true;
-      setDenied(null);
+  // Only confirmed server responses change the tally, personal record and completed stamp.
+  const applyConfirmed = useCallback((next: Tally & { myVote: Choice | null }) => {
+    setChoice(next.myVote);
+    if (next.live) setTally({ a: next.a, b: next.b, live: true });
+    const voted = readJSON<Record<string, Choice>>(VOTED_KEY, {});
+    if (next.myVote) voted[question.id] = next.myVote;
+    else {
+      delete voted[question.id];
+      delete voted[`${question.id}:counted`];
+    }
+    writeJSON(VOTED_KEY, voted);
+  }, [question.id]);
 
-      /* 실패했을 때 되돌릴 값 — 번복은 두 칸이 동시에 움직이므로 낙관적 갱신을
-         되돌리지 않으면 합계가 화면에서만 틀어진다. */
-      const prevChoice = choice;
-      const prevTally = tally;
-
-      setChoice(ch);
-      setThud(true);
-      setTimeout(() => setThud(false), 340);
-
-      /* 도장이 찍히는 촉감(6차 §2-4). 10ms — 알림이 아니라 "눌렸다"는 확인이다.
-         🔴 사파리·데스크톱에는 없는 API라 있는지 확인하고 부른다.
-         일부 브라우저는 사용자 제스처 없이 부르면 콘솔 경고를 내므로 클릭 핸들러 안에서만 쓴다. */
-      try {
-        navigator.vibrate?.(10);
-      } catch {
-        /* 진동이 막혀 있어도 투표는 되어야 한다 */
-      }
-      /* 번복이면 **옮긴다**(한 쪽 -1, 다른 쪽 +1). 신규면 더하기만.
-         합계가 늘어나면 안 된다 — 번복은 표를 만드는 것이 아니다. */
-      setTally(t => {
-        const next = { ...t };
-        if (prevChoice) next[prevChoice] = Math.max(0, next[prevChoice] - 1);
-        next[ch] = next[ch] + 1;
-        return next as Tally;
+  const checkSubmission = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    setSubmission('checking');
+    try {
+      // A fresh GET, not a pre-vote request shared by the initial state hook.
+      const res = await fetch(`/api/vote?id=${encodeURIComponent(question.id)}`, {
+        cache: 'no-store', signal: AbortSignal.timeout(12000),
       });
-
-      try {
-        const res = await fetch('/api/vote', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: question.id, choice: ch }),
-        });
-        const next = (await res.json().catch(() => null)) as
-          | (Tally & { myVote: Choice | null; error?: string; note?: string })
-          | null;
-
-        if (res.ok && next) {
-          /* 번복 직후 카피(7차 §2-6). 서버가 남은 횟수까지 넣어 준다 —
-             몇 번 남았는지는 서버 쿠키만 알고 있으므로 화면이 셀 수 없다. */
-          if (next.note) setDenied(next.note);
-          if (next.myVote) setChoice(next.myVote);
-          if (next.live) setTally({ a: next.a, b: next.b, live: true });
-          const voted = readJSON<Record<string, Choice>>(VOTED_KEY, {});
-          voted[question.id] = next.myVote ?? ch;
-          writeJSON(VOTED_KEY, voted);
-        } else if (next) {
-          /* 서버가 거절했다(사유 제출 후 번복, 집계 서버 다운 등).
-             **서버 상태가 진실이므로** 그 값으로 맞추고 이유를 보여준다. */
-          setChoice(next.myVote);
-          setTally(next.live ? { a: next.a, b: next.b, live: true } : prevTally);
-          setDenied(next.error ?? '기표를 반영하지 못했습니다.');
-          const voted = readJSON<Record<string, Choice>>(VOTED_KEY, {});
-          if (next.myVote) {
-            voted[question.id] = next.myVote;
-          } else {
-            /* 반영되지 않았으므로 힌트도 지운다 — 남겨 두면 다음 마운트에서
-               "기표한 것처럼 보이는데 다시 기표도 못 하는" 상태가 된다. */
-            delete voted[question.id];
-            delete voted[`${question.id}:counted`];
-          }
-          writeJSON(VOTED_KEY, voted);
-        } else {
-          setChoice(prevChoice);
-          setTally(prevTally);
-        }
-      } catch {
-        /* 🔴 네트워크 오류는 **성공했는지 알 수 없다.** 화면을 그대로 두고
-           다음 마운트의 GET이 쿠키 기준으로 고치게 맡긴다. 여기서 되돌리면
-           실제로는 반영된 표를 화면에서만 지우게 된다. */
-      } finally {
-        busy.current = false;
+      const next = await res.json();
+      if (res.ok && validVoteReply(next) && next.myVote !== null) {
+        applyConfirmed(next);
+        if (next.wrote) setJustWrote(true);
+        setSubmission('idle');
+        setFeedbackError(false);
+        setDenied('서버에서 기표 상태를 확인했습니다.');
+      } else {
+        // Missing cookie is not proof that a timed-out write never reached the database.
+        setSubmission('uncertain');
       }
-    },
-    [choice, locked, tally, question.id],
-  );
+    } catch {
+      setSubmission('uncertain');
+    } finally { busy.current = false; }
+  };
+
+  const vote = useCallback(async (ch: Choice) => {
+    if (busy.current || submission !== 'idle' || choice === ch || (choice !== null && locked)) return;
+    busy.current = true;
+    attempted.current = true; // Ignore a late initial GET after a submission starts.
+    setSubmission('saving');
+    setDenied(null);
+    setFeedbackError(false);
+    try {
+      const res = await fetch('/api/vote', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: question.id, choice: ch }),
+        signal: AbortSignal.timeout(12000),
+      });
+      const next: unknown = await res.json();
+      if (!validVoteReply(next) || (res.ok && next.myVote !== ch)) {
+        setSubmission('uncertain');
+        return;
+      }
+      applyConfirmed(next);
+      setSubmission('idle');
+      setFeedbackError(!res.ok);
+      setDenied(res.ok ? (next.note ?? '기표가 반영되었습니다.') : (next.error ?? '기표를 반영하지 못했습니다.'));
+      if (res.ok) {
+        setThud(true);
+        setTimeout(() => setThud(false), 340);
+        try { navigator.vibrate?.(10); } catch { /* optional feedback */ }
+      }
+    } catch {
+      // A lost response may still have committed. Never silently replay a POST.
+      setSubmission('uncertain');
+    } finally { busy.current = false; }
+  }, [choice, locked, submission, question.id, applyConfirmed]);
 
   const total = totalOf(tally);
   const stage = stageOf(tally);
-  const voted = choice !== null;
+  const voted = choice !== null && submission === 'idle';
 
 
   /* 🔴 두 조건을 모두 넘어야 결과를 보여준다.
@@ -249,6 +247,9 @@ export function Ballot({
   const myPct = choice === 'a' ? pctA : pctB;
   /* AI 답이 없는 안건이면 AI 칸을 그리지 않는다 */
   const ai = takeOf(question);
+  const quickResult = voted
+    ? `${ai ? (ai.pick ? choice === ai.pick ? 'AI와 같은 편' : 'AI와 반대편' : 'AI는 기권') : '내 선택 반영됨'} · ${hasResult ? `내 선택 ${Math.round(myPct)}%` : stage === 'offline' ? '집계 연결 확인 중' : '사람들 결과는 집계 중'}`
+    : null;
 
   /* 내 기록 — 다수파였던 적.
    *
@@ -257,7 +258,7 @@ export function Ballot({
    *  번복이면 **총 횟수(n)는 그대로 두고 다수파 여부만 고친다** — 한 사람이 한 번 참여한
    *  것이지 두 번이 아니다. 여기서 n을 또 늘리면 /me의 확인서가 부풀려진다. */
   useEffect(() => {
-    if (!choice || !showsResult(stage)) return;
+    if (!choice || submission !== 'idle' || !showsResult(stage)) return;
     const voted = readJSON<Record<string, Choice>>(VOTED_KEY, {});
     const mark = `${question.id}:counted`;
     const prev = voted[mark];
@@ -276,7 +277,7 @@ export function Ballot({
     writeJSON(RECORD_KEY, rec);
     voted[mark] = choice;
     writeJSON(VOTED_KEY, voted);
-  }, [choice, lead, question.id, stage]);
+  }, [choice, lead, question.id, stage, submission]);
 
   /* 🔴 캡처가 곧 광고다(브리프 원칙 4). 문구에 도메인이 반드시 들어간다.
    *
@@ -403,19 +404,7 @@ export function Ballot({
 
       <Heading className={styles.question}>{question.q}</Heading>
 
-      {/* 🔴 자리를 항상 차지한다 — 상태에 따라 나타났다 사라지면 카드 높이가 바뀌고
-          scroll-snap 위치가 흔들린다. 문구만 갈아 끼운다. */}
-      <p className={`${styles.hint} ${denied ? styles.hintDenied : ''}`}>
-        {denied
-          ? denied
-          : !voted
-            ? '도장을 찍어 주세요'
-            : locked
-              ? '사유를 제출하셨으므로 기표를 번복할 수 없습니다'
-              : '다른 쪽을 눌러 번복할 수 있습니다. 취소는 되지 않습니다'}
-      </p>
-
-      <div className={styles.choices}>
+      <div className={`${styles.choices} ${submission !== 'idle' ? styles.choicesWaiting : ''}`} aria-busy={submission === 'saving' || submission === 'checking'}>
         {(['a', 'b'] as const).map(key => (
           <button
             key={key}
@@ -425,7 +414,7 @@ export function Ballot({
             /* 🔴 기표 후에도 **잠기지 않았으면 눌릴 수 있어야 한다**(번복).
                잠긴 뒤에만 비활성으로 둔다. 같은 쪽을 다시 누르면 `vote`가 무시한다 —
                취소가 없으므로 "다시 눌러 해제"가 되어선 안 된다. */
-            disabled={voted && locked}
+            disabled={submission !== 'idle' || (choice !== null && locked)}
             aria-pressed={choice === key}
           >
             <span className={styles.name}>{question[key]}</span>
@@ -467,6 +456,31 @@ export function Ballot({
         )}
       </div>
 
+      <div className={`${styles.voteStatus} ${submission === 'uncertain' || feedbackError ? styles.voteStatusAttention : ''} ${voted && !feedbackError ? styles.voteStatusResult : ''}`}>
+        <div className={styles.voteStatusText} role="status" aria-live="polite" aria-atomic="true">
+          <strong className={styles.voteStatusTitle}>
+            {submission === 'saving' ? '투표를 반영하고 있어요'
+              : submission === 'checking' ? '투표 결과를 확인하고 있어요'
+              : submission === 'uncertain' ? '투표 반영을 확인해 주세요'
+              : feedbackError ? '투표를 반영하지 못했어요'
+              : voted ? '투표가 반영됐어요' : '한쪽에 도장을 찍어 주세요'}
+          </strong>
+          <p className={styles.voteStatusDescription}>
+            {submission === 'uncertain' || submission === 'checking' ? '다시 투표하지 않고 결과만 확인할게요.'
+              : submission === 'saving' ? '확인이 끝나면 AI와 사람들의 결과를 보여드려요.'
+              : feedbackError ? denied
+              : voted ? quickResult
+              : '투표하면 AI의 선택과 사람들의 반응을 볼 수 있어요.'}
+          </p>
+        </div>
+        {voted && !feedbackError && <button type="button" className={styles.voteStatusAction} onClick={showResultDetails} aria-label="AI와 사람들의 자세한 결과 보기">결과 보기</button>}
+        {(submission === 'uncertain' || submission === 'checking') && <button type="button" className={styles.voteStatusAction}
+          disabled={submission !== 'uncertain'}
+          onClick={checkSubmission}>
+          {submission === 'checking' ? '확인 중…' : '반영 여부 확인'}
+        </button>}
+      </div>
+
       {/* 🔴 참여자 수는 **임계치와 무관하게 항상** 보여준다(2차 §5).
           감출 것은 퍼센트지 참여 규모가 아니다. 0표면 아무것도 안 그린다. */}
       <p className={styles.stats}>
@@ -494,48 +508,53 @@ export function Ballot({
         </a>
       </p>
 
-      {ai && (
-        <AiBox
-          take={ai}
-          a={question.a}
-          b={question.b}
-          choice={choice}
-          showResult={hasResult}
-          showVerdict={hasResult && showsVerdict(stage)}
-          pctA={pctA}
-          showDate={standalone}
-        />
-      )}
+      <div ref={resultDetails} className={styles.resultDetails} tabIndex={-1} aria-label="AI와 사람들의 투표 결과">
+        {voted && <p className={styles.voteStatusDescription}>{locked ? '댓글을 남긴 뒤에는 선택을 바꿀 수 없어요.'
+          : denied && denied !== '기표가 반영되었습니다.' && denied !== '서버에서 기표 상태를 확인했습니다.'
+            ? denied : '다른 쪽을 눌러 선택을 바꿀 수 있어요.'}</p>}
+        {ai && (
+          <AiBox
+            take={ai}
+            a={question.a}
+            b={question.b}
+            choice={voted ? choice : null}
+            showResult={hasResult}
+            showVerdict={hasResult && showsVerdict(stage)}
+            pctA={pctA}
+            showDate={standalone}
+          />
+        )}
 
-      {hasResult ? (
-        <div className={styles.tally}>
-          {bar('a', question.a, pctA)}
-          {bar('b', question.b, pctB)}
+        {hasResult ? (
+          <div className={styles.tally}>
+            {bar('a', question.a, pctA)}
+            {bar('b', question.b, pctB)}
 
-          {/* 수치를 문장으로도 쓴다 — 스니펫에 걸리는 형태(브리프 §6) */}
-          <p className={styles.turnout}>
-            응답자 {total.toLocaleString('ko-KR')}명 중{' '}
-            <strong>{Math.round(lead === 'a' ? pctA : pctB)}%</strong>가 &ldquo;
-            {lead === 'a' ? question.a : question.b}&rdquo;를 골랐습니다.
-          </p>
-
-          {/* 🔴 숫자를 하드코딩하지 않는다. 여기 `50`이 박혀 있어서 임계치를 내렸을 때
-              화면 문구만 옛 값으로 남을 수 있었다 — 임계치는 `lib/tiers.ts` 단일 소스다. */}
-          {showsVerdict(stage) ? (
-            <p className={styles.verdict}>
-              {choice === lead
-                ? `무난하네요. 재미없어요. (${Math.round(myPct)}%)`
-                : `축하합니다. 당신은 이상한 사람입니다. (${Math.round(myPct)}%)`}
-            </p>
-          ) : (
+            {/* 수치를 문장으로도 쓴다 — 스니펫에 걸리는 형태(브리프 §6) */}
             <p className={styles.turnout}>
-              판정은 {TIER.VERDICT}표부터 내립니다. 아직 개표가 덜 됐습니다.
+              응답자 {total.toLocaleString('ko-KR')}명 중{' '}
+              <strong>{Math.round(lead === 'a' ? pctA : pctB)}%</strong>가 &ldquo;
+              {lead === 'a' ? question.a : question.b}&rdquo;를 골랐습니다.
             </p>
-          )}
-        </div>
-      ) : (
-        notice && <p className={styles.turnout}>{notice}</p>
-      )}
+
+            {/* 🔴 숫자를 하드코딩하지 않는다. 여기 `50`이 박혀 있어서 임계치를 내렸을 때
+                화면 문구만 옛 값으로 남을 수 있었다 — 임계치는 `lib/tiers.ts` 단일 소스다. */}
+            {showsVerdict(stage) ? (
+              <p className={styles.verdict}>
+                {choice === lead
+                  ? `무난하네요. 재미없어요. (${Math.round(myPct)}%)`
+                  : `축하합니다. 당신은 이상한 사람입니다. (${Math.round(myPct)}%)`}
+              </p>
+            ) : (
+              <p className={styles.turnout}>
+                판정은 {TIER.VERDICT}표부터 내립니다. 아직 개표가 덜 됐습니다.
+              </p>
+            )}
+          </div>
+        ) : (
+          notice && (voted || stage === 'offline' || stage === 'empty' || stage === 'counting') && <p className={styles.turnout} style={{ visibility: submission === 'idle' ? 'visible' : 'hidden' }}>{notice}</p>
+        )}
+      </div>
 
       {/* 🔴 진영 분리가 최대 차별점인데(브리프 §4) 지금은 상세에 들어가야만 보인다.
           카드에 한 줄씩 올려 **피드에서 바로 드러나게** 한다(6차 §2-1).
@@ -612,7 +631,7 @@ export function Ballot({
        *
        *  이미 썼으면 감춘다(1안건 1의견). */}
       {/* PC 2열에서는 감춘다(`.say`) — 옆 댓글 칸 아래에 같은 입력칸이 있다 */}
-      {!standalone && choice && !locked && (
+      {!standalone && voted && choice && !locked && (
         <div className={styles.say}>
           <CardSay
             questionId={question.id}
@@ -624,7 +643,7 @@ export function Ballot({
       )}
 
       <div className={styles.acts}>
-        <button type="button" className={`${styles.btn} ${styles.btnSeal}`} onClick={share}>
+        <button type="button" className={`${styles.btn} ${voted ? styles.btnSeal : styles.btnShareQuiet}`} onClick={share}>
           {copied ? '복사했습니다' : '공유'}
         </button>
 

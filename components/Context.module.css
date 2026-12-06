@@ -17,7 +17,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   color: var(--room-ink);
-  opacity: 0.7;
+  opacity: 1;
 }
 .body {
   margin: 0;

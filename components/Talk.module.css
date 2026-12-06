@@ -185,7 +185,7 @@
 }
 .tool:hover:not(:disabled) { color: var(--seal); }
 .tool:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
-.report { opacity: 0.7; }
+.report { opacity: 1; }
 .report:disabled { cursor: default; }
 .liked { color: var(--seal); cursor: default; }
 

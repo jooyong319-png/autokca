@@ -232,10 +232,10 @@
 .hint {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: var(--ink-faint);
-  opacity: 0.75;
+  opacity: 1;
 }
 
 /* 🔴 카드 정보량 부족이 허전함의 원인 2였다(2차 §5).
@@ -616,3 +616,49 @@
   :global([data-talk]) .say,
   :global([data-talk]) .talkBtn { display: none; }
 }
+
+
+/* 질문·선택지는 위에 고정하고 상태 안내만 아래로 확장한다. 평상시 빈 버튼 자리를 남기지 않는다. */
+.ballot:has(.voteStatus) .question { margin-top: 0; }
+.voteStatus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 82px;
+  padding: 0.65rem 0;
+  font-family: var(--f-sans);
+}
+.voteStatusAttention { padding: 0.85rem 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--seal); background: var(--sunken); }
+.voteStatus:not(:has(button)) { grid-template-columns: minmax(0, 1fr); }
+.voteStatusTitle { display: block; font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
+.voteStatusDescription { margin: 0.25rem 0 0; font-size: 0.8rem; line-height: 1.6; color: var(--ink-soft); overflow-wrap: anywhere; }
+.voteStatusAction {
+  min-height: 44px; padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ink-soft); background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+}
+.voteStatusAction:hover:not(:disabled) { background: var(--paper-edge); }
+.voteStatusAction:disabled { cursor: wait; }
+.choicesWaiting .choice { background: var(--sunken); cursor: wait; }
+.choicesWaiting .box { background: var(--paper-edge); }
+@media (max-width: 560px) {
+  .voteStatus { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding: 0.65rem 0; }
+  .voteStatusAttention { padding: 0.75rem; }
+  .voteStatusAction { justify-self: start; min-width: 140px; }
+}
+
+/* 보조 행동은 투표 선택지보다 차분하게, 기록 정보는 읽을 수 있는 크기로. */
+.docline { font-size: .75rem; letter-spacing: .01em; }
+.stats, .turnout { font-size: .8rem; line-height: 1.6; }
+.voiceLikes { font-size: .75rem; }
+.btnShareQuiet { border-color: var(--rule-strong); color: var(--ink-soft); }
+
+/* 상세 투표지는 반복 안내를 줄인 만큼 불필요한 최소 높이도 줄인다. */
+.standalone:has(.voteStatus) { min-height: 60vh; min-height: 60dvh; }
+
+/* 완료 요약은 선택지 가까이, 상세 결과는 사용자가 원할 때 이동한다. */
+.voteStatusResult { grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; }
+.voteStatusResult .voteStatusAction { min-width: 0; justify-self: end; white-space: nowrap; }
+.resultDetails { display: flex; flex-direction: column; gap: .75rem; scroll-margin-top: 76px; }
+.resultDetails:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }

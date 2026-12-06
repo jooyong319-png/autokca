@@ -40,14 +40,14 @@
   /* 기표소 */
   --room:       #e9e5dc;
   --room-ink:   #56514a;
-  --room-faint: #877f75;
+  --room-faint: #686158;
 
   /* 용지 */
   --paper:      #fcfbf8;
   --paper-edge: #dcd6c9;
   --ink:        #161514;
   --ink-soft:   #55504a;
-  --ink-faint:  #8a837a;
+  --ink-faint:  #6b645b;
   --rule:       #d8d2c5;
   /* 점선 도장 자리처럼 선이 또렷해야 하는 곳 */
   --rule-strong: #bdb5a4;

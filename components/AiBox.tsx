@@ -29,8 +29,7 @@ interface Props {
  *    먼저 보면 AI 쪽으로 쏠리거나, 일부러 반대로 찍는다(밴드왜건).
  *    대신 "이미 골랐다"는 사실은 보여준다. 그게 도장을 찍을 이유가 된다.
  *
- * 🔴 **두 줄을 항상 차지한다.** 투표 전·후 줄 수가 같아야 하이드레이션 때 카드 높이가
- *    덜 흔들린다(scroll-snap).
+ * 투표 전 공개 안내는 Ballot 상태 안내에 모으고, 이 칸의 예측 설명은 투표 후에 표시한다.
  *
  * 🔴 결과 막대보다 **위**에 둔다. 처음엔 아래에 뒀는데 375×667에서 투표 직후 화면 밖으로
  *    밀려났다 — 이 컨셉의 보상이 바로 이 칸인데 스크롤해야 보였다.
@@ -76,11 +75,11 @@ export function AiBox({ take, a, b, choice, showResult, showVerdict, pctA, showD
         <span className={styles.tag}>AI</span>
         <span className={styles.pick}>{pickLine}</span>
       </p>
-      <p className={styles.guess}>
+      {voted && <p className={styles.guess}>
         {/* 결과 막대 위 눈금과 같은 모양 — 그 선이 AI 예측이라는 범례다 */}
         {voted && showResult && <span className={styles.legend} aria-hidden="true" />}
         {guessLine}
-      </p>
+      </p>}
 
       {/* 🔴 판정까지의 진행 — 투표의 보상 자리에서 **다음 카드로 갈 이유**를 다시 말한다.
           홈 안내문(HomeIntro)은 첫 카드 뒤로 사라지므로 목표가 여기서 이어져야 한다. */}

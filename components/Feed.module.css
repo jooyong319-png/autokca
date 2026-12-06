@@ -169,11 +169,11 @@
   animation: cue-bob 2.4s ease-in-out infinite;
 }
 @keyframes cue-bob {
-  0%, 100% { transform: translateY(0); opacity: 0.65; }
-  50%      { transform: translateY(4px); opacity: 1; }
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cue { animation: none; opacity: 0.85; }
+  .cue { animation: none; }
 }
 
 /* 🔴 2열 — 넓은 화면의 홈 피드(2026-11-04). 왼쪽 투표용지, 오른쪽 토론 칸(`Talk`).
