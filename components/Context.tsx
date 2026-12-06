@@ -34,6 +34,7 @@ export function AiNote({ take, a, b }: { take?: AiTake | null; a: string; b: str
             : '이건 AI도 안 찍었어요. 싸움 나요. '}
           &ldquo;{a}&rdquo;를 고를 사람은 {take.guess}%로 찍었어요
           ({take.at.split('-').join('.')} 작성, 이후 고치지 않음).
+          {' '}이 수치는 AI의 예측이며 실제 투표 결과가 아닙니다.
         </p>
       </details>
     </section>
