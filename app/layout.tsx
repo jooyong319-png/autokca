@@ -46,6 +46,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `next/script`를 쓰면 HTML에 실제 태그가 안 들어가 구글이 감지하지 못한다.
           App Router에서는 `<head>`를 직접 열어 넣을 수 있다. */}
       <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2847198878846961"
+          crossOrigin="anonymous"
+        />
         <Analytics />
       </head>
       <body>
