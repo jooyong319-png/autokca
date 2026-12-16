@@ -13,12 +13,12 @@ export default function TermsPage() {
     <article className={styles.doc}>
       <header className={styles.head}>
         <h1 className={styles.title}>이용약관</h1>
-        <span className={styles.effective}>시행일 {SITE.effectiveDate}</span>
+        <span className={styles.effective}>시행일 {SITE.effectiveDate} · 광고 안내 추가 2026-12-16</span>
       </header>
 
       <p className={styles.lead}>
         {SITE.name}({SITE.url})를 이용하시면 이 약관에 동의한 것으로 봅니다.
-        회원가입이 없으므로 별도의 가입 절차나 동의 절차를 두지 않습니다.
+        회원가입 없이 이용할 수 있습니다. 약관 동의와 맞춤 광고에 대한 동의는 별개입니다.
       </p>
 
       <h2>제1조 (서비스의 내용)</h2>
@@ -36,6 +36,12 @@ export default function TermsPage() {
           지난 질문도 계속 투표를 받습니다. 마감되는 질문은 없습니다.
         </li>
       </ol>
+
+      <p>
+        서비스에는 Google AdSense 광고가 표시될 수 있습니다. 광고는 투표 선택지나 집계 결과와 별개이며,
+        광고를 클릭할 필요 없이 투표에 참여할 수 있습니다. 광고를 통해 이동한 외부 사이트에는 해당 사이트의 약관이 적용됩니다.
+        광고 쿠키와 맞춤 광고 설정은 <a href="/privacy#ads">개인정보처리방침</a>에서 확인하세요.
+      </p>
 
       <h2>제2조 (집계 결과의 성격)</h2>
       <p className={styles.notice}>
@@ -125,7 +131,7 @@ export default function TermsPage() {
       </p>
 
       <div className={styles.contact}>
-        시행일 {SITE.effectiveDate}
+        시행일 {SITE.effectiveDate} · 광고 안내 추가 2026-12-16
         <br />
         문의 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </div>

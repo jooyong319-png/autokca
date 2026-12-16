@@ -47,6 +47,8 @@
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--rule);
 }
+/* 웹폰트 적용으로 앞 문단의 줄 수가 변해도 링크 대상이 고정 헤더에 가리지 않도록 한다. */
+.doc h3:target { scroll-margin-top: 6rem; }
 .doc h3 {
   margin: 1.1rem 0 0.4rem;
   font-size: 0.88rem;
