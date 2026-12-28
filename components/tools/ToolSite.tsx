@@ -4,7 +4,9 @@ import { Globe, LayoutGrid, ShieldCheck, X } from 'lucide-react';
 import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo } from '@/lib/image/i18n';
 import { Gallery } from './Gallery';
-import Studio from './Studio';
+import dynamic from 'next/dynamic';
+const Studio = dynamic(() => import('./Studio'));
+const MediaStudio = dynamic(() => import('./MediaStudio'));
 const key = 'autoke.language';
 export default function ToolSite({
   initial,
@@ -131,12 +133,18 @@ export default function ToolSite({
           </article>
         ) : (
           <>
-            <Studio id={t?.id ?? 0} home={!t} lang={lang} />
+            {t &&
+              (t.id >= 8 ? (
+                <MediaStudio id={t.id} lang={lang} />
+              ) : (
+                <Studio id={t.id} lang={lang} />
+              ))}
             {t && (
               <section className="guide">
                 <h2>{u.guide}</h2>
                 <p>
-                  {t.formats} · {t.intro} {u.steps}
+                  {t.formats} · {t.intro}{' '}
+                  {t.id >= 8 ? messages[lang].media.action : u.steps}
                 </p>
                 <p>{t.tip}</p>
                 <h2>{u.faq}</h2>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowUpRight,
   Scaling,
@@ -8,10 +9,16 @@ import {
   GalleryHorizontal,
   FileDown,
   ImageDown,
+  Film,
+  Ratio,
+  ChevronsDownUp,
+  Search,
+  X,
+  ShieldCheck,
 } from 'lucide-react';
-import { localize } from '@/lib/image/i18n';
+import { localize, messages } from '@/lib/image/i18n';
+import { tools as catalog } from '@/lib/image/catalog';
 import type { Lang } from '@/lib/image/locales';
-
 const icons = [
   FileDown,
   Scaling,
@@ -21,23 +28,29 @@ const icons = [
   ImageDown,
   FileText,
   GalleryHorizontal,
+  Film,
+  ChevronsDownUp,
+  Ratio,
 ];
+const groups = [[0, 1, 2, 3, 4, 5, 6, 7], [9, 10], [8]];
 export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
-  const { ui: u, list: tools, link } = localize(lang);
-  return (
-    <section id="tools">
-      <h2>{except === undefined ? u.gallery : u.more}</h2>
-      <div className="cards">
-        {tools
-          .filter((t) => t.id !== except)
-          .map((t) => {
-            const Icon = icons[t.id];
+  const { ui: u, list, link } = localize(lang),
+    m = messages[lang].media;
+  const [query, search] = useState(''),
+    [category, filter] = useState(0);
+  const words = query.toLowerCase().trim().split(/\s+/);
+  const home = except === undefined;
+  function cards(ids: number[], title: string, feature = false) {
+    if (!ids.length) return null;
+    return (
+      <section className={feature ? 'featured' : 'collection'}>
+        <h2>{title}</h2>
+        <div className="cards">
+          {ids.map((id) => {
+            const t = list[id],
+              Icon = icons[id];
             return (
-              <a
-                className={'card tint' + t.id}
-                key={t.slug}
-                href={link(t.slug)}
-              >
+              <a className={'card tint' + id} key={id} href={link(t.slug)}>
                 <span>
                   <Icon size={23} />
                 </span>
@@ -47,7 +60,172 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
               </a>
             );
           })}
+        </div>
+      </section>
+    );
+  }
+  if (!home)
+    return (
+      <div id="tools">
+        {cards(
+          list.filter((t) => t.id !== except).map((t) => t.id),
+          u.more,
+        )}
       </div>
-    </section>
+    );
+  const picks = groups.map((ids, i) =>
+    ids.filter((id) => {
+      if (category !== 0 && category !== i + 1 && !(category === 2 && id === 8))
+        return false;
+      const t = list[id];
+      const keywords = [
+        t.name,
+        t.summary,
+        t.formats,
+        t.slug,
+        catalog[id].name,
+        id >= 8 ? 'gif 움짤 ジフ' : '',
+        id === 8 ? '동영상 비디오 movie video mp4' : '',
+      ]
+        .join(' ')
+        .toLowerCase();
+      return words.every((w) => keywords.includes(w));
+    }),
+  );
+  return (
+    <div id="tools" className="directory">
+      <section className="banner">
+        <div>
+          <span className="eyebrow">
+            <ShieldCheck size={17} />
+            {u.device}
+          </span>
+          <h1>
+            {u.lead} <em>{u.accent}</em>
+          </h1>
+          <p>{u.description}</p>
+          <div className="search">
+            <Search size={21} />
+            <input
+              aria-label={m.search}
+              placeholder={m.search}
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+            {query && (
+              <button aria-label={m.clear} onClick={() => search('')}>
+                <X size={18} />
+              </button>
+            )}
+          </div>
+        </div>
+        <svg className="stack" viewBox="0 0 350 220" aria-hidden="true">
+          <circle cx="173" cy="110" r="108" fill="#dedaff" />
+          <g transform="rotate(-13 120 106)">
+            <rect x="27" y="37" width="167" height="135" rx="15" fill="white" />
+            <rect
+              x="37"
+              y="47"
+              width="147"
+              height="115"
+              rx="9"
+              fill="#9fdcda"
+            />
+            <circle cx="71" cy="76" r="16" fill="#fff3b1" />
+            <path
+              d="M37 143L82 100L112 128L145 82L184 117V153Q184 162 175 162H46Q37 162 37 153Z"
+              fill="#398c90"
+            />
+          </g>
+          <g transform="rotate(10 226 114)">
+            <rect
+              x="129"
+              y="46"
+              width="193"
+              height="132"
+              rx="18"
+              fill="#5241d6"
+            />
+            <rect
+              x="139"
+              y="68"
+              width="173"
+              height="88"
+              rx="8"
+              fill="#7969ec"
+            />
+            <path d="M213 89L249 112L213 135Z" fill="white" />
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+              <path
+                key={i}
+                d={'M' + (146 + i * 21) + ' 58h11m-11 108h11'}
+                stroke="#ccc6ff"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+            ))}
+          </g>
+          <g transform="rotate(-7 158 167)">
+            <rect
+              x="113"
+              y="143"
+              width="90"
+              height="48"
+              rx="13"
+              fill="#ffde84"
+              stroke="white"
+              strokeWidth="5"
+            />
+            <text
+              x="158"
+              y="175"
+              fill="#30245e"
+              fontSize="25"
+              fontWeight="800"
+              textAnchor="middle"
+            >
+              GIF
+            </text>
+          </g>
+        </svg>
+      </section>
+      <div className="filters">
+        {[u.all, m.image, 'GIF', m.video].map((v, i) => (
+          <button
+            key={i}
+            aria-pressed={i === category}
+            onClick={() => filter(i)}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+      {!category && !query.trim() && cards([8, 0, 9], m.featured, true)}
+      <div className="sections">
+        {picks.map((ids, i) =>
+          ids.length ? (
+            <div
+              key={i}
+              className={i === 0 ? 'photos' : i === 1 ? 'gifs' : 'videos'}
+            >
+              {cards(ids, [u.gallery, m.gifTools, m.videoTools][i])}
+            </div>
+          ) : null,
+        )}
+      </div>
+      {!picks.flat().length && (
+        <div className="panel" role="status">
+          <p>{m.nothing}</p>
+          <button
+            onClick={() => {
+              filter(0);
+              search('');
+            }}
+          >
+            {m.clear}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
