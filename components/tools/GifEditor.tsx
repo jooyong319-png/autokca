@@ -63,6 +63,7 @@ export default function GifEditor({
     cut = id === 12,
     speed = id === 13,
     split = id === 14;
+  const [hydrated, setHydrated] = useState(false);
   const [frames, update] = useState<Frame[]>([]),
     [source, setSource] = useState<File>();
   const [first, from] = useState(0),
@@ -287,6 +288,7 @@ export default function GifEditor({
     }
   }
   useEffect(() => {
+    setHydrated(true);
     track('tool_view');
     if (incoming) {
       void choose([incoming]);
@@ -378,7 +380,7 @@ export default function GifEditor({
             <Film size={44} color="#5543dc" />
             <strong>{t.formats}</strong>
             <button
-              disabled={busy}
+              disabled={busy || !hydrated}
               className="primary"
               onClick={() => input.current?.click()}
             >

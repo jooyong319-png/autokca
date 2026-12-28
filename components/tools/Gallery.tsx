@@ -16,6 +16,8 @@ import {
   Scissors,
   Gauge,
   Layers,
+  FileVideo,
+  VolumeX,
   Search,
   X,
   ShieldCheck,
@@ -39,10 +41,13 @@ const icons = [
   Scissors,
   Gauge,
   Layers,
+  FileVideo,
+  VolumeX,
 ];
 const groups = [
   [0, 1, 2, 3, 4, 5, 6, 7],
   [11, 9, 10, 12, 13, 14, 8],
+  [15, 16],
 ];
 export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
   const { ui: u, list, link } = localize(lang),
@@ -89,10 +94,15 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
         )}
       </div>
     );
-  const picks = groups.map((ids, i) =>
+  const visible =
+    category === 2
+      ? [[], [...groups[1], 15], []]
+      : category === 3
+        ? [[], [], [8, 15, 16]]
+        : groups;
+  const picks = visible.map((ids, i) =>
     ids.filter((id) => {
-      if (category !== 0 && category !== i + 1 && !(category === 3 && id === 8))
-        return false;
+      if (category !== 0 && category !== i + 1) return false;
       const t = list[id];
       const keywords = [
         t.name,
@@ -101,8 +111,8 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
         t.formats,
         t.slug,
         catalog[id].name,
-        id >= 8 ? 'gif 움짤 ジフ' : '',
-        id === 8 ? '동영상 비디오 movie video mp4' : '',
+        id >= 8 && id !== 16 ? 'gif 움짤 ジフ' : '',
+        id === 8 || id >= 15 ? '동영상 비디오 movie video mp4' : '',
       ]
         .join(' ')
         .toLowerCase();
@@ -225,14 +235,7 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
               key={i}
               className={i === 0 ? 'photos' : i === 1 ? 'gifs' : 'videos'}
             >
-              {cards(
-                ids,
-                [
-                  u.gallery,
-                  category === 3 ? m.videoTools : m.gifTools,
-                  m.videoTools,
-                ][i],
-              )}
+              {cards(ids, [u.gallery, m.gifTools, m.videoTools][i])}
             </div>
           ) : null,
         )}

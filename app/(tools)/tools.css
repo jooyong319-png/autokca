@@ -1030,3 +1030,58 @@ html:not(:lang(en)) h1 {
 .editor .strip button[aria-pressed='false'] {
   opacity: 0.55;
 }
+.videos .cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+.tint15 span {
+  background: #e9e5ff;
+  color: #5336c9;
+}
+.tint16 span {
+  background: #d8f6f1;
+  color: #087467;
+}
+.video-studio .preview {
+  margin: 14px 0;
+  background: #16192b;
+  overflow: hidden;
+  color: white;
+}
+.video-studio .preview video {
+  width: 100%;
+  max-height: 52vh;
+}
+.video-studio .video-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.video-studio .video-facts,
+.video-status {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: #475576;
+}
+.video-studio .panel .primary {
+  position: static;
+  width: 100%;
+}
+.video-status {
+  margin: 12px 0;
+}
+.video-studio .success strong {
+  display: block;
+  margin-bottom: 6px;
+}
+@media (max-width: 700px) {
+  .videos .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .video-studio .line h1 {
+    font-size: 22px;
+  }
+  .video-studio .preview {
+    min-height: 160px;
+  }
+}

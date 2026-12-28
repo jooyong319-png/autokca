@@ -5,6 +5,7 @@ import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo } from '@/lib/image/i18n';
 import { Gallery } from './Gallery';
 import dynamic from 'next/dynamic';
+const VideoStudio = dynamic(() => import('./VideoStudio'));
 const GifEditor = dynamic(() => import('./GifEditor'));
 const Studio = dynamic(() => import('./Studio'));
 const MediaStudio = dynamic(() => import('./MediaStudio'));
@@ -114,7 +115,16 @@ export default function ToolSite({
         ) : (
           <>
             {t &&
-              (t.id >= 11 ? (
+              (t.id >= 15 ? (
+                <VideoStudio
+                  key={slug}
+                  id={t.id}
+                  lang={lang}
+                  incoming={incoming}
+                  consumed={() => receive(undefined)}
+                  onNext={onNext}
+                />
+              ) : t.id >= 11 ? (
                 <GifEditor
                   key={slug}
                   id={t.id}

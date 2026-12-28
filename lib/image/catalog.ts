@@ -119,6 +119,22 @@ export const tools = [
     'Save one GIF frame as a still image or download all frames together in a ZIP file.',
     'For a transparent sticker choose PNG. JPG fills transparent areas with white.',
   ],
+  [
+    'gif-to-mp4',
+    'GIF to MP4',
+    'Turn an animation into a video',
+    'GIF',
+    'Convert an animated GIF to a silent MP4. Set the number of plays, resolution and background color.',
+    'A two-second GIF played three times makes a six-second video. Frame timing is preserved and dimensions are rounded to even pixels.',
+  ],
+  [
+    'mute-video',
+    'Mute video',
+    'Remove the audio track',
+    'MP4, MOV, WebM',
+    'Remove sound from a video and save a silent MP4 without uploading it. Preview the original and check the result.',
+    'For a clip with private conversation, remove the audio and check the preview before sharing. This does not blur faces or hide captions.',
+  ],
 ].map(([slug, name, summary, formats, intro, tip], id) => ({
   slug,
   name,

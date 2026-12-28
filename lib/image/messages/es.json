@@ -8,7 +8,7 @@
     "contact": "Contacto",
     "language": "Idioma",
     "title": "Herramientas gratis de imagen, GIF y vídeo",
-    "description": "Ajusta fotos, crea GIF con imágenes o vídeos, recorta animaciones y extrae fotogramas sin subir archivos.",
+    "description": "Edita fotos y GIF, convierte GIF a MP4 y quita el sonido de vídeos sin subir archivos.",
     "device": "Procesamiento local",
     "lead": "Tus archivos,",
     "accent": "a tu medida.",
@@ -184,6 +184,18 @@
       "Extrae fotogramas PNG o JPG",
       "Guarda un fotograma del GIF como PNG o JPG o descarga la secuencia completa en un ZIP.",
       "Para pegatinas transparentes elige PNG. JPG rellena las zonas transparentes de blanco."
+    ],
+    [
+      "GIF a MP4",
+      "Convierte una animación en vídeo",
+      "Convierte un GIF en un MP4 sin sonido. Elige las reproducciones, la resolución y el color de fondo.",
+      "Un GIF de dos segundos reproducido tres veces dura seis segundos. Se conservan los tiempos y se redondean las dimensiones a píxeles pares."
+    ],
+    [
+      "Silenciar vídeo",
+      "Elimina la pista de audio",
+      "Quita el sonido de un vídeo y guarda un MP4 sin audio. Compara el original y el resultado sin subir archivos.",
+      "Elimina conversaciones privadas antes de compartir un vídeo y revisa el resultado. Las caras y los subtítulos siguen visibles."
     ]
   ],
   "media": {
@@ -260,6 +272,32 @@
     [
       "¿Se guardan imágenes incompletas?",
       "Cada imagen incluye las partes visibles de los fotogramas anteriores."
+    ],
+    [
+      "¿Qué pasa con la transparencia?",
+      "Se rellena con el color elegido. Puedes usar el color de fondo de la página donde publicarás el vídeo."
+    ],
+    [
+      "¿Cambia la calidad de imagen?",
+      "Los vídeos H.264 compatibles se pueden copiar sin recodificar. Otros formatos compatibles pueden perder detalle al convertirse a H.264."
     ]
-  ]
+  ],
+  "video": {
+    "plays": "Reproducciones",
+    "resolution": "Resolución máxima",
+    "convert": "Convertir a MP4",
+    "mute": "Quitar audio",
+    "tracks": "Pistas de audio",
+    "silent": "El vídeo ya está silenciado. No hay pistas de audio.",
+    "unsupported": "Este navegador no admite el formato. Prueba otro navegador o archivo.",
+    "heavy": "Se supera el límite. Prueba un archivo más pequeño o corto.",
+    "failed": "No se pudo convertir. Prueba otro archivo o resolución.",
+    "checking": "Comprobando…",
+    "invalid": "Elige un archivo válido de un formato compatible.",
+    "none": "Sin pista de audio",
+    "preview": "No hay vista previa del original",
+    "processing": "Procesando",
+    "max": "Máximo",
+    "size": "Tamaño de salida"
+  }
 }

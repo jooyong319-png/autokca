@@ -8,7 +8,7 @@
     "contact": "Contact",
     "language": "Language",
     "title": "Free image, GIF and video tools",
-    "description": "Resize photos, make GIFs from images or video, trim animations and extract frames. Your files stay in your browser.",
+    "description": "Resize photos, edit GIFs, convert GIF to MP4 and remove audio from videos in your browser. No uploads.",
     "device": "On-device processing",
     "lead": "Make your files",
     "accent": "fit.",
@@ -169,6 +169,32 @@
     [
       "Will I get incomplete frames?",
       "Each exported picture includes the previous layers needed to display that frame."
+    ],
+    [
+      "What happens to transparency?",
+      "MP4 uses the background color you choose. Pick a color that matches the page where you will share the video."
+    ],
+    [
+      "Will the picture quality change?",
+      "Compatible H.264 video can be copied without re-encoding. Other supported codecs are converted to H.264 and may lose some detail."
     ]
-  ]
+  ],
+  "video": {
+    "plays": "Plays",
+    "resolution": "Resolution limit",
+    "convert": "Convert to MP4",
+    "mute": "Remove audio",
+    "tracks": "Audio tracks",
+    "silent": "Already silent. No audio track to remove.",
+    "unsupported": "This browser cannot process this format. Try another browser or a different file.",
+    "heavy": "This file exceeds the processing limits. Try a smaller or shorter clip.",
+    "failed": "Conversion failed. Try a different file or resolution.",
+    "checking": "Checking file…",
+    "invalid": "Choose a valid file in a supported format.",
+    "none": "No audio track",
+    "preview": "Original preview unavailable",
+    "processing": "Processing",
+    "max": "Up to",
+    "size": "Actual size"
+  }
 }
