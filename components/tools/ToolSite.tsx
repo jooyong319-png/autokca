@@ -1,13 +1,12 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { Globe, LayoutGrid, ShieldCheck, X } from 'lucide-react';
+import { useState } from 'react';
+import { Globe, LayoutGrid, ShieldCheck } from 'lucide-react';
 import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo } from '@/lib/image/i18n';
 import { Gallery } from './Gallery';
 import dynamic from 'next/dynamic';
 const Studio = dynamic(() => import('./Studio'));
 const MediaStudio = dynamic(() => import('./MediaStudio'));
-const key = 'autoke.language';
 export default function ToolSite({
   initial,
   slug,
@@ -20,25 +19,9 @@ export default function ToolSite({
   base: string;
 }) {
   const [lang, setLang] = useState(initial);
-  const [suggest, hint] = useState<Lang>();
   const { ui: u, list, link } = localize(lang);
   const t = list.find((t) => t.slug === slug);
-  useEffect(() => {
-    let saved = '';
-    try {
-      saved = localStorage.getItem(key) || '';
-      if (sessionStorage.getItem('autoke.dismiss') === '1') return;
-    } catch {}
-    const preferred = saved || navigator.language.split('-')[0];
-    const l = langs.find((x) => x === preferred);
-    if (l && l !== initial) hint(l);
-  }, [initial]);
   function switchTo(l: Lang) {
-    try {
-      localStorage.setItem(key, l);
-      sessionStorage.removeItem('autoke.dismiss');
-    } catch {}
-    hint(undefined);
     // Keep the workspace mounted. A direct request to this URL uses the same static metadata.
     history.replaceState(
       null,
@@ -96,24 +79,6 @@ export default function ToolSite({
           </label>
         </nav>
       </header>
-      {suggest && (
-        <div className="suggest">
-          <button lang={suggest} onClick={() => switchTo(suggest)}>
-            {messages[suggest].ui.switchTo}
-          </button>
-          <button
-            aria-label={u.dismiss}
-            onClick={() => {
-              hint(undefined);
-              try {
-                sessionStorage.setItem('autoke.dismiss', '1');
-              } catch {}
-            }}
-          >
-            <X size={16} />
-          </button>
-        </div>
-      )}
       <main>
         {slug === 'tool-info' ? (
           <article className="guide">
@@ -122,7 +87,7 @@ export default function ToolSite({
             <h2 id="privacy">{u.privacy}</h2>
             <p>{u.data}</p>
             <p>
-              {u.analytics} {u.storage}
+              {u.analytics}
             </p>
             <h2 id="terms">{u.terms}</h2>
             <p>{u.rules}</p>

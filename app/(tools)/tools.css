@@ -564,18 +564,6 @@ html {
   font-size: 14px;
   width: auto;
 }
-.suggest {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  background: #eeecff;
-  padding: 5px;
-}
-.suggest button {
-  background: transparent;
-  color: #4534ad;
-  border: none;
-}
 summary {
   cursor: pointer;
   font-weight: 600;
