@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
          */}
         <header className="masthead">
           <div className="masthead-bar">
-            <a className="wordmark" href="/">
+            <a className="wordmark" href="/polls">
               오또케<em>?!</em>
             </a>
             <HeaderNav />
@@ -91,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           <footer className="site-footer">
             <nav className="footer-nav" aria-label="사이트 링크">
-              <a href="/">투표하기</a>
+              <a href="/polls">투표하기</a>
               <a href="/q">질문 전체</a>
               <a href="/best">집계</a>
               <a href="/me">내 확인서</a>

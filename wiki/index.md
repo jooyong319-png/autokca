@@ -1,4 +1,6 @@
-# index — 오또케 위키 페이지 카탈로그
+# index — Autoke · 오또케 위키 페이지 카탈로그
+
+- [[image-tools]] — 2026-12-28 Autoke 이미지 도구 8종, 5개 언어와 SEO 50개 경로 검증, 기존 투표 홈 /polls, 미배포
 
 - [[adsense-privacy]] — 2026-12-16 약관·개인정보처리방침 배포와 광고 고지 검증
 
@@ -11,7 +13,7 @@
 > 이 위키의 모든 페이지 + 한 줄 요약. 새 페이지 만들면 여기 추가.
 > 처음이면 [[SCHEMA]]부터 읽을 것.
 
-**오또케(autokca)** = 한 줄 질문에 예/아니오로 투표하고, **투표한 사람만 댓글을 쓰는** 사이트.
+**기존 투표 서비스(운영)** = 한 줄 질문에 예/아니오로 투표하고, **투표한 사람만 댓글을 쓰는** 사이트.
 슬로건: *"이거 나만 그래?"*
 
 - 로컬 경로: `C:/Make_Web/autokca`
@@ -95,4 +97,4 @@ Next.js·Vercel·Supabase·SEO·CSS 같은 **어느 프로젝트든 재사용되
 
 ## 태그
 
-#autokca #ottoke #poll #community #nextjs #wiki
+#autokca #autoke #ottoke #poll #community #nextjs #wiki

@@ -24,11 +24,11 @@ export function generateStaticParams() {
 }
 
 interface Params {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const post = postBySlug(decode(params.slug));
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const post = postBySlug(decode((await params).slug));
   if (!post) return {};
   const canonical = `${SITE.url}/blog/${encodeURIComponent(post.slug)}`;
   return {
@@ -47,7 +47,7 @@ export function generateMetadata({ params }: Params): Metadata {
 }
 
 export default async function BlogPost({ params }: Params) {
-  const post = postBySlug(decode(params.slug));
+  const post = postBySlug(decode((await params).slug));
   if (!post) notFound();
 
   /* 관련 안건은 **실제로 있는 것만** 링크한다. 슬러그를 잘못 적으면 404로 내보내게 되는데,

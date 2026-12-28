@@ -12,12 +12,12 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 
 /** 질문별 카드(브리프 §7) — 커뮤니티에 링크를 던질 때 미리보기가 클릭률을 가른다. */
-export default async function Image({ params }: { params: { slug: string } }) {
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { ImageResponse } = await import('next/og');
   const font = await koreanFont();
   if (!font) return new ImageResponse(<LatinFallbackCard />, { ...size, headers: OG_CACHE });
 
-  let slug = params.slug;
+  let slug = (await params).slug;
   try {
     slug = decodeURIComponent(slug);
   } catch {

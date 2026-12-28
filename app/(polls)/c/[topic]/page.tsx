@@ -14,11 +14,11 @@ export function generateStaticParams() {
 }
 
 interface Params {
-  params: { topic: string };
+  params: Promise<{ topic: string }>;
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const topic = topicBySlug(params.topic);
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const topic = topicBySlug((await params).topic);
   if (!topic) return {};
   return {
     title: `${topic.name} 관련 투표 모음`,
@@ -29,7 +29,7 @@ export function generateMetadata({ params }: Params): Metadata {
 
 /* 집계 페이지로 롱테일을 잡는다(브리프 §6) — "돈 관련 투표 모음" 같은 검색어. */
 export default async function TopicPage({ params }: Params) {
-  const topic = topicBySlug(params.topic);
+  const topic = topicBySlug((await params).topic);
   if (!topic) notFound();
 
   const items = await byTopicAsync(topic.slug);

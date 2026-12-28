@@ -5,12 +5,12 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 interface Params {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 /** 공감·신고. 둘 다 카운터 하나를 올리는 일이라 한 라우트로 묶는다. */
 export async function PATCH(request: Request, { params }: Params) {
-  const id = Number(params.id);
+  const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) {
     return NextResponse.json({ error: '없는 의견입니다.' }, { status: 404 });
   }

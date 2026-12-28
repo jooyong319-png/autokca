@@ -36,11 +36,11 @@ export const metadata: Metadata = {
     absolute: `${SITE.wordmark} — ${SITE.tagline}`,
   },
   description: SITE.description,
-  alternates: { canonical: SITE.url },
+  alternates: { canonical: SITE.url + '/polls' },
   openGraph: {
     title: `${SITE.wordmark} — ${SITE.tagline}`,
     description: SITE.description,
-    url: SITE.url,
+    url: SITE.url + '/polls',
   },
 };
 

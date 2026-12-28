@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   /* 🔴 쿠키가 없거나 틀리면 **404**. 401이면 "여기 관리 화면이 있다"고 알려주는 셈이다. */
-  if (!isAdminToken(cookies().get(ADMIN_COOKIE)?.value)) notFound();
+  if (!isAdminToken((await cookies()).get(ADMIN_COOKIE)?.value)) notFound();
 
   const drafts = await allDrafts();
   const waiting = drafts.filter(d => !d.publishedAt);

@@ -1,15 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
   poweredByHeader: false,
 
   /* OG 이미지 라우트가 런타임에 fs로 읽는 폰트 파일. 이게 없으면 Vercel 번들에서
      빠져나가 공유 이미지가 폴백(한글 없는 버전)으로 떨어진다. assets/README.md 참고. */
-  experimental: {
-    outputFileTracingIncludes: {
-      '/opengraph-image': ['./assets/**'],
-      '/q/[slug]/opengraph-image': ['./assets/**'],
-    },
+
+  outputFileTracingIncludes: {
+    '/opengraph-image': ['./assets/**'],
+    '/q/[slug]/opengraph-image': ['./assets/**'],
   },
 
   async headers() {
@@ -51,7 +51,11 @@ const nextConfig = {
   async redirects() {
     const canonical = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
     if (process.env.VERCEL_ENV !== 'production' || !canonical) return [];
-    if (canonical.includes('vercel.app') || canonical.startsWith('http://localhost')) return [];
+    if (
+      canonical.includes('vercel.app') ||
+      canonical.startsWith('http://localhost')
+    )
+      return [];
 
     return [
       {

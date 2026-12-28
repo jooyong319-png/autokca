@@ -40,11 +40,11 @@ export async function generateStaticParams() {
 export const dynamicParams = true;
 
 interface Params {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const question = await findBySlug(decode(params.slug));
+  const question = await findBySlug(decode((await params).slug));
   if (!question) return {};
 
   const [tally, counts] = await Promise.all([
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function QuestionPage({ params }: Params) {
-  const slug = decode(params.slug);
+  const slug = decode((await params).slug);
   const all = await catalog();
   const question = all.find(q => q.slug === slug);
   if (!question) notFound();

@@ -1,5 +1,5 @@
 import type { Post } from './index';
-import styles from '@/app/legal.module.css';
+import styles from '@/app/(polls)/legal.module.css';
 
 /* 🔴 이 글의 인용문은 **전부 실제 댓글 원문**이다. 오타·말줄임까지 그대로 둔다.
  *    다듬으면 읽기는 좋아지지만 그 순간 "우리가 쓴 말"이 된다 —
