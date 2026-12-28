@@ -8,7 +8,7 @@
     "contact": "Contacto",
     "language": "Idioma",
     "title": "Herramientas gratis de imagen, GIF y vídeo",
-    "description": "Edita fotos y GIF, convierte GIF a MP4 y quita el sonido de vídeos sin subir archivos.",
+    "description": "Comprime vídeos a un tamaño concreto, recorta clips, edita GIF y ajusta fotos en el navegador sin subir archivos.",
     "device": "Procesamiento local",
     "lead": "Tus archivos,",
     "accent": "a tu medida.",
@@ -196,6 +196,18 @@
       "Elimina la pista de audio",
       "Quita el sonido de un vídeo y guarda un MP4 sin audio. Compara el original y el resultado sin subir archivos.",
       "Elimina conversaciones privadas antes de compartir un vídeo y revisa el resultado. Las caras y los subtítulos siguen visibles."
+    ],
+    [
+      "Comprimir vídeo",
+      "Reduce el peso a un límite en MB",
+      "Comprime MP4, MOV o WebM al tamaño deseado. Ajusta la resolución y guarda el MP4 con o sin audio.",
+      "Si el límite es 10 MB, elige 10 MB. El modo automático ajusta la resolución y la tasa de bits. Verificamos el tamaño final."
+    ],
+    [
+      "Recortar vídeo",
+      "Guarda un fragmento en MP4",
+      "Usa la línea de tiempo o introduce el inicio y el final. Revisa la selección y guarda el MP4 con o sin audio.",
+      "Para guardar los cinco segundos centrales de un vídeo de 15 segundos, elige de 5 a 10 y revisa el fragmento."
     ]
   ],
   "media": {
@@ -280,6 +292,14 @@
     [
       "¿Cambia la calidad de imagen?",
       "Los vídeos H.264 compatibles se pueden copiar sin recodificar. Otros formatos compatibles pueden perder detalle al convertirse a H.264."
+    ],
+    [
+      "¿Y si el límite es demasiado bajo?",
+      "Hacemos hasta cuatro intentos. Prueba a recortar el vídeo, quitar el audio o subir el límite."
+    ],
+    [
+      "¿El corte es exacto?",
+      "Puede variar ligeramente según los fotogramas. El vídeo se guarda en H.264 y la pista de audio principal en AAC si se conserva."
     ]
   ],
   "video": {
@@ -298,6 +318,22 @@
     "preview": "No hay vista previa del original",
     "processing": "Procesando",
     "max": "Máximo",
-    "size": "Tamaño de salida"
+    "size": "Tamaño de salida",
+    "keep": "Mantener audio",
+    "auto": "Automático",
+    "estimate": "Tamaño estimado",
+    "bitrate": "Tasa máxima de vídeo (kbps)",
+    "compress": "Comprimir vídeo",
+    "trim": "Recortar selección",
+    "noFit": "Sube el límite, recorta el vídeo o quita el audio.",
+    "audioError": "Este navegador no puede codificar audio. Prueba otro o desactiva el audio.",
+    "range": "Elige un tramo válido de al menos 0,05 segundos.",
+    "fits": "El original ya cumple el límite. El resultado podría ser mayor.",
+    "selection": "Selección",
+    "check": "Solo se puede descargar si se cumple el límite.",
+    "sound": "Con audio",
+    "badRate": "Usa el modo automático o indica entre 32 y 12000 kbps.",
+    "stop": "Detener vista previa",
+    "maxSize": "Resolución máxima de salida"
   }
 }

@@ -27,7 +27,8 @@ export default function Continue({
   lang,
   onNext,
   blob,
-}: { blob: Blob } & MediaProps) {
+  hasAudio = false,
+}: { blob: Blob; hasAudio?: boolean } & MediaProps) {
   const { list } = localize(lang),
     e = messages[lang].edit;
   const mp4 = blob.type === 'video/mp4';
@@ -50,7 +51,7 @@ export default function Continue({
   return (
     <div className="continue">
       <strong>{e.next}</strong>
-      {(mp4 ? [8] : [9, 10, 12, 13, 14, 15])
+      {(mp4 ? [8, 17, 18, ...(hasAudio ? [16] : [])] : [9, 10, 12, 13, 14, 15])
         .filter((i) => i !== id)
         .map((i) => (
           <button

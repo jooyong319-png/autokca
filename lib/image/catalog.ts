@@ -135,6 +135,22 @@ export const tools = [
     'Remove sound from a video and save a silent MP4 without uploading it. Preview the original and check the result.',
     'For a clip with private conversation, remove the audio and check the preview before sharing. This does not blur faces or hide captions.',
   ],
+  [
+    'compress-video',
+    'Video compressor',
+    'Fit a video to a size limit',
+    'MP4, MOV, WebM',
+    'Compress MP4, MOV or WebM to a target size in MB. Choose a resolution, keep or remove audio and download MP4.',
+    'For a 10 MB attachment limit, choose 10 MB. Auto adjusts the resolution and video bitrate. We check the final file before offering a download.',
+  ],
+  [
+    'trim-video',
+    'Video trimmer',
+    'Save just the part you need',
+    'MP4, MOV, WebM',
+    'Trim a video using the timeline or enter start and end times. Preview the clip and export it as MP4 with optional audio.',
+    'To keep the middle five seconds of a 15-second video, enter 5 and 10. Preview the selection before saving.',
+  ],
 ].map(([slug, name, summary, formats, intro, tip], id) => ({
   slug,
   name,

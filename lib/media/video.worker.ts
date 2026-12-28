@@ -10,11 +10,15 @@ import {
   QTFF,
   WEBM,
   canEncodeVideo,
+  canEncodeAudio,
   QUALITY_HIGH,
 } from 'mediabunny';
 import { read, check, compositor } from './frames';
 import {
   dimensions,
+  validClip,
+  plan,
+  type VideoEdit,
   limits,
   type VideoJob,
   type VideoMeta,
@@ -126,6 +130,8 @@ async function run({ file, gif, mobile, settings }: VideoJob) {
         'heavy',
       );
       if (!settings) return send({ kind: 'ready', meta });
+      if (settings.edit)
+        return await exportEdit(file, meta, settings.edit, mobile);
       // Copy H.264 packets when possible. Only decode other formats if the browser supports encoding.
       if (meta.codec !== 'avc') {
         check(
@@ -172,7 +178,11 @@ self.onmessage = async ({ data }: { data: VideoJob }) => {
     send({
       kind: 'error',
       code:
-        code === 'heavy' || code === 'unsupported' || code === 'invalid'
+        code === 'noFit' ||
+        code === 'audioError' ||
+        code === 'heavy' ||
+        code === 'unsupported' ||
+        code === 'invalid'
           ? code
           : data.settings
             ? 'failed'
@@ -180,3 +190,119 @@ self.onmessage = async ({ data }: { data: VideoJob }) => {
     });
   }
 };
+
+async function exportEdit(
+  file: File,
+  meta: VideoMeta,
+  edit: VideoEdit,
+  mobile: boolean,
+) {
+  const cap = limits(mobile);
+  const trim = edit.mode === 'trim';
+  const keep = edit.audio && meta.audio > 0;
+  const { start, end } = edit;
+  const duration = trim ? end - start : meta.seconds;
+  check(
+    !trim ||
+      (start >= 0 && end <= meta.seconds + 0.001 && validClip(start, end)),
+  );
+  const budget = plan(meta, edit, mobile, file.size);
+  check(
+    trim ||
+      (budget.maxBytes > 0 &&
+        budget.maxBytes <= cap.mb * 1e6 &&
+        budget.rate >= 32000),
+    'noFit',
+  );
+  const audio = {
+    numberOfChannels: 2,
+    sampleRate: 48000,
+    bitrate: budget.audioRate,
+  };
+  if (keep) check(await canEncodeAudio('aac', audio), 'audioError');
+  let rate = budget.rate;
+  const maxAttempts = trim ? 1 : 4;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const input = open(file);
+    try {
+      const target = new BufferTarget();
+      const output = new Output({ format: new Mp4OutputFormat(), target });
+      target.onwrite = (_, end) => check(end <= cap.mb * 1e6, 'heavy');
+      const height = trim
+        ? cap.height
+        : Math.max(
+            144,
+            Math.floor(
+              budget.height *
+                (edit.height ? 1 : [1, 0.85, 0.65, 0.5][attempt - 1]),
+            ),
+          );
+      const size = dimensions(meta, height);
+      const bitrate = trim ? QUALITY_HIGH : rate;
+      check(await canEncodeVideo('avc', { ...size, bitrate }), 'unsupported');
+      const job = await Conversion.init({
+        input,
+        output,
+        tracks: 'primary',
+        tags: {},
+        showWarnings: false,
+        trim: trim ? { start, end: Math.min(end, meta.seconds) } : undefined,
+        copy: false,
+        video: {
+          codec: 'avc',
+          ...size,
+          fit: 'contain',
+          bitrate,
+          forceTranscode: true,
+        },
+        audio: keep
+          ? { codec: 'aac', ...audio, forceTranscode: true }
+          : { discard: true },
+      });
+      check(job.isValid, 'unsupported');
+      check(
+        job.utilizedTracks.length === (keep ? 2 : 1),
+        keep ? 'audioError' : 'unsupported',
+      );
+      let last = -1;
+      job.onProgress = (p) => {
+        const percent = Math.min(99, Math.floor(p * 100));
+        if (last !== percent) {
+          send({ kind: 'progress', percent, attempt });
+          last = percent;
+        }
+      };
+      await job.execute();
+      check(target.buffer?.byteLength, 'failed');
+      const length = target.buffer.byteLength;
+      if (!trim && length > budget.maxBytes) {
+        // Only the video budget can shrink when keeping AAC.
+        const audioBytes = (budget.audioRate * duration) / 8;
+        const next = Math.floor(
+          (rate * 0.8 * (budget.maxBytes - audioBytes)) /
+            Math.max(1, length - audioBytes),
+        );
+        if (rate === 32000 && edit.height) break;
+        rate = Math.max(32000, next);
+        continue;
+      }
+      const blob = new Blob([target.buffer], { type: 'video/mp4' });
+      const verify = open(blob);
+      try {
+        const result = await metadata(verify);
+        check(result.audio === (keep ? 1 : 0), 'audioError');
+        check(
+          result.codec === 'avc' && Math.abs(result.seconds - duration) <= 0.25,
+          'failed',
+        );
+        send({ kind: 'done', blob, meta: result, attempt });
+        return;
+      } finally {
+        verify.dispose();
+      }
+    } finally {
+      input.dispose();
+    }
+  }
+  throw Error('noFit');
+}

@@ -8,7 +8,7 @@
     "contact": "Contato",
     "language": "Idioma",
     "title": "Ferramentas grátis de imagem, GIF e vídeo",
-    "description": "Edite fotos e GIFs, converta GIF em MP4 e remova o som de vídeos no navegador sem enviar arquivos.",
+    "description": "Comprima vídeos até o tamanho desejado, corte trechos, edite GIFs e redimensione fotos no navegador sem enviar arquivos.",
     "device": "Processamento local",
     "lead": "Seus arquivos,",
     "accent": "na medida certa.",
@@ -196,6 +196,18 @@
       "Retire a faixa de áudio",
       "Remova o som do vídeo e salve um MP4 sem áudio. Compare o original com o resultado sem enviar arquivos.",
       "Remova conversas privadas antes de compartilhar um vídeo e confira o resultado. Rostos e legendas continuam visíveis."
+    ],
+    [
+      "Comprimir vídeo",
+      "Reduza o tamanho até o limite em MB",
+      "Comprima MP4, MOV ou WebM até o tamanho desejado. Ajuste a resolução e salve o MP4 com ou sem áudio.",
+      "Para anexos de até 10 MB, escolha 10 MB. O modo automático ajusta a resolução e a taxa de bits. Conferimos o tamanho final."
+    ],
+    [
+      "Cortar vídeo",
+      "Salve apenas um trecho em MP4",
+      "Use a linha do tempo ou informe o início e o fim. Confira o trecho e salve o MP4 com ou sem áudio.",
+      "Para guardar os cinco segundos centrais de um vídeo de 15 segundos, selecione de 5 a 10 e confira o trecho."
     ]
   ],
   "media": {
@@ -280,6 +292,14 @@
     [
       "A qualidade da imagem muda?",
       "Vídeos H.264 compatíveis podem ser copiados sem recodificação. Outros formatos compatíveis podem perder detalhes ao converter para H.264."
+    ],
+    [
+      "E se o limite for baixo demais?",
+      "Fazemos até quatro tentativas. Corte o vídeo, remova o áudio ou aumente o limite."
+    ],
+    [
+      "O corte é exato?",
+      "O tempo pode variar um pouco conforme os quadros. O vídeo usa H.264 e a faixa principal de áudio usa AAC quando mantida."
     ]
   ],
   "video": {
@@ -298,6 +318,22 @@
     "preview": "Prévia do original indisponível",
     "processing": "Processando",
     "max": "Máximo",
-    "size": "Tamanho de saída"
+    "size": "Tamanho de saída",
+    "keep": "Manter áudio",
+    "auto": "Automático",
+    "estimate": "Tamanho estimado",
+    "bitrate": "Taxa máxima de vídeo (kbps)",
+    "compress": "Comprimir vídeo",
+    "trim": "Cortar seleção",
+    "noFit": "Aumente o limite, corte o vídeo ou remova o áudio.",
+    "audioError": "Este navegador não codifica áudio. Tente outro navegador ou desative o áudio.",
+    "range": "Selecione um trecho válido de pelo menos 0,05 segundo.",
+    "fits": "O original já cabe no limite. O resultado pode ficar maior.",
+    "selection": "Seleção",
+    "check": "O download só fica disponível se o tamanho real respeitar o limite.",
+    "sound": "Com áudio",
+    "badRate": "Use o modo automático ou informe de 32 a 12000 kbps.",
+    "stop": "Parar prévia",
+    "maxSize": "Resolução máxima de saída"
   }
 }

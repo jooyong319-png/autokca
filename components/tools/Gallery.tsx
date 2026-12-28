@@ -43,11 +43,13 @@ const icons = [
   Layers,
   FileVideo,
   VolumeX,
+  ChevronsDownUp,
+  Scissors,
 ];
 const groups = [
   [0, 1, 2, 3, 4, 5, 6, 7],
   [11, 9, 10, 12, 13, 14, 8],
-  [15, 16],
+  [17, 18, 15, 16],
 ];
 export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
   const { ui: u, list, link } = localize(lang),
@@ -98,7 +100,7 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     category === 2
       ? [[], [...groups[1], 15], []]
       : category === 3
-        ? [[], [], [8, 15, 16]]
+        ? [[], [], [8, ...groups[2]]]
         : groups;
   const picks = visible.map((ids, i) =>
     ids.filter((id) => {
@@ -107,11 +109,16 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
       const keywords = [
         t.name,
         t.summary,
+        id === 17
+          ? 'compress video mb 동영상 압축 비디오 용량 줄이기'
+          : id === 18
+            ? 'video cutter trim clip 동영상 편집 자르기'
+            : '',
         t.intro,
         t.formats,
         t.slug,
         catalog[id].name,
-        id >= 8 && id !== 16 ? 'gif 움짤 ジフ' : '',
+        id >= 8 && id <= 15 ? 'gif 움짤 ジフ' : '',
         id === 8 || id >= 15 ? '동영상 비디오 movie video mp4' : '',
       ]
         .join(' ')
@@ -227,7 +234,7 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
           </button>
         ))}
       </div>
-      {!category && !query.trim() && cards([0, 8, 11], m.featured, true)}
+      {!category && !query.trim() && cards([0, 17, 11], m.featured, true)}
       <div className="sections">
         {picks.map((ids, i) =>
           ids.length ? (

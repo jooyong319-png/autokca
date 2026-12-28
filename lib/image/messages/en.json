@@ -8,7 +8,7 @@
     "contact": "Contact",
     "language": "Language",
     "title": "Free image, GIF and video tools",
-    "description": "Resize photos, edit GIFs, convert GIF to MP4 and remove audio from videos in your browser. No uploads.",
+    "description": "Compress video to a target size, trim clips, edit GIFs and resize photos in your browser without uploading files.",
     "device": "On-device processing",
     "lead": "Make your files",
     "accent": "fit.",
@@ -177,6 +177,14 @@
     [
       "Will the picture quality change?",
       "Compatible H.264 video can be copied without re-encoding. Other supported codecs are converted to H.264 and may lose some detail."
+    ],
+    [
+      "What if my target is too small?",
+      "We try up to four passes. If the limit is still out of reach, trim the video, remove audio or raise the limit."
+    ],
+    [
+      "Will the cut match my times exactly?",
+      "The cut follows frame boundaries, so small differences are possible. The output uses H.264 video and, if selected, the main audio track in AAC."
     ]
   ],
   "video": {
@@ -195,6 +203,22 @@
     "preview": "Original preview unavailable",
     "processing": "Processing",
     "max": "Up to",
-    "size": "Actual size"
+    "size": "Actual size",
+    "keep": "Keep audio",
+    "auto": "Automatic",
+    "estimate": "Estimated size",
+    "bitrate": "Video bitrate cap (kbps)",
+    "compress": "Compress video",
+    "trim": "Trim video",
+    "noFit": "Increase the size limit, shorten the clip or turn off audio.",
+    "audioError": "Cannot encode audio in this browser. Try another browser or turn off audio.",
+    "range": "Choose a valid range of at least 0.05 seconds.",
+    "fits": "The original already fits. Re-encoding may make it larger.",
+    "selection": "Selection",
+    "check": "The file must fit the limit before you can download it.",
+    "sound": "Audio included",
+    "badRate": "Choose Auto or enter 32–12000 kbps.",
+    "stop": "Stop preview",
+    "maxSize": "Output may be resized to"
   }
 }

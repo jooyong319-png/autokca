@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from 'react';
 import {
   FileVideo,
   VolumeX,
+  Scissors,
+  ChevronsDownUp,
   Download,
   RotateCcw,
   ShieldCheck,
@@ -11,12 +13,17 @@ import {
 import { localize, messages } from '@/lib/image/i18n';
 import {
   dimensions,
+  initialTarget,
+  validClip,
+  plan,
+  type VideoEdit,
   limits,
   type VideoReply,
   type VideoMeta,
   type VideoJob,
 } from '@/lib/media/video';
 import Continue, { type MediaProps } from './Continue';
+import { VideoOptions, ClipTimeline } from './VideoOptions';
 function useUrl(file?: Blob) {
   const [src, set] = useState('');
   useEffect(() => {
@@ -46,7 +53,25 @@ export default function VideoStudio({
   const { ui: u, list } = localize(lang),
     { video: v, media: m, edit: e } = messages[lang],
     t = list[id],
-    gif = id === 15;
+    gif = id === 15,
+    compress = id === 17,
+    trim = id === 18,
+    editing = compress || trim;
+  const [attempt, pass] = useState(1);
+  const [edit, setEdit] = useState<VideoEdit>({
+    mode: trim ? 'trim' : 'compress',
+    start: 0,
+    end: 0,
+    target: 10,
+    height: 0,
+    audio: true,
+    bitrate: 0,
+  });
+  function change(patch: Partial<VideoEdit>) {
+    clear();
+    setEdit((prev) => ({ ...prev, ...patch }));
+  }
+  const Icon = trim ? Scissors : compress ? ChevronsDownUp : VolumeX;
   const [mobile, setMobile] = useState<boolean>();
   const [file, setFile] = useState<File>(),
     [meta, inspect] = useState<VideoMeta>(),
@@ -69,12 +94,19 @@ export default function VideoStudio({
     output = useUrl(result?.blob);
   const showOutput = !!result && !original;
   const size = meta ? dimensions(meta, height) : null;
-  const invalid =
-    !Number.isInteger(plays) ||
-    plays < 1 ||
-    plays > 20 ||
-    (!!meta && meta.seconds * plays > cap.seconds + 0.001);
-  const silent = !gif && meta?.audio === 0;
+  const invalid = trim
+    ? !validClip(edit.start, edit.end)
+    : compress
+      ? !Number.isFinite(edit.target) ||
+        edit.target < 0.001 ||
+        edit.target > cap.mb ||
+        (edit.bitrate !== 0 && (edit.bitrate < 32 || edit.bitrate > 12000)) ||
+        !!(file && meta && plan(meta, edit, !!mobile, file.size).rate < 32000)
+      : !Number.isInteger(plays) ||
+        plays < 1 ||
+        plays > 20 ||
+        (!!meta && meta.seconds * plays > cap.seconds + 0.001);
+  const silent = id === 16 && meta?.audio === 0;
   function event(name: string, values: Record<string, string | number> = {}) {
     (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
       'event',
@@ -117,6 +149,7 @@ export default function VideoStudio({
     };
     clear();
     progress(0);
+    pass(1);
     working(true);
     player.current?.pause();
     if (!convert) {
@@ -138,6 +171,7 @@ export default function VideoStudio({
         if (task.current !== worker) return;
         if (d.kind === 'progress') {
           progress(d.percent);
+          pass(d.attempt ?? 1);
           return;
         }
         if (d.kind === 'error') {
@@ -147,6 +181,16 @@ export default function VideoStudio({
         stop();
         if (d.kind === 'ready') {
           inspect(d.meta);
+          if (editing)
+            setEdit({
+              mode: trim ? 'trim' : 'compress',
+              start: 0,
+              end: Math.floor(d.meta.seconds * 1000) / 1000,
+              target: initialTarget(d.meta, f.size),
+              height: 0,
+              audio: d.meta.audio > 0,
+              bitrate: 0,
+            });
           event('video_input_checked', {
             video_codec: d.meta.codec,
             audio_present: Number(d.meta.audio > 0),
@@ -156,6 +200,8 @@ export default function VideoStudio({
           event('process_success', {
             processing_ms: elapsed(),
             video_codec: d.meta.codec,
+            attempts: d.attempt ?? 1,
+            audio_present: Number(d.meta.audio > 0),
           });
         }
       };
@@ -163,9 +209,20 @@ export default function VideoStudio({
         file: f,
         gif,
         mobile: small,
-        settings: convert ? { height, plays, background } : undefined,
+        settings: convert
+          ? { height, plays, background, edit: editing ? edit : undefined }
+          : undefined,
       };
-      if (convert) event('process_start');
+      if (convert)
+        event(
+          'process_start',
+          editing
+            ? {
+                keep_audio: Number(edit.audio),
+                resolution: edit.height || 'auto',
+              }
+            : {},
+        );
       worker.postMessage(job);
     } catch {
       fail('failed');
@@ -191,7 +248,13 @@ export default function VideoStudio({
     <>
       {busy && (
         <div className="video-status" role="status">
-          {meta ? v.processing + ' · ' + pct + '%' : v.checking}
+          {meta
+            ? (compress ? m.attempt + ' ' + attempt + '/4 · ' : '') +
+              v.processing +
+              ' · ' +
+              pct +
+              '%'
+            : v.checking}
           <progress max={100} value={meta ? pct : undefined} />
           <button
             onClick={() => {
@@ -222,7 +285,11 @@ export default function VideoStudio({
   const note = (
     <small>
       {maxMB} MB · {cap.seconds} s ·{' '}
-      {gif ? m.frames + ' · 500' : 'H.264 · ' + v.max + ' 4K'}
+      {editing
+        ? 'MP4 · ' + cap.height + 'p'
+        : gif
+          ? m.frames + ' · 500'
+          : 'H.264 · ' + v.max + ' 4K'}
     </small>
   );
   return (
@@ -269,7 +336,7 @@ export default function VideoStudio({
             {gif ? (
               <FileVideo size={44} color="#5543dc" />
             ) : (
-              <VolumeX size={44} color="#5543dc" />
+              <Icon size={44} color="#5543dc" />
             )}
             <strong>{drag ? u.drop : t.formats}</strong>
             {chooser}
@@ -344,6 +411,18 @@ export default function VideoStudio({
                   )
                 )}
               </div>
+              {trim && !showOutput && (
+                <ClipTimeline
+                  src={source}
+                  player={player}
+                  meta={meta}
+                  edit={edit}
+                  change={change}
+                  busy={busy}
+                  lang={lang}
+                  canPreview={!previewError}
+                />
+              )}
               <div className="video-facts">
                 <strong>
                   {showOutput ? e.result : u.original} ·{' '}
@@ -355,7 +434,9 @@ export default function VideoStudio({
                 s
                 <span>
                   {showOutput
-                    ? v.none
+                    ? result.meta.audio
+                      ? v.sound
+                      : v.none
                     : gif
                       ? m.frames + ' · ' + meta.count
                       : v.tracks + ' · ' + meta.audio}
@@ -363,8 +444,18 @@ export default function VideoStudio({
               </div>
             </section>
             <aside className="panel">
-              <strong>{gif ? u.settings : t.name}</strong>
-              {gif && size ? (
+              <strong>{gif || editing ? u.settings : t.name}</strong>
+              {editing ? (
+                <VideoOptions
+                  lang={lang}
+                  file={file}
+                  mobile={!!mobile}
+                  meta={meta}
+                  busy={busy}
+                  edit={edit}
+                  change={change}
+                />
+              ) : gif && size ? (
                 <fieldset disabled={busy} onChange={clear}>
                   <label>
                     {v.plays}
@@ -424,7 +515,13 @@ export default function VideoStudio({
                       className="primary"
                       onClick={() => run(file, true)}
                     >
-                      {gif ? v.convert : v.mute}
+                      {trim
+                        ? v.trim
+                        : compress
+                          ? v.compress
+                          : gif
+                            ? v.convert
+                            : v.mute}
                     </button>
                   )}
               {result && output && (
@@ -433,7 +530,12 @@ export default function VideoStudio({
                     <strong>
                       {bytes(file.size)} → {bytes(result.blob.size)}
                     </strong>
-                    {v.none} · MP4
+                    {result.meta.audio ? v.sound : v.none} · MP4
+                    {compress && (
+                      <div>
+                        {result.blob.size.toLocaleString(lang)} {u.within}
+                      </div>
+                    )}
                   </div>
                   <a
                     className="primary"
@@ -449,6 +551,7 @@ export default function VideoStudio({
                     lang={lang}
                     onNext={onNext}
                     blob={result.blob}
+                    hasAudio={!!result.meta.audio}
                   />
                 </>
               )}
