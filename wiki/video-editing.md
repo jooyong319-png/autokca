@@ -1,6 +1,6 @@
 # Autoke 2-C-2 · 동영상 압축과 구간 자르기
 
-2026-12-29 로컬 구현. 운영 미배포. [개발 홈](http://127.0.0.1:35214/ko) · [[video-tools]] · [[gif-editing]]
+2026-12-29 [운영 배포 완료](https://autokca.com/ko) · [c9ac33e](https://github.com/jooyong319-png/autokca/commit/c9ac33e439317254b39abf85e4ef33da377b1d00) · Vercel dpl_3RaV1Z7zfcxtc9yaXm414TEmh9an READY. [개발 홈](http://127.0.0.1:35214/ko) · [[video-tools]] · [[gif-editing]]
 
 ## 사용 방법
 
@@ -14,8 +14,15 @@
 - lib/media/video.ts가 영상 길이와 오디오 96 kbps, 컨테이너 여유분으로 예상 용량과 비트레이트를 계산한다. lib/media/video.worker.ts에서 Mediabunny로 재인코딩한 후 실제 바이트를 검사한다. 상한을 넘으면 영상 비트레이트와 자동 해상도를 낮춰 최대 4회 시도한다. 원본보다 작다는 보장은 없다. 조건을 충족하지 못하면 다운로드를 제공하지 않는다.
 - GA4의 tool_id는 compress-video, trim-video다. process_start에서 keep_audio, resolution을, process_success에서 processing_ms, attempts, audio_present를 확인한다. process_error의 stage와 error_code로 입력 오류와 변환 오류를 구분한다. tool_chain_available, tool_chain, next_tool은 기존 방식과 같다. 파일명과 파일 내용은 전달하지 않는다. 로컬에서는 gtag 대체 함수로 호출을 확인했다.
 
-## 검증
+## 로컬 검증
 
 - Edge 1440×900, 모바일 에뮬레이션 390×900에서 영어·한국어·일본어·스페인어·포르투갈어의 홈·도구·안내 각 21개 경로, 총 210회 검사. 프로덕션 빌드의 105개 정적 URL과 대체 언어 링크 630개를 확인했다.
 - 6초 영상을 1.24~4.48초로 자른 뒤 0.14 MB 이하로 압축했다. 10개 언어·화면 조합에서 내려받은 MP4 20개를 ffprobe로 검사했다. 별도 신호가 있는 오디오 샘플은 자동 해상도에서 0.18 MB 상한을 충족했고 0.11 MB에서는 초과 파일을 제공하지 않았다.
 - 드래그·미리보기·오류·취소·재시도·언어 변경·오디오 제외·이전 결과 해제도 확인했다. 실제 휴대폰, Safari, 최대 크기 부하, GA4 서버 수신은 미검증이다. 스크립트와 화면, 파일, 로그는 C:/Make_Web/seo-audit/ottoke-market/phase2c2/에 보관한다.
+
+## 2026-12-29 운영 검증
+
+- [구간 자르기](https://autokca.com/ko/trim-video)와 [목표 용량 압축](https://autokca.com/ko/compress-video)을 영어·한국어·일본어·스페인어·포르투갈어에서 실행했다. Edge 데스크톱 1440×900과 모바일 에뮬레이션 390×900으로 각 언어 21개 경로, 총 210회 HTTP 200, 언어와 대표 URL, 가로 넘침 검사를 통과했다. 사이트맵과 HTML에서 대표 주소 105개와 대체 언어 링크 630개가 일치했다.
+- MP4·MOV·WebM 샘플로 1.24~4.48초를 자르고 0.14 MB로 압축한 다음 소리 제거 화면까지 연결했다. 내려받은 MP4 20개 모두 영상 길이 3.24초와 AAC 트랙을 유지했다. 압축 결과 10개는 120,654~120,875바이트였다.
+- 별도 오디오 신호가 있는 6초 영상은 0.18 MB 설정에서 156,775바이트로 출력됐고 디코딩한 오디오에 신호가 있었다. 0.11 MB에서는 noFit 안내와 다운로드 차단을 확인했다. 드래그·미리보기·무음 저장·취소 후 재시도·언어 전환·이전 결과 해제도 통과했다.
+- GA4 dataLayer에서 처리·다운로드·연속 작업 이벤트와 파일명 제외를 확인했다. 외부 요청을 차단해 실제 GA4 수신은 확인하지 않았다. 실제 휴대폰·Safari·최대 용량 부하 시험은 별도다. 운영 캡처와 로그는 C:/Make_Web/seo-audit/ottoke-market/prod-c9ac33e/에 보관한다.
