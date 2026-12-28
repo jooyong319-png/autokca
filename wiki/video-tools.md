@@ -1,6 +1,6 @@
 # Autoke 2-C-1 · 동영상 처리
 
-2026-12-28 로컬 구현 및 검증 완료. 운영 미배포. [개발 홈](http://127.0.0.1:35214/ko) · [[gif-editing]] · [[media-tools]]
+2026-12-28 [운영 배포 완료](https://autokca.com/ko) · [92d0197](https://github.com/jooyong319-png/autokca/commit/92d0197f302f8b8d034d659a1f736c43671e9c81) · Vercel dpl_5rht7PAw7AmWJsJPaPTKwpV1nkWU READY. [개발 홈](http://127.0.0.1:35214/ko) · [[gif-editing]] · [[media-tools]]
 
 ## 기능과 제한
 
@@ -16,9 +16,16 @@
 - process_start, process_success, process_error, process_cancel, download_click과 tool_chain_available, tool_chain을 사용한다. processing_ms는 처리 시간이다. 실패율은 같은 도구의 stage=export인 process_error 수를 process_start 수로 나눈다. stage=inspect는 입력 확인 오류로 구분한다. 파일명과 내용은 제외한다.
 - 로컬에서 gtag 대체 함수로 호출을 검증했다. 운영 GA4 수신과 사용자 정의 측정기준 등록은 확인하지 않았다.
 
-## 검증 기록
+## 로컬 검증 기록
 
 - 자료 폴더 C:/Make_Web/seo-audit/ottoke-market/phase2c1/에 스크립트, 로그, 화면과 출력 파일이 있다. FFmpeg와 ffprobe는 검증 전용이다.
 - Edge 1440×900과 모바일 에뮬레이션 390×900에서 5개 언어 총 190회 경로 검사, 빌드 결과 canonical과 og:url 및 대체 링크 570개 검사 통과.
 - 신규 MP4 다운로드 20건을 검사했다. 12프레임 1.2초 GIF를 두 번 재생하면 24프레임 2.4초가 되고 지정한 파란 배경으로 출력됐다. 오디오가 포함된 MP4, MOV, WebM 샘플의 결과는 영상 한 트랙, 오디오 0개였다. MP4와 MOV의 H.264 패킷 해시는 원본과 일치했다.
 - 무음 파일, 손상 파일, 취소 후 재시도, 설정 변경 후 다운로드 해제, GIF 크기 변경 → MP4 → GIF 왕복 확인. 실제 휴대폰과 Safari, 최대 용량 장시간 부하 검사는 미실시.
+
+## 2026-12-28 운영 검증
+
+- [GIF → MP4](https://autokca.com/ko/gif-to-mp4)와 [동영상 소리 제거](https://autokca.com/ko/mute-video)를 영어·한국어·일본어·스페인어·포르투갈어로 실행했다. Edge 데스크톱 1440×900 및 모바일 에뮬레이션 390×900에서 언어당 19개 주소를 열어 190회 HTTP 200, 언어·대표 URL·가로 넘침을 검사했다. 사이트맵과 HTML의 95개 대표 주소, 대체 링크 570개가 일치했다.
+- 다운로드한 MP4 20건 모두 H.264 영상 단일 트랙, 오디오 0개였다. 투명 GIF 결과 10건은 파란 배경과 2회 재생 설정에서 24프레임, 2.4초였다. 음소거 결과 10건은 480×270, 2초였다. MP4와 MOV의 H.264 패킷 해시가 원본과 일치했고 WebM도 MP4로 변환됐다.
+- 손상·무음 입력, 파일 교체, 원본 비교, 언어 전환, 21회 재생 차단, 취소와 재시도, GIF → MP4 → GIF 왕복을 확인했다. 도구 전환 후 입력 검사는 새 작업대가 준비된 뒤 진행한다.
+- GA4 dataLayer에서 도구·언어·처리·다운로드 및 연속 편집 이벤트를 확인했다. 외부 분석 요청을 차단해 실제 수신은 미검증이다. 실제 휴대폰과 Safari, 대용량 부하 시험은 별도다. 캡처, 출력, 검증 스크립트는 C:/Make_Web/seo-audit/ottoke-market/prod-92d0197/에 있다.
