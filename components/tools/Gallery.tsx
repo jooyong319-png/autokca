@@ -12,6 +12,10 @@ import {
   Film,
   Ratio,
   ChevronsDownUp,
+  Clapperboard,
+  Scissors,
+  Gauge,
+  Layers,
   Search,
   X,
   ShieldCheck,
@@ -31,8 +35,15 @@ const icons = [
   Film,
   ChevronsDownUp,
   Ratio,
+  Clapperboard,
+  Scissors,
+  Gauge,
+  Layers,
 ];
-const groups = [[0, 1, 2, 3, 4, 5, 6, 7], [9, 10], [8]];
+const groups = [
+  [0, 1, 2, 3, 4, 5, 6, 7],
+  [11, 9, 10, 12, 13, 14, 8],
+];
 export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
   const { ui: u, list, link } = localize(lang),
     m = messages[lang].media;
@@ -44,7 +55,12 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     if (!ids.length) return null;
     return (
       <section className={feature ? 'featured' : 'collection'}>
-        <h2>{title}</h2>
+        <h2>
+          {title}
+          {home && !feature && (
+            <small className="tool-count">{ids.length}</small>
+          )}
+        </h2>
         <div className="cards">
           {ids.map((id) => {
             const t = list[id],
@@ -75,12 +91,13 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     );
   const picks = groups.map((ids, i) =>
     ids.filter((id) => {
-      if (category !== 0 && category !== i + 1 && !(category === 2 && id === 8))
+      if (category !== 0 && category !== i + 1 && !(category === 3 && id === 8))
         return false;
       const t = list[id];
       const keywords = [
         t.name,
         t.summary,
+        t.intro,
         t.formats,
         t.slug,
         catalog[id].name,
@@ -200,7 +217,7 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
           </button>
         ))}
       </div>
-      {!category && !query.trim() && cards([8, 0, 9], m.featured, true)}
+      {!category && !query.trim() && cards([0, 8, 11], m.featured, true)}
       <div className="sections">
         {picks.map((ids, i) =>
           ids.length ? (
@@ -208,7 +225,14 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
               key={i}
               className={i === 0 ? 'photos' : i === 1 ? 'gifs' : 'videos'}
             >
-              {cards(ids, [u.gallery, m.gifTools, m.videoTools][i])}
+              {cards(
+                ids,
+                [
+                  u.gallery,
+                  category === 3 ? m.videoTools : m.gifTools,
+                  m.videoTools,
+                ][i],
+              )}
             </div>
           ) : null,
         )}

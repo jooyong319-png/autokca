@@ -8,7 +8,7 @@
     "contact": "Contato",
     "language": "Idioma",
     "title": "Ferramentas grátis de imagem, GIF e vídeo",
-    "description": "Redimensione fotos, comprima GIFs animados e converta vídeos em GIF no navegador sem enviar arquivos.",
+    "description": "Redimensione fotos, crie GIFs com imagens ou vídeos, corte animações e extraia quadros sem enviar arquivos.",
     "device": "Processamento local",
     "lead": "Seus arquivos,",
     "accent": "na medida certa.",
@@ -160,6 +160,30 @@
       "Ajuste a escala da animação",
       "Altere a largura ou a porcentagem mantendo a proporção e o tempo de cada quadro.",
       "Com 50%, cada lado fica pela metade. O número de quadros é mantido. A transparência é binária."
+    ],
+    [
+      "Criar GIF",
+      "Anime uma sequência de fotos",
+      "Combine imagens JPG, PNG ou WebP em um GIF. Ordene as fotos e defina a duração de cada uma e o tamanho máximo.",
+      "Quatro fotos de 500 ms formam um ciclo de dois segundos. A primeira define a proporção e as outras se ajustam sem cortes."
+    ],
+    [
+      "Cortar GIF",
+      "Salve um trecho da animação",
+      "Corte o início ou o fim de um GIF quadro a quadro. Veja a seleção e compare o tamanho antes de baixar.",
+      "Se o último quadro repetir o primeiro, volte um quadro. As duas extremidades são incluídas."
+    ],
+    [
+      "Alterar velocidade do GIF",
+      "Acelere ou desacelere a animação",
+      "Ajuste a velocidade de 0,25× a 4× sem remover quadros e compare a duração com a original.",
+      "A 2×, seis segundos geralmente viram três. O tempo é arredondado em intervalos de 10 ms com mínimo de 20 ms."
+    ],
+    [
+      "Separar GIF",
+      "Extraia quadros em PNG ou JPG",
+      "Salve um quadro do GIF em PNG ou JPG ou baixe todos os quadros em um arquivo ZIP.",
+      "Para figurinhas transparentes escolha PNG. O JPG preenche as áreas transparentes com branco."
     ]
   ],
   "media": {
@@ -198,5 +222,44 @@
     "larger": "O original é menor. Reduza as cores ou a largura.",
     "zero": "Sem áudio · Apenas codecs compatíveis",
     "action": "Ajuste as opções, execute a ferramenta e confira o GIF antes de baixar."
-  }
+  },
+  "edit": {
+    "next": "Continuar editando",
+    "delay": "Duração (ms)",
+    "first": "Primeiro quadro",
+    "last": "Último quadro",
+    "speed": "Velocidade",
+    "extract": "Extrair todos",
+    "save": "Salvar quadro",
+    "repeat": "Repetições extras",
+    "sort": "Arraste ou use as setas para ordenar",
+    "min": "Adicione pelo menos duas fotos",
+    "preview": "Prévia",
+    "invalid": "Escolha imagens JPG, PNG ou WebP.",
+    "split": "Selecione um quadro ou exporte todos.",
+    "reduce": "O limite pode reduzir a resolução e as cores.",
+    "limit": "O GIF excede o limite da próxima ferramenta. Ajuste as opções ou baixe o arquivo.",
+    "result": "Resultado",
+    "frame": "Quadro",
+    "pause": "Pausar",
+    "play": "Reproduzir"
+  },
+  "gifFaq": [
+    [
+      "Como exibir uma foto por mais tempo?",
+      "Aumente a duração dela. Para um título, experimente 1500 ms em vez de 500 ms."
+    ],
+    [
+      "Por que o arquivo ficou maior?",
+      "Reconstruir os quadros pode aumentar o tamanho. Continue com a compressão para definir um limite."
+    ],
+    [
+      "O número de quadros muda?",
+      "Todos são mantidos. Intervalos muito curtos podem limitar a velocidade real."
+    ],
+    [
+      "As imagens ficam incompletas?",
+      "Cada imagem inclui as partes visíveis dos quadros anteriores."
+    ]
+  ]
 }

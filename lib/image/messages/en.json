@@ -8,7 +8,7 @@
     "contact": "Contact",
     "language": "Language",
     "title": "Free image, GIF and video tools",
-    "description": "Resize photos, compress animated GIFs and turn video clips into GIFs in your browser. No uploads.",
+    "description": "Resize photos, make GIFs from images or video, trim animations and extract frames. Your files stay in your browser.",
     "device": "On-device processing",
     "lead": "Make your files",
     "accent": "fit.",
@@ -131,5 +131,44 @@
     "larger": "The original is smaller. Try fewer colors or a narrower width.",
     "zero": "No sound · Only browser-compatible codecs",
     "action": "Choose your settings, run the tool and download the GIF after previewing it."
-  }
+  },
+  "edit": {
+    "next": "Continue editing",
+    "delay": "Delay (ms)",
+    "first": "First frame",
+    "last": "Last frame",
+    "speed": "Speed",
+    "extract": "Extract all frames",
+    "save": "Save frame",
+    "repeat": "Repeat count",
+    "sort": "Drag to reorder or use the arrows",
+    "min": "Add at least two images",
+    "preview": "Preview",
+    "invalid": "Images must be JPG, PNG or WebP.",
+    "split": "Choose a frame or export the full sequence.",
+    "reduce": "Size limits can reduce resolution and colors.",
+    "limit": "Adjust settings or download to continue. This GIF exceeds the next tool’s limit.",
+    "result": "Result",
+    "frame": "Frame",
+    "pause": "Pause",
+    "play": "Play"
+  },
+  "gifFaq": [
+    [
+      "How can I make one photo stay longer?",
+      "Increase that photo’s delay in milliseconds. For a title card, try 1500 ms instead of 500 ms."
+    ],
+    [
+      "Why did my shorter GIF get larger?",
+      "Rebuilding complete frames can add data. Continue to GIF compression to set a size limit."
+    ],
+    [
+      "Does this change the frame count?",
+      "No. Each frame keeps its place. Very short delays may limit the actual speed."
+    ],
+    [
+      "Will I get incomplete frames?",
+      "Each exported picture includes the previous layers needed to display that frame."
+    ]
+  ]
 }

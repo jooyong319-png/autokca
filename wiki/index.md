@@ -1,5 +1,7 @@
 # index — Autoke · 오또케 위키 페이지 카탈로그
 
+- [[gif-editing]] — Autoke 2-B GIF 도구 4종과 연속 편집, GA4 이벤트, 5개 언어 85개 경로 로컬 검증. 운영 미배포
+
 - [[media-tools]] — Autoke 2-A 홈 및 GIF 도구 3종, 5개 언어 65개 경로 운영 검증, fecdc38 배포 완료
 
 - [[image-tools]] — 2026-12-28 Autoke 이미지 도구 8종, 5개 언어와 SEO 50개 경로 검증, 기존 투표 홈 /polls, 350cc01 운영 배포 완료

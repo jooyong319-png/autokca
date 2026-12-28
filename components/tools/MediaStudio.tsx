@@ -11,6 +11,7 @@ import {
 import { localize, messages } from '@/lib/image/i18n';
 import type { Lang } from '@/lib/image/locales';
 import type { Meta, Result } from '@/lib/media/types';
+import Continue, { type MediaProps, trackGif } from './Continue';
 import { execute } from '@/lib/media/client';
 
 function useBlob(blob?: Blob) {
@@ -35,7 +36,13 @@ function bytes(n: number, lang: Lang) {
     (n / 1000000).toLocaleString(lang, { maximumFractionDigits: 3 }) + ' MB'
   );
 }
-export default function MediaStudio({ id, lang }: { id: number; lang: Lang }) {
+export default function MediaStudio({
+  id,
+  lang,
+  incoming,
+  consumed,
+  onNext,
+}: MediaProps) {
   const { ui: u, list } = localize(lang),
     m = messages[lang].media,
     t = list[id];
@@ -84,13 +91,15 @@ export default function MediaStudio({ id, lang }: { id: number; lang: Lang }) {
       (start < 0 || seconds > maxSeconds || end > (meta?.seconds ?? 0))) ||
     (!!target && (+target <= 0 || +target > 64));
   function track(name: string) {
-    const ga = (window as Window & { gtag?: (...args: unknown[]) => void })
-      .gtag;
-    ga?.('event', name, { tool_id: t.slug, language: lang });
+    trackGif(name, t.slug, lang);
   }
   useEffect(() => {
     setMobile(matchMedia('(max-width:700px)').matches);
     track('tool_view');
+    if (incoming) {
+      void choose(incoming);
+      consumed?.();
+    }
     return () => task.current?.abort();
   }, []);
   function clear() {
@@ -574,6 +583,12 @@ export default function MediaStudio({ id, lang }: { id: number; lang: Lang }) {
                     <Download size={18} />
                     {u.download} GIF · {bytes(result.blob.size, lang)}
                   </a>
+                  <Continue
+                    blob={result.blob}
+                    id={id}
+                    lang={lang}
+                    onNext={onNext}
+                  />
                 </>
               )}
             </aside>

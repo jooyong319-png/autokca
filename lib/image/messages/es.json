@@ -8,7 +8,7 @@
     "contact": "Contacto",
     "language": "Idioma",
     "title": "Herramientas gratis de imagen, GIF y vídeo",
-    "description": "Redimensiona fotos, comprime GIF animados y convierte vídeos en GIF en tu navegador, sin subir archivos.",
+    "description": "Ajusta fotos, crea GIF con imágenes o vídeos, recorta animaciones y extrae fotogramas sin subir archivos.",
     "device": "Procesamiento local",
     "lead": "Tus archivos,",
     "accent": "a tu medida.",
@@ -160,6 +160,30 @@
       "Ajusta la escala de la animación",
       "Cambia el ancho o el porcentaje y conserva la proporción y los tiempos de cada fotograma.",
       "Al 50 % ambos lados se reducen a la mitad. Se mantiene el número de fotogramas. La transparencia es binaria."
+    ],
+    [
+      "Crear GIF",
+      "Anima una serie de fotos",
+      "Combina imágenes JPG, PNG o WebP en un GIF. Ordena las fotos y ajusta la duración de cada una y el peso máximo.",
+      "Cuatro fotos de 500 ms forman un ciclo de dos segundos. La primera fija la proporción y las demás se ajustan sin recortes."
+    ],
+    [
+      "Recortar GIF",
+      "Guarda un tramo de la animación",
+      "Recorta el inicio o el final de un GIF por fotogramas. Reproduce la selección y compara el peso antes de descargar.",
+      "Si la última imagen repite la primera, retrocede un fotograma. Ambos extremos se incluyen."
+    ],
+    [
+      "Cambiar velocidad de GIF",
+      "Acelera o ralentiza la animación",
+      "Ajusta la velocidad de 0,25× a 4× sin eliminar fotogramas y compara la duración con la original.",
+      "A 2×, seis segundos suelen pasar a tres. La duración se redondea a intervalos de 10 ms con un mínimo de 20 ms."
+    ],
+    [
+      "Separar GIF",
+      "Extrae fotogramas PNG o JPG",
+      "Guarda un fotograma del GIF como PNG o JPG o descarga la secuencia completa en un ZIP.",
+      "Para pegatinas transparentes elige PNG. JPG rellena las zonas transparentes de blanco."
     ]
   ],
   "media": {
@@ -198,5 +222,44 @@
     "larger": "El original pesa menos. Reduce los colores o el ancho.",
     "zero": "Sin audio · Solo códecs compatibles",
     "action": "Ajusta las opciones, ejecuta la herramienta y revisa el GIF antes de descargarlo."
-  }
+  },
+  "edit": {
+    "next": "Seguir editando",
+    "delay": "Duración (ms)",
+    "first": "Primer fotograma",
+    "last": "Último fotograma",
+    "speed": "Velocidad",
+    "extract": "Extraer todos",
+    "save": "Guardar fotograma",
+    "repeat": "Repeticiones extra",
+    "sort": "Arrastra o usa las flechas para ordenar",
+    "min": "Añade al menos dos fotos",
+    "preview": "Vista previa",
+    "invalid": "Elige imágenes JPG, PNG o WebP.",
+    "split": "Elige un fotograma o exporta todos.",
+    "reduce": "El límite puede reducir la resolución y los colores.",
+    "limit": "El GIF supera el límite de la siguiente herramienta. Ajusta los valores o descarga el archivo.",
+    "result": "Resultado",
+    "frame": "Fotograma",
+    "pause": "Pausa",
+    "play": "Reproducir"
+  },
+  "gifFaq": [
+    [
+      "¿Cómo mantengo una foto más tiempo?",
+      "Aumenta su duración. Para un título, prueba con 1500 ms en lugar de 500 ms."
+    ],
+    [
+      "¿Por qué aumentó el peso?",
+      "Reconstruir los fotogramas puede añadir datos. Continúa con la compresión para fijar un límite."
+    ],
+    [
+      "¿Cambia la cantidad de fotogramas?",
+      "Se conservan todos. Los intervalos muy breves pueden limitar la velocidad real."
+    ],
+    [
+      "¿Se guardan imágenes incompletas?",
+      "Cada imagen incluye las partes visibles de los fotogramas anteriores."
+    ]
+  ]
 }

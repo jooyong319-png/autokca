@@ -5,11 +5,12 @@ import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo } from '@/lib/image/i18n';
 import { Gallery } from './Gallery';
 import dynamic from 'next/dynamic';
+const GifEditor = dynamic(() => import('./GifEditor'));
 const Studio = dynamic(() => import('./Studio'));
 const MediaStudio = dynamic(() => import('./MediaStudio'));
 export default function ToolSite({
   initial,
-  slug,
+  slug: original,
   email,
   base,
 }: {
@@ -18,21 +19,37 @@ export default function ToolSite({
   email: string;
   base: string;
 }) {
+  const [slug, setSlug] = useState(original);
+  const [incoming, receive] = useState<File>();
+
   const [lang, setLang] = useState(initial);
   const { ui: u, list, link } = localize(lang);
   const t = list.find((t) => t.slug === slug);
-  function switchTo(l: Lang) {
+  function onNext(next: string, file: File) {
+    receive(file);
+    setSlug(next);
+    switchTo(lang, next);
+    window.scrollTo(0, 0);
+  }
+  function switchTo(l: Lang, slugToShow = slug) {
     // Keep the workspace mounted. A direct request to this URL uses the same static metadata.
     history.replaceState(
       null,
       '',
-      pathFor(l, slug) + location.search + location.hash,
+      pathFor(l, slugToShow) + location.search + location.hash,
     );
     setLang(l);
     document.documentElement.lang = l;
-    const { title, description, locale } = seo(l, slug);
+    const { title, description, locale } = seo(l, slugToShow);
     document.title = title;
-    const url = base + pathFor(l, slug);
+    document
+      .querySelectorAll<HTMLLinkElement>('link[hreflang]')
+      .forEach((a) => {
+        a.href =
+          base +
+          pathFor(langs.find((v) => v === a.hreflang) ?? 'en', slugToShow);
+      });
+    const url = base + pathFor(l, slugToShow);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
     for (const [k, v] of Object.entries({
       description,
@@ -86,9 +103,7 @@ export default function ToolSite({
             <p>{u.intro}</p>
             <h2 id="privacy">{u.privacy}</h2>
             <p>{u.data}</p>
-            <p>
-              {u.analytics}
-            </p>
+            <p>{u.analytics}</p>
             <h2 id="terms">{u.terms}</h2>
             <p>{u.rules}</p>
             <h2 id="contact">{u.contact}</h2>
@@ -99,8 +114,24 @@ export default function ToolSite({
         ) : (
           <>
             {t &&
-              (t.id >= 8 ? (
-                <MediaStudio id={t.id} lang={lang} />
+              (t.id >= 11 ? (
+                <GifEditor
+                  key={slug}
+                  id={t.id}
+                  lang={lang}
+                  incoming={incoming}
+                  consumed={() => receive(undefined)}
+                  onNext={onNext}
+                />
+              ) : t.id >= 8 ? (
+                <MediaStudio
+                  key={slug}
+                  incoming={incoming}
+                  consumed={() => receive(undefined)}
+                  onNext={onNext}
+                  id={t.id}
+                  lang={lang}
+                />
               ) : (
                 <Studio id={t.id} lang={lang} />
               ))}
@@ -108,11 +139,22 @@ export default function ToolSite({
               <section className="guide">
                 <h2>{u.guide}</h2>
                 <p>
-                  {t.formats} · {t.intro}{' '}
-                  {t.id >= 8 ? messages[lang].media.action : u.steps}
+                  {t.id < 11 && t.formats + ' · '}
+                  {t.intro}{' '}
+                  {t.id >= 11
+                    ? ''
+                    : t.id >= 8
+                      ? messages[lang].media.action
+                      : u.steps}
                 </p>
                 <p>{t.tip}</p>
                 <h2>{u.faq}</h2>
+                {t.id >= 11 && (
+                  <details>
+                    <summary>{messages[lang].gifFaq[t.id - 11][0]}</summary>
+                    <p>{messages[lang].gifFaq[t.id - 11][1]}</p>
+                  </details>
+                )}
                 <details>
                   <summary>{u.local}</summary>
                   <p>{u.data}</p>
