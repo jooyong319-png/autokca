@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
+  Files,
+  FileOutput,
+  LayoutGrid,
   Scaling,
   Minimize2,
   FileImage,
@@ -45,9 +48,15 @@ const icons = [
   VolumeX,
   ChevronsDownUp,
   Scissors,
+  Files,
+  FileOutput,
+  LayoutGrid,
+  FileImage,
+  Images,
 ];
 const groups = [
-  [0, 1, 2, 3, 4, 5, 6, 7],
+  [0, 1, 2, 3, 4, 5, 7],
+  [19, 20, 21, 22, 23, 6],
   [11, 9, 10, 12, 13, 14, 8],
   [17, 18, 15, 16],
 ];
@@ -91,17 +100,16 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     return (
       <div id="tools">
         {cards(
-          list.filter((t) => t.id !== except).map((t) => t.id),
+          except >= 19
+            ? [19, 20, 21, 22, 23, 6].filter((i) => i !== except)
+            : list.filter((t) => t.id !== except).map((t) => t.id),
           u.more,
         )}
       </div>
     );
-  const visible =
-    category === 2
-      ? [[], [...groups[1], 15], []]
-      : category === 3
-        ? [[], [], [8, ...groups[2]]]
-        : groups;
+  const visible = category
+    ? [[...groups[0], 6], groups[1], [...groups[2], 15], [8, ...groups[3]]]
+    : groups;
   const picks = visible.map((ids, i) =>
     ids.filter((id) => {
       if (category !== 0 && category !== i + 1) return false;
@@ -114,12 +122,21 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
           : id === 18
             ? 'video cutter trim clip 동영상 편집 자르기'
             : '',
+        id === 19
+          ? 'pdf 병합 결합 합치기 combine join'
+          : id === 20
+            ? 'pdf 분할 추출 나누기 extract'
+            : id === 21
+              ? 'pdf 순서 회전 삭제 복사 rotate reorder delete'
+              : '',
         t.intro,
         t.formats,
         t.slug,
         catalog[id].name,
         id >= 8 && id <= 15 ? 'gif 움짤 ジフ' : '',
-        id === 8 || id >= 15 ? '동영상 비디오 movie video mp4' : '',
+        id === 8 || (id >= 15 && id < 19)
+          ? '동영상 비디오 movie video mp4'
+          : '',
       ]
         .join(' ')
         .toLowerCase();
@@ -199,6 +216,28 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
               />
             ))}
           </g>
+          <g transform="rotate(7 273 165)">
+            <rect
+              x="240"
+              y="143"
+              width="79"
+              height="44"
+              rx="12"
+              fill="#be364f"
+              stroke="white"
+              strokeWidth="4"
+            />
+            <text
+              x="279"
+              y="173"
+              fill="white"
+              fontSize="22"
+              fontWeight="800"
+              textAnchor="middle"
+            >
+              PDF
+            </text>
+          </g>
           <g transform="rotate(-7 158 167)">
             <rect
               x="113"
@@ -224,7 +263,7 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
         </svg>
       </section>
       <div className="filters">
-        {[u.all, m.image, 'GIF', m.video].map((v, i) => (
+        {[u.all, m.image, 'PDF', 'GIF', m.video].map((v, i) => (
           <button
             key={i}
             aria-pressed={i === category}
@@ -234,15 +273,20 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
           </button>
         ))}
       </div>
-      {!category && !query.trim() && cards([0, 17, 11], m.featured, true)}
+      {!category && !query.trim() && cards([0, 19, 17], m.featured, true)}
       <div className="sections">
         {picks.map((ids, i) =>
           ids.length ? (
-            <div
-              key={i}
-              className={i === 0 ? 'photos' : i === 1 ? 'gifs' : 'videos'}
-            >
-              {cards(ids, [u.gallery, m.gifTools, m.videoTools][i])}
+            <div key={i} className={['photos', 'pdfs', 'gifs', 'videos'][i]}>
+              {cards(
+                ids,
+                [
+                  u.gallery,
+                  messages[lang].pdf.heading,
+                  m.gifTools,
+                  m.videoTools,
+                ][i],
+              )}
             </div>
           ) : null,
         )}

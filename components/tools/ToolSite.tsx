@@ -5,6 +5,7 @@ import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo } from '@/lib/image/i18n';
 import { Gallery } from './Gallery';
 import dynamic from 'next/dynamic';
+const PdfStudio = dynamic(() => import('./PdfStudio'));
 const VideoStudio = dynamic(() => import('./VideoStudio'));
 const GifEditor = dynamic(() => import('./GifEditor'));
 const Studio = dynamic(() => import('./Studio'));
@@ -115,7 +116,16 @@ export default function ToolSite({
         ) : (
           <>
             {t &&
-              (t.id >= 15 ? (
+              (t.id >= 19 ? (
+                <PdfStudio
+                  key={slug}
+                  id={t.id}
+                  lang={lang}
+                  incoming={incoming}
+                  consumed={() => receive(undefined)}
+                  onNext={onNext}
+                />
+              ) : t.id >= 15 ? (
                 <VideoStudio
                   key={slug}
                   id={t.id}
@@ -143,7 +153,14 @@ export default function ToolSite({
                   lang={lang}
                 />
               ) : (
-                <Studio id={t.id} lang={lang} />
+                <Studio
+                  key={slug}
+                  incoming={incoming}
+                  consumed={() => receive(undefined)}
+                  onNext={onNext}
+                  id={t.id}
+                  lang={lang}
+                />
               ))}
             {t && (
               <section className="guide">
@@ -158,8 +175,17 @@ export default function ToolSite({
                       : u.steps}
                 </p>
                 <p>{t.tip}</p>
+                {t.id >= 19 && <p>{messages[lang].pdf.caution}</p>}
                 <h2>{u.faq}</h2>
-                {t.id >= 11 && (
+                {t.id >= 19 && (
+                  <>
+                    <details>
+                      <summary>{messages[lang].pdfFaq[t.id - 19][0]}</summary>
+                      <p>{messages[lang].pdfFaq[t.id - 19][1]}</p>
+                    </details>
+                  </>
+                )}
+                {t.id >= 11 && t.id < 19 && (
                   <details>
                     <summary>{messages[lang].gifFaq[t.id - 11][0]}</summary>
                     <p>{messages[lang].gifFaq[t.id - 11][1]}</p>

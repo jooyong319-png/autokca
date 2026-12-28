@@ -1,4 +1,5 @@
 'use client';
+import Continue, { trackGif, type MediaProps } from './Continue';
 import { localize } from '@/lib/image/i18n';
 import type { Lang } from '@/lib/image/locales';
 import { useState, useEffect, useRef } from 'react';
@@ -38,19 +39,21 @@ function useUrl(file?: Blob) {
   }, [file]);
   return pair && pair.file === file ? pair.url : undefined;
 }
-function event(id: number, name: string) {
-  const ga = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-  ga?.('event', name, { tool_id: tools[id].slug });
-}
 export default function Studio({
   id,
   home = false,
+  incoming,
+  consumed,
+  onNext,
   lang,
-}: {
+}: MediaProps & {
   id: number;
   home?: boolean;
   lang: Lang;
 }) {
+  function event(id: number, name: string) {
+    trackGif(name, tools[id].slug, lang);
+  }
   const { ui: u, list, link } = localize(lang);
   function message(code: string) {
     const [k, n] = code.split(':');
@@ -105,6 +108,10 @@ export default function Studio({
   }
   useEffect(() => {
     event(id, 'tool_view');
+    if (incoming) {
+      choose([incoming]);
+      consumed?.();
+    }
   }, [id]);
   useEffect(() => {
     function paste(e: ClipboardEvent) {
@@ -561,6 +568,14 @@ export default function Studio({
                       {u.retryBad}
                     </button>
                   </p>
+                )}
+                {id === 6 && output && (
+                  <Continue
+                    blob={result.blob}
+                    id={id}
+                    lang={lang}
+                    onNext={onNext}
+                  />
                 )}
                 {output && (
                   <a

@@ -7,8 +7,8 @@
     "terms": "Termos de uso",
     "contact": "Contato",
     "language": "Idioma",
-    "title": "Ferramentas grátis de imagem, GIF e vídeo",
-    "description": "Comprima vídeos até o tamanho desejado, corte trechos, edite GIFs e redimensione fotos no navegador sem enviar arquivos.",
+    "title": "Ferramentas grátis de PDF, imagem, GIF e vídeo",
+    "description": "Junte ou divida PDFs, transforme páginas em imagens, redimensione fotos, edite GIFs e comprima vídeos sem enviar arquivos.",
     "device": "Processamento local",
     "lead": "Seus arquivos,",
     "accent": "na medida certa.",
@@ -208,6 +208,36 @@
       "Salve apenas um trecho em MP4",
       "Use a linha do tempo ou informe o início e o fim. Confira o trecho e salve o MP4 com ou sem áudio.",
       "Para guardar os cinco segundos centrais de um vídeo de 15 segundos, selecione de 5 a 10 e confira o trecho."
+    ],
+    [
+      "Juntar PDF",
+      "Combine documentos em ordem",
+      "Junte vários PDFs em um arquivo. Confira as primeiras páginas e ordene os documentos antes de exportar.",
+      "Coloque a capa no início, adicione os anexos e confira o total de páginas."
+    ],
+    [
+      "Dividir PDF",
+      "Extraia intervalos ou páginas individuais",
+      "Separe capítulos de um PDF. Escolha intervalos, uma página por arquivo ou grupos com número fixo de páginas.",
+      "Use 1-3,5 para pular a página 4 e gerar dois arquivos. Baixe os dois em ZIP."
+    ],
+    [
+      "Organizar PDF",
+      "Mova, gire, duplique ou exclua páginas",
+      "Organize um PDF digitalizado usando miniaturas. Selecione páginas para girar, duplicar ou excluir e salve uma cópia.",
+      "No celular, use as setas. O número da miniatura indica a página original."
+    ],
+    [
+      "PDF para JPG",
+      "Salve páginas com qualidade ajustável",
+      "Transforme páginas inteiras em JPG para compartilhar. Escolha as páginas, a resolução e a qualidade JPEG.",
+      "Comece com 96 DPI para mensagens. Para letras pequenas, aumente a resolução e confira a imagem."
+    ],
+    [
+      "PDF para PNG",
+      "Exporte imagens sem perdas",
+      "Transforme páginas de PDF em PNG para apresentações. Selecione o intervalo e a resolução e baixe individualmente ou em ZIP.",
+      "Para linhas finas, experimente 150 DPI. Resoluções maiores exigem mais memória."
     ]
   ],
   "media": {
@@ -335,5 +365,58 @@
     "badRate": "Use o modo automático ou informe de 32 a 12000 kbps.",
     "stop": "Parar prévia",
     "maxSize": "Resolução máxima de saída"
-  }
+  },
+  "pdf": {
+    "heading": "Ferramentas de PDF",
+    "choose": "Escolher PDF",
+    "files": "Arquivos",
+    "range": "Intervalo",
+    "each": "Por página",
+    "every": "A cada N páginas",
+    "outputs": "Arquivos de saída",
+    "rotate": "Girar",
+    "rotateAll": "Girar tudo",
+    "duplicate": "Duplicar",
+    "undo": "Desfazer",
+    "select": "Selecionar tudo",
+    "clear": "Limpar seleção",
+    "resolution": "Resolução",
+    "export": "Exportar",
+    "invalid": "Confira os intervalos e evite repetir páginas.",
+    "encrypted": "PDF criptografado. Escolha um PDF sem proteção.",
+    "bad": "Não foi possível ler o PDF. Tente outro arquivo.",
+    "limit": "Limite de arquivos ou páginas excedido.",
+    "caution": "Guarde o original. Formulários, marcadores e assinaturas digitais podem ser perdidos.",
+    "minimum": "Escolha pelo menos dois PDFs.",
+    "selected": "Seleção",
+    "per": "Por arquivo",
+    "total": "Total",
+    "move": "Selecione as páginas para editar. Arraste ou use as setas para mover.",
+    "all": "Todas as páginas",
+    "large": "Resultado muito grande. Reduza a resolução ou o número de páginas.",
+    "pages": "Páginas PDF",
+    "edit": "Editar resultado"
+  },
+  "pdfFaq": [
+    [
+      "O tamanho da página muda?",
+      "Cada página mantém o tamanho original. Para mover páginas individuais, abra o resultado em Organizar PDF."
+    ],
+    [
+      "E as páginas restantes?",
+      "Ao dividir cinco páginas de duas em duas, o último PDF terá apenas a quinta página."
+    ],
+    [
+      "Posso desfazer uma exclusão?",
+      "Clique em Desfazer antes de sair. Mantenha pelo menos uma página."
+    ],
+    [
+      "Extrai fotos individuais?",
+      "Cada imagem inclui a página completa com texto e margens."
+    ],
+    [
+      "Posso selecionar o texto?",
+      "PNG mantém os pixels renderizados sem perdas. Guarde o PDF para copiar o texto."
+    ]
+  ]
 }

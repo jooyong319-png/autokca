@@ -7,8 +7,8 @@
     "terms": "Terms of use",
     "contact": "Contact",
     "language": "Language",
-    "title": "Free image, GIF and video tools",
-    "description": "Compress video to a target size, trim clips, edit GIFs and resize photos in your browser without uploading files.",
+    "title": "Free PDF, image, GIF and video tools",
+    "description": "Merge or split PDFs, export pages as images, resize photos, edit GIFs and compress videos without uploading files.",
     "device": "On-device processing",
     "lead": "Make your files",
     "accent": "fit.",
@@ -220,5 +220,58 @@
     "badRate": "Choose Auto or enter 32–12000 kbps.",
     "stop": "Stop preview",
     "maxSize": "Output may be resized to"
-  }
+  },
+  "pdf": {
+    "heading": "PDF tools",
+    "choose": "Choose PDF",
+    "files": "Files",
+    "range": "Range",
+    "each": "Each page",
+    "every": "Every N pages",
+    "outputs": "Output files",
+    "rotate": "Rotate",
+    "rotateAll": "Rotate all",
+    "duplicate": "Duplicate",
+    "undo": "Undo",
+    "select": "Select all",
+    "clear": "Clear selection",
+    "resolution": "Resolution",
+    "export": "Export",
+    "invalid": "Check page numbers and ranges. Use each page only once.",
+    "encrypted": "This PDF is encrypted. Choose an unprotected PDF.",
+    "bad": "Cannot read this PDF. Try a different file.",
+    "limit": "File or page limit exceeded.",
+    "caution": "Keep the original. Forms, bookmarks and digital signatures may not carry over.",
+    "minimum": "Select two or more PDFs.",
+    "selected": "Selected",
+    "per": "Per file",
+    "total": "Total",
+    "move": "Select pages to edit. Drag or use the arrows to reorder.",
+    "all": "All pages",
+    "large": "Output is too large. Select fewer pages or lower the resolution.",
+    "pages": "PDF pages",
+    "edit": "Edit result"
+  },
+  "pdfFaq": [
+    [
+      "Will pages be resized?",
+      "Each page keeps its own size. To move individual pages, open the result in Organize PDF."
+    ],
+    [
+      "What happens to the last group?",
+      "With five pages and a group size of two, the last PDF contains just page five."
+    ],
+    [
+      "Can I undo a deletion?",
+      "Use Undo before leaving this tool. Keep at least one page when exporting."
+    ],
+    [
+      "Does this extract individual photos?",
+      "Each image includes the whole visible page, including text and margins."
+    ],
+    [
+      "Will the text stay selectable?",
+      "PNG preserves rendered pixels without lossy compression. Keep the PDF for selectable text."
+    ]
+  ]
 }

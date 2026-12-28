@@ -31,15 +31,24 @@ export default function Continue({
 }: { blob: Blob; hasAudio?: boolean } & MediaProps) {
   const { list } = localize(lang),
     e = messages[lang].edit;
+  const pdf = blob.type === 'application/pdf',
+    image = blob.type.startsWith('image/') && blob.type !== 'image/gif';
   const mp4 = blob.type === 'video/mp4';
-  const allowed = mp4
+  const allowed = pdf
     ? blob.size <=
-      limits(
-        typeof window !== 'undefined' &&
-          window.matchMedia('(max-width:700px)').matches,
-      ).mb *
+      (typeof window !== 'undefined' &&
+      window.matchMedia('(max-width:700px)').matches
+        ? 20
+        : 50) *
         1e6
-    : blob.size <= 25e6;
+    : mp4
+      ? blob.size <=
+        limits(
+          typeof window !== 'undefined' &&
+            window.matchMedia('(max-width:700px)').matches,
+        ).mb *
+          1e6
+      : blob.size <= 25e6;
   const seen = useRef<Blob | null>(null);
   useEffect(() => {
     if (allowed && seen.current !== blob) {
@@ -47,11 +56,27 @@ export default function Continue({
       trackGif('tool_chain_available', list[id].slug, lang);
     }
   }, [allowed, blob, id, lang, list]);
-  if (!allowed) return <p>{e.limit}</p>;
+  if (!allowed)
+    return (
+      <p>
+        {pdf
+          ? messages[lang].pdf.limit
+          : image
+            ? messages[lang].ui.fileLimit
+            : e.limit}
+      </p>
+    );
   return (
     <div className="continue">
       <strong>{e.next}</strong>
-      {(mp4 ? [8, 17, 18, ...(hasAudio ? [16] : [])] : [9, 10, 12, 13, 14, 15])
+      {(pdf
+        ? [19, 20, 21, 22, 23]
+        : image
+          ? [0, 1, blob.type === 'image/png' ? 5 : 6]
+          : mp4
+            ? [8, 17, 18, ...(hasAudio ? [16] : [])]
+            : [9, 10, 12, 13, 14, 15]
+      )
         .filter((i) => i !== id)
         .map((i) => (
           <button
@@ -60,9 +85,21 @@ export default function Continue({
               trackGif('tool_chain', list[id].slug, lang, list[i].slug);
               onNext(
                 list[i].slug,
-                new File([blob], mp4 ? 'autoke.mp4' : 'autoke.gif', {
-                  type: blob.type,
-                }),
+                new File(
+                  [blob],
+                  pdf
+                    ? 'autoke.pdf'
+                    : image
+                      ? blob.type === 'image/png'
+                        ? 'autoke.png'
+                        : 'autoke.jpg'
+                      : mp4
+                        ? 'autoke.mp4'
+                        : 'autoke.gif',
+                  {
+                    type: blob.type,
+                  },
+                ),
               );
             }}
           >
