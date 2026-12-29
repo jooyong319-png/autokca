@@ -1,6 +1,6 @@
 # index — autokca · 오또케 위키 페이지 카탈로그
 
-- [[workspace-ux]] — autokca 표기 통일과 UX 감사 10개 개선, 다국어·모바일 로컬 검증. 운영 배포 전
+- [[workspace-ux]] — autokca 표기 통일과 UX 감사 10개 개선, 8acc299 운영 배포, 5개 언어 데스크톱·모바일 검증 완료
 
 - [[pdf-tools]] — 3-A PDF 도구 5개, 연속 작업, 24개 도구와 130개 경로. e358a02 운영 배포 및 검증 완료
 
