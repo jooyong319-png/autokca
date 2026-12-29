@@ -3,7 +3,7 @@ import { Play, Pause } from 'lucide-react';
 import { messages } from '@/lib/image/i18n';
 import type { Lang } from '@/lib/image/locales';
 import {
-  dimensions,
+  editSize,
   validClip,
   minimumClipSeconds,
   limits,
@@ -199,7 +199,7 @@ export function VideoOptions({
     cap = limits(mobile);
   const budget = plan(meta, edit, mobile, file.size);
   const compress = edit.mode === 'compress';
-  const size = dimensions(meta, compress ? budget.height : cap.height);
+  const size = editSize(meta, edit, compress ? budget.height : cap.height);
   return (
     <fieldset className="video-options" disabled={busy}>
       {compress && (
@@ -302,7 +302,7 @@ export function VideoOptions({
               {m.duration} · {+Math.max(0, edit.end - edit.start).toFixed(3)} s
             </strong>
             <span>
-              {v.maxSize} · {size.width} × {size.height} px
+              {edit.crop ? v.size : v.maxSize} · {size.width} × {size.height} px
             </span>
           </>
         )}

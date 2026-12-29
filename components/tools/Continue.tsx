@@ -74,7 +74,7 @@ export default function Continue({
         : image
           ? [0, 1, blob.type === 'image/png' ? 5 : 6]
           : mp4
-            ? [8, 17, 18, ...(hasAudio ? [16] : [])]
+            ? [8, 17, 18, 24, ...(hasAudio ? [16] : [])]
             : [9, 10, 12, 13, 14, 15]
       )
         .filter((i) => i !== id)

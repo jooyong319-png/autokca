@@ -1,0 +1,736 @@
+{
+  "labels": {
+    "en": [
+      "Worked example",
+      "Settings",
+      "Check the result",
+      "Related tool"
+    ],
+    "ko": [
+      "활용 예시",
+      "추천 설정",
+      "결과 확인",
+      "관련 도구"
+    ],
+    "ja": [
+      "活用例",
+      "設定の目安",
+      "仕上がりの確認",
+      "関連ツール"
+    ],
+    "es": [
+      "Ejemplo práctico",
+      "Ajustes",
+      "Cómo comprobarlo",
+      "Herramienta relacionada"
+    ],
+    "pt": [
+      "Exemplo prático",
+      "Configuração",
+      "Como conferir",
+      "Ferramenta relacionada"
+    ]
+  },
+  "examples": {
+    "compress-image-to-kb": {
+      "related": "resize-image",
+      "en": [
+        "A 50 KB application photo",
+        "Suppose a form requires 300 × 400 px. Start with a 3:4 portrait, choose 50 KB and enter 300 px with the ratio locked.",
+        "Confirm 300 × 400 and at most 50,000 bytes. If the face looks blocky, crop away empty space in the source before retrying."
+      ],
+      "ko": [
+        "지원서에 넣을 50 KB 증명사진",
+        "제출 규격이 300 × 400 px라면 3:4 세로 사진을 준비하세요. 50 KB를 선택하고 비율을 유지한 채 가로에 300을 입력하세요.",
+        "결과가 300 × 400 px이고 50,000바이트 이하인지 확인하세요. 얼굴이 뭉개지면 원본의 불필요한 여백을 먼저 잘라 보세요."
+      ],
+      "ja": [
+        "応募用の顔写真を50 KBに収める",
+        "指定が300 × 400 pxなら、縦横比が縦4対横3の写真を用意します。50 KBを選び、比率を固定して幅を300にします。",
+        "300 × 400 px、50,000バイト以下が目安です。顔が粗く見えたら元の写真の余白を切り取ってから試してください。"
+      ],
+      "es": [
+        "Foto de 50 KB para una solicitud",
+        "Si piden 300 × 400 px, usa un retrato vertical 3:4. Elige 50 KB, conserva la proporción y escribe 300 en el ancho.",
+        "Comprueba que mida 300 × 400 y ocupe hasta 50 000 bytes. Si la cara se ve pixelada, recorta primero el espacio sobrante del original."
+      ],
+      "pt": [
+        "Foto de 50 KB para inscrição",
+        "Se o formulário pedir 300 × 400 px, use um retrato vertical 3:4. Selecione 50 KB, mantenha a proporção e defina a largura como 300.",
+        "Confira se a foto tem 300 × 400 px e até 50.000 bytes. Se o rosto ficar quadriculado, recorte primeiro o espaço vazio do original."
+      ]
+    },
+    "resize-image": {
+      "related": "bulk-image-resizer",
+      "en": [
+        "A wide newsletter banner",
+        "Fit a 1600 × 900 photo into 1200 × 400. Unlock the ratio and compare crop with padding.",
+        "A centered crop keeps only the middle 400 of 675 scaled rows. Use padding if the headline near the top disappears."
+      ],
+      "ko": [
+        "뉴스레터에 넣을 가로 배너",
+        "1600 × 900 사진을 1200 × 400 배너로 만들려면 비율 유지를 끄고 중앙 자르기와 여백 추가를 비교하세요.",
+        "중앙 자르기를 쓰면 축소된 높이 675 px 중 가운데 400 px만 남아요. 위쪽 제목이 잘리면 여백 추가를 선택하세요."
+      ],
+      "ja": [
+        "メールマガジンの横長バナー",
+        "1600 × 900の写真を1200 × 400にするには、比率の固定を解除し、中央の切り抜きと余白の追加を比べます。",
+        "中央を切り抜くと縮小後の高さ675 pxのうち中央の400 pxが残ります。上の見出しが切れたら余白を付けます。"
+      ],
+      "es": [
+        "Cabecera para un boletín",
+        "Para pasar de 1600 × 900 a 1200 × 400, desbloquea la proporción y compara el recorte central con el relleno.",
+        "El recorte conserva las 400 filas centrales de las 675 escaladas. Añade márgenes si desaparece el título superior."
+      ],
+      "pt": [
+        "Banner para uma newsletter",
+        "Para ajustar uma foto de 1600 × 900 a 1200 × 400, destrave a proporção e compare o corte central com o preenchimento.",
+        "O corte mantém as 400 linhas centrais das 675 após a redução. Use margens se o título no topo desaparecer."
+      ]
+    },
+    "compress-image": {
+      "related": "compress-image-to-kb",
+      "en": [
+        "Keep fabric texture in a catalog",
+        "Export the same product photo twice at 85% and 65% quality. Keep the pixel dimensions unchanged.",
+        "Inspect seams and fine patterns at 100% zoom. Choose the smaller copy only if the weave still looks distinct."
+      ],
+      "ko": [
+        "옷감 질감을 살린 쇼핑몰 사진",
+        "같은 상품 사진을 원본 해상도 그대로 품질 85%와 65%로 각각 저장하세요.",
+        "100% 배율에서 박음질과 잔무늬를 비교하세요. 올이 구분될 때만 용량이 작은 쪽을 쓰세요."
+      ],
+      "ja": [
+        "服の生地感を残す商品写真",
+        "解像度を変えずに同じ写真を品質85%と65%で保存します。",
+        "等倍で縫い目と細かな柄を比較します。織り目が判別できれば軽い方を使えます。"
+      ],
+      "es": [
+        "Mostrar la textura de una prenda",
+        "Guarda la misma foto al 85 % y al 65 % de calidad sin cambiar sus dimensiones.",
+        "Amplía al 100 % y compara las costuras. Elige la copia más ligera si aún distingues la trama."
+      ],
+      "pt": [
+        "Preservar a textura de uma roupa",
+        "Exporte a mesma foto com qualidade de 85% e 65% sem mudar a resolução.",
+        "Compare as costuras com zoom de 100%. Use a cópia menor se ainda conseguir distinguir a trama do tecido."
+      ]
+    },
+    "webp-to-jpg": {
+      "related": "webp-to-png",
+      "en": [
+        "A product photo for a JPG-only listing",
+        "Place a transparent WebP on the same background color as the listing. Use white for a white catalog.",
+        "Zoom in on the shadow under the product. A colored rim is easiest to spot against the final page background."
+      ],
+      "ko": [
+        "JPG만 받는 쇼핑몰에 상품 등록하기",
+        "투명 WebP의 배경을 상품 목록의 바탕색에 맞추세요. 흰색 목록이라면 흰색을 선택하세요.",
+        "상품 아래 그림자를 확대해 보세요. 테두리에 다른 색이 남는지는 실제 목록 배경 위에서 가장 잘 보여요."
+      ],
+      "ja": [
+        "JPG限定の商品登録",
+        "透明なWebPの背景色を商品一覧の背景に合わせます。白いカタログなら白を選びます。",
+        "商品下の影を拡大します。縁の色が浮いていないか実際の掲載面で確認します。"
+      ],
+      "es": [
+        "Ficha de producto que solo admite JPG",
+        "Usa el color del catálogo como fondo del WebP transparente. Elige blanco para un catálogo blanco.",
+        "Amplía la sombra bajo el producto. Los bordes de otro color se detectan mejor sobre la página final."
+      ],
+      "pt": [
+        "Anúncio que só aceita JPG",
+        "Escolha a cor do catálogo como fundo do WebP transparente. Use branco em um catálogo branco.",
+        "Amplie a sombra sob o produto. Confira no fundo da página final se apareceu um contorno de outra cor."
+      ]
+    },
+    "webp-to-png": {
+      "related": "webp-to-jpg",
+      "en": [
+        "A logo for a dark slide",
+        "Convert the still WebP to PNG and place it over a dark rectangle in your slide editor.",
+        "Check the holes in letters as well as the corners. A white box already baked into the source will still be white."
+      ],
+      "ko": [
+        "어두운 발표 자료에 넣을 로고",
+        "정지 WebP를 PNG로 변환한 후 슬라이드에서 어두운 사각형 위에 올려 보세요.",
+        "모서리와 글자 안쪽 구멍까지 확인하세요. 원본에 흰색으로 그려진 영역은 변환 후에도 흰색으로 남아요."
+      ],
+      "ja": [
+        "暗いスライドに載せるロゴ",
+        "静止画のWebPをPNGに変換し、スライド上で暗い長方形の上に置きます。",
+        "四隅と文字の内側を見ます。元画像で白く塗られた部分は白いまま残ります。"
+      ],
+      "es": [
+        "Logotipo para una diapositiva oscura",
+        "Convierte el WebP estático a PNG y colócalo sobre un rectángulo oscuro en la presentación.",
+        "Revisa las esquinas y los huecos de las letras. Las zonas pintadas de blanco en el original seguirán blancas."
+      ],
+      "pt": [
+        "Logotipo em um slide escuro",
+        "Converta o WebP estático em PNG e coloque a imagem sobre um retângulo escuro no slide.",
+        "Confira os cantos e o interior das letras. As áreas pintadas de branco no original continuam brancas."
+      ]
+    },
+    "png-to-jpg": {
+      "related": "compress-image",
+      "en": [
+        "A photo-heavy flyer for email",
+        "Use the flyer’s paper color as the JPG background and try 90% quality for the first export.",
+        "Read the smallest date and scan the QR code from the saved JPG. Keep the PNG if the edges blur."
+      ],
+      "ko": [
+        "이메일로 보낼 행사 전단",
+        "사진이 많은 전단은 배경을 전단의 종이색에 맞추고 품질 90%로 먼저 저장하세요.",
+        "저장한 JPG에서 가장 작은 날짜를 읽고 QR 코드를 스캔해 보세요. 경계가 흐려졌다면 원본 PNG를 쓰세요."
+      ],
+      "ja": [
+        "写真入りのチラシをメールで送る",
+        "背景を紙の色に合わせ、まず品質90%で書き出します。",
+        "保存したJPGで小さな日付を読み、QRコードを読み取ります。輪郭が崩れたら元のPNGを使います。"
+      ],
+      "es": [
+        "Enviar un cartel por correo",
+        "Para un cartel con fotos, elige el color del papel como fondo y empieza con un 90 % de calidad.",
+        "Lee la fecha más pequeña y escanea el código QR del JPG. Conserva el PNG si los bordes pierden nitidez."
+      ],
+      "pt": [
+        "Enviar um cartaz por e-mail",
+        "Em um cartaz com fotos, escolha a cor do papel como fundo e comece com qualidade de 90%.",
+        "Leia a menor data e teste o código QR no JPG salvo. Mantenha o PNG se as bordas perderem nitidez."
+      ]
+    },
+    "jpg-to-pdf": {
+      "related": "merge-pdf",
+      "en": [
+        "Receipt photos for one expense report",
+        "Arrange three JPGs by purchase date. Pick A4 and automatic orientation for a mix of portrait and landscape shots.",
+        "Open the three-page PDF and check the total near the bottom of each receipt. Reduce the margin if the print looks tiny."
+      ],
+      "ko": [
+        "영수증 사진으로 경비 정산하기",
+        "영수증 JPG 세 장을 결제일 순으로 정렬하세요. 가로와 세로 사진이 섞여 있으면 A4와 자동 방향을 선택하세요.",
+        "PDF 세 쪽을 열어 각 영수증 맨 아래 합계가 읽히는지 확인하세요. 글씨가 너무 작으면 여백을 줄여 보세요."
+      ],
+      "ja": [
+        "経費精算の領収書",
+        "領収書のJPGを3枚、購入日順に並べます。縦と横が混在する場合はA4で向きを自動にします。",
+        "全3ページの下部にある合計額を確認します。文字が小さければ余白を減らします。"
+      ],
+      "es": [
+        "Recibos para una nota de gastos",
+        "Ordena tres JPG por fecha de compra. Elige A4 y orientación automática si mezclas fotos verticales y horizontales.",
+        "Busca el importe al pie de cada una de las tres páginas. Reduce el margen si la letra queda pequeña."
+      ],
+      "pt": [
+        "Recibos para reembolso",
+        "Ordene três JPGs pela data da compra. Escolha A4 e orientação automática para fotos verticais e horizontais.",
+        "Confira o total no rodapé de cada uma das três páginas. Reduza a margem se as letras ficarem pequenas."
+      ]
+    },
+    "bulk-image-resizer": {
+      "related": "resize-image",
+      "en": [
+        "A mixed gallery for a property listing",
+        "Set the long edge to 1000 px for a 3000 × 2000 exterior, a 1200 × 1800 portrait and an 800 × 600 detail.",
+        "Expect about 1000 × 667, 667 × 1000 and the original 800 × 600. Check both orientations in the ZIP."
+      ],
+      "ko": [
+        "매물 사진을 가로·세로 구분 없이 줄이기",
+        "외관 3000 × 2000, 세로 사진 1200 × 1800, 상세 사진 800 × 600을 넣고 긴 변을 1000 px로 지정하세요.",
+        "ZIP 안에서 각각 약 1000 × 667, 667 × 1000, 원래 크기인 800 × 600으로 저장됐는지 확인하세요."
+      ],
+      "ja": [
+        "不動産の写真をまとめて縮小",
+        "外観3000 × 2000、縦写真1200 × 1800、細部800 × 600を選び、長辺を1000 pxに設定します。",
+        "ZIP内で約1000 × 667、667 × 1000、元の800 × 600になったか確認します。"
+      ],
+      "es": [
+        "Galería de una vivienda",
+        "Fija el lado largo en 1000 px para una fachada de 3000 × 2000, una foto vertical de 1200 × 1800 y un detalle de 800 × 600.",
+        "En el ZIP deberían medir unos 1000 × 667, 667 × 1000 y los 800 × 600 originales."
+      ],
+      "pt": [
+        "Galeria de um imóvel",
+        "Defina o lado maior em 1000 px para uma fachada de 3000 × 2000, uma foto vertical de 1200 × 1800 e um detalhe de 800 × 600.",
+        "No ZIP, espere cerca de 1000 × 667, 667 × 1000 e os 800 × 600 originais."
+      ]
+    },
+    "video-to-gif": {
+      "related": "cut-gif",
+      "en": [
+        "A looping bug report",
+        "Select three seconds around the click that triggers the error. Start at 10 FPS for about 30 frames.",
+        "Watch one full loop. If the warning flashes too quickly, try 20 FPS on a shorter selection."
+      ],
+      "ko": [
+        "오류가 발생하는 순간을 반복 재생하기",
+        "오류를 일으킨 클릭 전후 3초를 선택하세요. 10 FPS로 시작하면 약 30프레임이 돼요.",
+        "한 바퀴 재생해 경고창이 보이는지 확인하세요. 너무 짧게 나타난다면 구간을 좁히고 20 FPS로 올려 보세요."
+      ],
+      "ja": [
+        "不具合を繰り返し再現",
+        "エラーを起こすクリックの前後を3秒間選び、10 FPSで約30コマにします。",
+        "一周見て警告が一瞬で消える場合は区間を短くし、20 FPSを試します。"
+      ],
+      "es": [
+        "Reproducir un fallo en bucle",
+        "Selecciona tres segundos alrededor del clic que causa el fallo. A 10 FPS obtendrás unos 30 fotogramas.",
+        "Mira una vuelta entera. Si apenas se ve el aviso, acorta la selección y prueba con 20 FPS."
+      ],
+      "pt": [
+        "Repetir um erro na tela",
+        "Selecione três segundos em torno do clique que causa o erro. A 10 FPS, serão cerca de 30 quadros.",
+        "Veja um ciclo completo. Se o aviso passar rápido demais, encurte o trecho e tente 20 FPS."
+      ]
+    },
+    "compress-gif": {
+      "related": "resize-gif",
+      "en": [
+        "A chat reaction with flat colors",
+        "Keep the width fixed, clear the size target and compare 64 colors with 32 on the same sticker.",
+        "Look for flicker in the outline and bands in shadows. Restore 64 colors if the smaller palette changes the expression."
+      ],
+      "ko": [
+        "단색 위주의 메신저 이모티콘",
+        "너비를 고정하고 목표 용량을 비운 다음 같은 스티커를 64색과 32색으로 각각 압축하세요.",
+        "윤곽선이 깜빡이거나 그림자에 띠가 생기는지 보세요. 표정이 달라 보이면 64색으로 되돌리세요."
+      ],
+      "ja": [
+        "単色のチャットスタンプ",
+        "幅を固定し、目標容量を空欄にして64色と32色を比べます。",
+        "輪郭のちらつきや影の縞を見ます。表情が変わって見えたら64色に戻します。"
+      ],
+      "es": [
+        "Pegatina de chat de colores planos",
+        "Mantén el ancho, borra el tamaño objetivo y compara la misma pegatina con 64 y 32 colores.",
+        "Busca parpadeos en el contorno y franjas en las sombras. Vuelve a 64 colores si cambia la expresión."
+      ],
+      "pt": [
+        "Figurinha com cores sólidas",
+        "Mantenha a largura, limpe o tamanho desejado e compare a mesma figurinha com 64 e 32 cores.",
+        "Observe se o contorno pisca ou se há faixas nas sombras. Volte a 64 cores se a expressão mudar."
+      ]
+    },
+    "resize-gif": {
+      "related": "compress-gif",
+      "en": [
+        "Fit a GIF into a help article",
+        "For a 960 × 540 recording in a 480 px column, enter a width of 480 px.",
+        "Expect 480 × 270. Read the smallest menu label at that size. A narrower image can still exceed a byte limit."
+      ],
+      "ko": [
+        "도움말 본문 폭에 맞추기",
+        "960 × 540 화면 녹화 GIF를 폭 480 px인 본문에 넣으려면 가로에 480을 입력하세요.",
+        "480 × 270으로 줄어든 상태에서 가장 작은 메뉴 이름을 읽어 보세요. 파일 용량 제한은 따로 확인하세요."
+      ],
+      "ja": [
+        "ヘルプ記事の幅に合わせる",
+        "960 × 540の操作GIFを幅480 pxの本文に入れるには幅に480を入力します。",
+        "480 × 270で最小のメニュー名が読めるか確認します。容量制限も別途確認してください。"
+      ],
+      "es": [
+        "Ajustar un GIF a un artículo de ayuda",
+        "Para una grabación de 960 × 540 en una columna de 480 px, introduce 480 en el ancho.",
+        "Comprueba que puedas leer el menú más pequeño a 480 × 270. Verifica el límite de bytes por separado."
+      ],
+      "pt": [
+        "GIF para um artigo de ajuda",
+        "Para encaixar uma gravação de 960 × 540 em uma coluna de 480 px, digite 480 na largura.",
+        "Veja se dá para ler o menor item do menu em 480 × 270. Confira o limite de bytes separadamente."
+      ]
+    },
+    "gif-maker": {
+      "related": "change-gif-speed",
+      "en": [
+        "A three-step assembly loop",
+        "Order the photos as parts, assembly and finished item. Set delays of 400, 400 and 1200 ms.",
+        "One cycle lasts two seconds. The finished item should remain visible longer than the first two pictures combined."
+      ],
+      "ko": [
+        "조립 순서를 세 장으로 보여주기",
+        "부품, 조립 과정, 완성품 순으로 사진을 놓고 표시 시간을 각각 400, 400, 1200 ms로 정하세요.",
+        "한 바퀴가 2초예요. 완성품이 앞 두 사진을 합한 시간보다 오래 보여야 해요."
+      ],
+      "ja": [
+        "組み立てを3枚で説明",
+        "部品、組み立て中、完成品の順に並べ、表示時間を400、400、1200 msにします。",
+        "一周は2秒です。完成品が最初の2枚の合計より長く表示されます。"
+      ],
+      "es": [
+        "Montaje en tres pasos",
+        "Ordena las fotos de las piezas, el montaje y el resultado. Asigna 400, 400 y 1200 ms respectivamente.",
+        "Cada vuelta dura dos segundos. El resultado debe verse más tiempo que las dos primeras fotos juntas."
+      ],
+      "pt": [
+        "Montagem em três etapas",
+        "Ordene as fotos das peças, da montagem e do produto pronto. Use 400, 400 e 1200 ms, respectivamente.",
+        "O ciclo dura dois segundos. O produto pronto deve aparecer por mais tempo que as duas primeiras fotos juntas."
+      ]
+    },
+    "cut-gif": {
+      "related": "change-gif-speed",
+      "en": [
+        "Cut the idle frames from a demo",
+        "In a 40-frame animation where the action starts at 6 and finishes at 32, select those two frames.",
+        "The export should contain 27 frames. Watch the jump from 32 back to 6 for an abrupt cursor movement."
+      ],
+      "ko": [
+        "시연 앞뒤의 대기 장면 덜어내기",
+        "40프레임 중 동작이 6번째에서 시작해 32번째에 끝난다면 시작에 6, 끝에 32를 입력하세요.",
+        "양 끝을 포함해 27프레임이 남아요. 32번째에서 6번째로 돌아갈 때 커서가 갑자기 튀는지 살펴보세요."
+      ],
+      "ja": [
+        "操作前後の待ち時間を削る",
+        "全40コマで操作が6コマ目から32コマ目までなら開始を6、終了を32にします。",
+        "両端を含めて27コマです。32から6に戻る瞬間のカーソルの飛びを確認します。"
+      ],
+      "es": [
+        "Eliminar esperas de una demostración",
+        "Si la acción empieza en el fotograma 6 de 40 y termina en el 32, usa esos dos límites.",
+        "Quedan 27 fotogramas contando ambos extremos. Observa si el cursor salta al volver del 32 al 6."
+      ],
+      "pt": [
+        "Remover pausas de uma demonstração",
+        "Em uma animação de 40 quadros com ação do 6º ao 32º, use 6 e 32 como limites.",
+        "Restam 27 quadros incluindo as duas pontas. Observe se o cursor salta ao voltar do 32º para o 6º."
+      ]
+    },
+    "change-gif-speed": {
+      "related": "cut-gif",
+      "en": [
+        "Slow down a keyboard tutorial",
+        "Try 0.5× on a four-second loop so viewers can read the shortcuts.",
+        "Expect roughly eight seconds. If the long pauses also double, trim the idle frames before slowing it down."
+      ],
+      "ko": [
+        "단축키 설명을 천천히 보여주기",
+        "4초짜리 튜토리얼을 0.5배속으로 바꿔 키 조합을 읽을 시간을 주세요.",
+        "약 8초가 예상돼요. 기다리는 구간까지 길어졌다면 해당 부분을 먼저 잘라낸 뒤 속도를 낮추세요."
+      ],
+      "ja": [
+        "ショートカットの説明を遅くする",
+        "4秒の操作説明を0.5倍速にしてキーを読む時間を作ります。",
+        "約8秒になります。待ち時間も長くなりすぎたら先に不要なコマを削ります。"
+      ],
+      "es": [
+        "Dar tiempo para leer los atajos",
+        "Prueba una velocidad de 0,5× en un tutorial de cuatro segundos.",
+        "Durará unos ocho segundos. Si las pausas se hacen largas, recorta la espera antes de reducir la velocidad."
+      ],
+      "pt": [
+        "Dar tempo para ler atalhos",
+        "Ajuste um tutorial de quatro segundos para 0,5× para facilitar a leitura das teclas.",
+        "O resultado dura cerca de oito segundos. Se as pausas ficarem longas, corte a espera antes de diminuir a velocidade."
+      ]
+    },
+    "split-gif": {
+      "related": "gif-maker",
+      "en": [
+        "A still illustration for a manual",
+        "Pause on the step with the menu open and export a single PNG. If the cursor hides a label, compare neighboring frames.",
+        "Check the saved frame for the entire menu. Use the ZIP to compare several steps side by side."
+      ],
+      "ko": [
+        "매뉴얼에 넣을 메뉴 화면 뽑기",
+        "메뉴가 열린 프레임 한 장을 PNG로 저장하세요. 커서가 글자를 가리면 바로 앞뒤 프레임을 비교하세요.",
+        "저장한 사진에 메뉴 전체가 나오는지 확인하세요. 여러 단계를 나란히 보려면 ZIP을 이용하세요."
+      ],
+      "ja": [
+        "手順書に載せるメニュー画面",
+        "メニューを開いたコマをPNGで保存します。カーソルが文字に重なれば前後のコマを比べます。",
+        "メニュー全体が入ったか見ます。複数の手順を並べて見るにはZIPが便利です。"
+      ],
+      "es": [
+        "Una captura para un manual",
+        "Guarda como PNG el fotograma con el menú abierto. Si el cursor tapa una etiqueta, compara los fotogramas contiguos.",
+        "Revisa que aparezca todo el menú. El ZIP te permite comparar varios pasos a la vez."
+      ],
+      "pt": [
+        "Imagem para um manual",
+        "Salve em PNG o quadro com o menu aberto. Se o cursor cobrir uma palavra, compare os quadros vizinhos.",
+        "Confira se o menu inteiro aparece. Use o ZIP para comparar várias etapas lado a lado."
+      ]
+    },
+    "gif-to-mp4": {
+      "related": "trim-video",
+      "en": [
+        "A ten-second slide insert",
+        "For a 2.5-second animation, choose four plays. Match the background to the slide before converting.",
+        "Play the MP4 to the end with player looping disabled. Look for four cycles and check the corners for a color mismatch."
+      ],
+      "ko": [
+        "발표에 넣을 10초짜리 영상",
+        "2.5초짜리 GIF의 재생 횟수를 4회로 정하세요. 배경색을 슬라이드에 맞춘 뒤 변환하세요.",
+        "플레이어의 반복 재생을 끄고 MP4를 끝까지 보세요. 동작이 네 번 나오고 모서리 색이 자연스러운지 확인하세요."
+      ],
+      "ja": [
+        "スライド用の10秒動画",
+        "2.5秒のGIFを4回再生に設定し、背景色をスライドに合わせます。",
+        "プレーヤーのリピートを切り、MP4で動きが4回続くことと四隅の色を確認します。"
+      ],
+      "es": [
+        "Vídeo de diez segundos para una presentación",
+        "Para un GIF de 2,5 segundos, fija cuatro reproducciones y usa el color de fondo de la diapositiva.",
+        "Desactiva el bucle del reproductor. Cuenta cuatro ciclos en el MP4 y comprueba el color de las esquinas."
+      ],
+      "pt": [
+        "Vídeo de dez segundos para um slide",
+        "Para um GIF de 2,5 segundos, escolha quatro reproduções e use a cor de fundo do slide.",
+        "Desative a repetição do player. Conte quatro ciclos no MP4 e confira a cor dos cantos."
+      ]
+    },
+    "mute-video": {
+      "related": "trim-video",
+      "en": [
+        "A screen recording with a private call",
+        "Export a silent MP4 and open the saved copy in a separate player with sound enabled.",
+        "Check the audio track list and watch for notification banners. Removing sound leaves messages visible."
+      ],
+      "ko": [
+        "통화 소리가 섞인 화면 녹화 공유하기",
+        "무음 MP4를 저장하고 다른 플레이어에서 음량을 켠 상태로 열어 보세요.",
+        "오디오 트랙 목록과 화면에 뜬 알림을 함께 확인하세요. 소리를 지워도 화면에 표시된 메시지는 남아요."
+      ],
+      "ja": [
+        "通話音声が入った画面録画",
+        "無音のMP4を保存し、別のプレーヤーで音量を上げて開きます。",
+        "音声トラックの一覧と画面の通知を確認します。音を消してもメッセージは映ります。"
+      ],
+      "es": [
+        "Grabación de pantalla con una llamada privada",
+        "Exporta el MP4 sin sonido y abre la copia en otro reproductor con el volumen activado.",
+        "Revisa las pistas de audio y las notificaciones en pantalla. Los mensajes siguen visibles al quitar el sonido."
+      ],
+      "pt": [
+        "Gravação de tela com uma ligação privada",
+        "Exporte o MP4 sem som e abra a cópia em outro player com o volume ligado.",
+        "Confira as faixas de áudio e os avisos na tela. As mensagens continuam visíveis após a remoção do som."
+      ]
+    },
+    "compress-video": {
+      "related": "trim-video",
+      "en": [
+        "An 8 MB support attachment",
+        "For a 20-second recording, set an 8 MB target. Remove audio if the cursor alone explains the issue.",
+        "The total budget is about 3.2 Mb/s before overhead. If labels blur, shorten the recording and retry at the same limit."
+      ],
+      "ko": [
+        "고객센터에 첨부할 8 MB 영상",
+        "20초 녹화 영상의 목표를 8 MB로 지정하세요. 커서 동작만으로 설명이 되면 소리를 빼세요.",
+        "파일 형식에 필요한 공간을 빼기 전 평균 약 3.2 Mb/s를 쓸 수 있어요. 글자가 흐리면 구간을 줄인 뒤 같은 용량으로 다시 압축하세요."
+      ],
+      "ja": [
+        "サポートに送る8 MBの動画",
+        "20秒の録画で目標を8 MBにします。カーソルだけで伝われば音声を外します。",
+        "管理情報を含めて平均約3.2 Mb/sです。文字がぼやけたら区間を短くし、同じ容量で試します。"
+      ],
+      "es": [
+        "Adjunto de 8 MB para soporte",
+        "Fija 8 MB para una grabación de 20 segundos. Quita el audio si basta con ver el cursor.",
+        "Dispones de unos 3,2 Mb/s en total, incluidos los datos del contenedor. Si el texto se difumina, acorta el vídeo y conserva el límite."
+      ],
+      "pt": [
+        "Anexo de 8 MB para o suporte",
+        "Defina 8 MB para uma gravação de 20 segundos. Remova o áudio se o cursor explicar o problema.",
+        "A média total é de cerca de 3,2 Mb/s, incluindo os dados do contêiner. Se o texto ficar borrado, encurte o vídeo e mantenha o limite."
+      ]
+    },
+    "trim-video": {
+      "related": "compress-video",
+      "en": [
+        "A highlight from a longer take",
+        "For a move that runs from second 8 to 13, keep seconds 7 through 14 to leave room on both sides.",
+        "Preview the seven-second clip. Listen for a word cut off at either end and adjust the nearest boundary."
+      ],
+      "ko": [
+        "긴 촬영본에서 하이라이트 남기기",
+        "8초부터 13초까지의 동작 앞뒤로 1초씩 여유를 두려면 시작을 7초, 끝을 14초로 잡으세요.",
+        "7초 분량을 미리 재생하세요. 첫마디나 끝말이 잘리면 해당 경계만 조금 옮기세요."
+      ],
+      "ja": [
+        "長い映像から見どころを抜き出す",
+        "8秒から13秒までの動作に前後1秒を加え、開始7秒、終了14秒にします。",
+        "7秒の映像を再生します。話し始めや語尾が切れたら近い方の境界を動かします。"
+      ],
+      "es": [
+        "Destacar una jugada",
+        "Para una jugada del segundo 8 al 13, selecciona del 7 al 14 y deja un segundo a cada lado.",
+        "Reproduce los siete segundos. Si se corta alguna palabra, mueve el límite más cercano."
+      ],
+      "pt": [
+        "Destacar um lance",
+        "Para um lance do segundo 8 ao 13, selecione de 7 a 14 e deixe um segundo de folga em cada ponta.",
+        "Reproduza os sete segundos. Se uma palavra ficar cortada, ajuste o limite mais próximo."
+      ]
+    },
+    "merge-pdf": {
+      "related": "organize-pdf",
+      "en": [
+        "An application with supporting documents",
+        "Put a one-page letter before a two-page résumé and a four-page portfolio. Move whole files into that order.",
+        "The portfolio should begin on page 4 of 7. If only one page is misplaced, rearrange the merged PDF."
+      ],
+      "ko": [
+        "지원서와 증빙 자료를 한 파일로 묶기",
+        "소개서 1쪽, 이력서 2쪽, 포트폴리오 4쪽 순으로 파일을 정렬하세요.",
+        "전체 7쪽 중 4쪽부터 포트폴리오가 시작해야 해요. 한 쪽만 잘못 들어갔다면 합친 뒤 페이지 순서를 바꾸세요."
+      ],
+      "ja": [
+        "応募書類を一つにする",
+        "添え状1ページ、履歴書2ページ、作品集4ページの順に並べます。",
+        "全7ページの4ページ目から作品集が始まります。1枚だけ違えば結合後に並べ替えます。"
+      ],
+      "es": [
+        "Candidatura con documentos adjuntos",
+        "Ordena la carta de una página, el currículo de dos y el portafolio de cuatro.",
+        "El portafolio debe empezar en la página 4 de 7. Si solo falla una página, reorganiza el PDF combinado."
+      ],
+      "pt": [
+        "Candidatura com anexos",
+        "Ordene a carta de uma página, o currículo de duas e o portfólio de quatro.",
+        "O portfólio deve começar na página 4 de 7. Se apenas uma página estiver fora de ordem, reorganize o PDF unido."
+      ]
+    },
+    "split-pdf": {
+      "related": "merge-pdf",
+      "en": [
+        "Separate chapters without the cover",
+        "For an eight-page file, enter 2-4,5-8 in range mode. The cover on page 1 is skipped.",
+        "Open the ZIP and check for a three-page file and a four-page file. Count from the first PDF page, including the cover."
+      ],
+      "ko": [
+        "표지를 빼고 두 파일로 나누기",
+        "8쪽짜리 문서에서 범위에 2-4,5-8을 입력하면 표지인 첫 쪽을 제외할 수 있어요.",
+        "ZIP 안에 3쪽짜리와 4쪽짜리 PDF가 있는지 보세요. 인쇄된 쪽수와 달라도 PDF 첫 화면부터 1로 세세요."
+      ],
+      "ja": [
+        "表紙を除いて章ごとに分割",
+        "全8ページの範囲に2-4,5-8と入力し、表紙を飛ばします。",
+        "ZIP内に3ページと4ページのファイルがあるか確認します。表紙を含めて先頭を1と数えます。"
+      ],
+      "es": [
+        "Separar capítulos sin la portada",
+        "Para ocho páginas, escribe 2-4,5-8 en el campo de intervalos. Se omite la portada.",
+        "Busca en el ZIP un archivo de tres páginas y otro de cuatro. Cuenta la portada como página 1."
+      ],
+      "pt": [
+        "Separar capítulos sem a capa",
+        "Em um arquivo de oito páginas, digite 2-4,5-8 no campo de intervalos para pular a capa.",
+        "Procure no ZIP um arquivo de três páginas e outro de quatro. Conte a capa como página 1."
+      ]
+    },
+    "organize-pdf": {
+      "related": "split-pdf",
+      "en": [
+        "Repair a two-sided scan",
+        "If the scan reads 1, 3, 2, 4, move the third thumbnail ahead of the second. Rotate an upside-down page twice by 90°.",
+        "Read the printed page numbers in the exported PDF. The source labels in the editor refer to the original scan."
+      ],
+      "ko": [
+        "양면 스캔 순서 바로잡기",
+        "인쇄된 번호가 1, 3, 2, 4 순이라면 세 번째 썸네일을 두 번째 앞으로 옮기세요. 거꾸로 된 쪽은 90°씩 두 번 돌리세요.",
+        "완성본에서 인쇄된 번호를 읽어 보세요. 편집기의 원본 번호는 이동하기 전 스캔 순서를 뜻해요."
+      ],
+      "ja": [
+        "両面スキャンの順番を修正",
+        "印刷された番号が1、3、2、4なら3枚目を2枚目の前に移動します。上下逆のページは90°ずつ2回回します。",
+        "完成版の印刷番号を読みます。編集画面の元ページ番号はスキャン時の順です。"
+      ],
+      "es": [
+        "Corregir un escaneo a doble cara",
+        "Si el orden impreso es 1, 3, 2, 4, mueve la tercera miniatura delante de la segunda. Gira dos veces 90° la página invertida.",
+        "Lee la numeración impresa del resultado. Las etiquetas de origen indican el orden del escaneo."
+      ],
+      "pt": [
+        "Corrigir uma digitalização frente e verso",
+        "Se a numeração impressa for 1, 3, 2, 4, mova a terceira miniatura para antes da segunda. Gire a página invertida duas vezes em 90°.",
+        "Leia a numeração impressa no PDF final. As etiquetas de origem indicam a ordem da digitalização."
+      ]
+    },
+    "pdf-to-jpg": {
+      "related": "pdf-to-png",
+      "en": [
+        "Share a page from a photo brochure",
+        "Choose page 3, 150 DPI and 85% quality to make one JPG for a message.",
+        "Open the image at phone width and read the caption. Raise quality for blocks around letters or DPI if the whole page is too small."
+      ],
+      "ko": [
+        "사진 브로슈어 한 쪽을 메시지로 보내기",
+        "3쪽만 선택하고 150 DPI, 품질 85%로 JPG 한 장을 만드세요.",
+        "휴대폰 폭에 맞춰 사진 설명을 읽어 보세요. 글자 주변이 뭉개지면 품질을, 페이지 자체가 작으면 DPI를 높이세요."
+      ],
+      "ja": [
+        "写真パンフレットの1ページを送る",
+        "3ページ目だけを選び、150 DPI、品質85%でJPGを作ります。",
+        "スマホの幅で説明文を読みます。文字の周りが荒ければ品質を、画像自体が小さければDPIを上げます。"
+      ],
+      "es": [
+        "Enviar una página de un folleto",
+        "Elige la página 3, 150 DPI y un 85 % de calidad para obtener un JPG.",
+        "Lee el pie de foto al ancho del móvil. Sube la calidad si ves bloques junto al texto o los DPI si toda la imagen es pequeña."
+      ],
+      "pt": [
+        "Enviar uma página de um folheto",
+        "Escolha a página 3, 150 DPI e qualidade de 85% para gerar um JPG.",
+        "Leia a legenda na largura do celular. Aumente a qualidade se aparecerem blocos nas letras ou os DPI se a imagem inteira estiver pequena."
+      ]
+    },
+    "pdf-to-png": {
+      "related": "pdf-to-jpg",
+      "en": [
+        "A diagram for a presentation",
+        "Export one page at 150 DPI. If thin lines break when projected, try 300 DPI on that page alone.",
+        "Doubling DPI produces about four times as many pixels. Check the thinnest line at presentation size before exporting the whole set."
+      ],
+      "ko": [
+        "발표 화면에 넣을 도면",
+        "한 쪽만 150 DPI로 저장하세요. 발표 화면에서 가는 선이 끊기면 같은 쪽을 300 DPI로 다시 만들어 보세요.",
+        "DPI를 두 배로 올리면 픽셀 수는 약 네 배가 돼요. 전체 문서를 변환하기 전에 실제 발표 크기에서 가장 가는 선을 확인하세요."
+      ],
+      "ja": [
+        "プレゼン用の図面",
+        "1ページだけ150 DPIで保存し、投影時に細線が切れたら同じページで300 DPIを試します。",
+        "DPIが2倍になると画素数は約4倍です。全ページを変換する前に投影サイズで一番細い線を見ます。"
+      ],
+      "es": [
+        "Diagrama para una presentación",
+        "Exporta una página a 150 DPI. Si se cortan líneas finas al proyectar, prueba esa página a 300 DPI.",
+        "Duplicar los DPI cuadruplica aproximadamente los píxeles. Revisa la línea más fina a tamaño de presentación antes de convertir todo."
+      ],
+      "pt": [
+        "Diagrama para uma apresentação",
+        "Exporte uma página a 150 DPI. Se as linhas finas falharem na projeção, tente 300 DPI só nessa página.",
+        "Dobrar os DPI gera cerca de quatro vezes mais pixels. Confira a linha mais fina no tamanho da apresentação antes de exportar tudo."
+      ]
+    },
+    "crop-video": {
+      "related": "trim-video",
+      "en": [
+        "Reframe a landscape clip for a vertical post",
+        "Choose 9:16, then move the box over the speaker. Scrub to the middle and end.",
+        "If the speaker leaves the box, choose a wider ratio or trim the clip first."
+      ],
+      "ko": [
+        "가로 영상을 세로 게시물로 만들기",
+        "9:16을 선택하고 발표자가 보이도록 영역을 옮기세요. 재생 막대를 중간과 끝으로 이동해 보세요.",
+        "발표자가 영역을 벗어나면 더 넓은 비율을 고르거나 필요한 구간을 먼저 잘라 보세요."
+      ],
+      "ja": [
+        "横長動画を縦長の投稿にする",
+        "9:16を選び、話し手に枠を合わせます。再生バーを中央と最後に動かします。",
+        "話し手が枠から出たら、横幅の広い比率にするか、先に必要な時間だけを切り出します。"
+      ],
+      "es": [
+        "Adaptar un vídeo horizontal a una publicación vertical",
+        "Elige 9:16 y centra el marco en quien habla. Avanza hasta la mitad y el final.",
+        "Si la persona sale del marco, elige una proporción más ancha o acorta primero el vídeo."
+      ],
+      "pt": [
+        "Adaptar um vídeo horizontal para uma postagem vertical",
+        "Escolha 9:16 e centralize o quadro em quem fala. Avance até o meio e o fim.",
+        "Se a pessoa sair do quadro, escolha uma proporção mais larga ou corte a duração primeiro."
+      ]
+    }
+  }
+}

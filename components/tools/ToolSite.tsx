@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Globe, LayoutGrid, ShieldCheck } from 'lucide-react';
 import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo, infoPage } from '@/lib/image/i18n';
+import cropCopy from '@/lib/image/messages/crop.json';
+import { WorkedExample } from './WorkedExample';
 import { ToolSchema } from './ToolSchema';
 import { infoSlugs } from '@/lib/image/locales';
 import { Gallery } from './Gallery';
@@ -213,7 +215,7 @@ export default function ToolSite({
                 {steps.map((step) => {
                   const tool = list.find((x) => x.slug === step.slug)!;
                   const Editor =
-                    tool.id >= 19
+                    tool.id >= 19 && tool.id <= 23
                       ? PdfStudio
                       : tool.id >= 15
                         ? VideoStudio
@@ -261,15 +263,24 @@ export default function ToolSite({
                       : u.steps}
                 </p>
                 <p>{t.tip}</p>
-                {t.id >= 19 && <p>{messages[lang].pdf.caution}</p>}
+                {t.id >= 19 && t.id <= 23 && (
+                  <p>{messages[lang].pdf.caution}</p>
+                )}
+                <WorkedExample lang={lang} slug={t.slug} tools={list} />
                 <h2>{u.faq}</h2>
-                {t.id >= 19 && (
+                {t.id >= 19 && t.id <= 23 && (
                   <>
                     <details>
                       <summary>{messages[lang].pdfFaq[t.id - 19][0]}</summary>
                       <p>{messages[lang].pdfFaq[t.id - 19][1]}</p>
                     </details>
                   </>
+                )}
+                {t.id === 24 && (
+                  <details>
+                    <summary>{cropCopy[lang].faq[0]}</summary>
+                    <p>{cropCopy[lang].faq[1]}</p>
+                  </details>
                 )}
                 {t.id >= 11 && t.id < 19 && (
                   <details>

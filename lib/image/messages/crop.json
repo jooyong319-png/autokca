@@ -1,0 +1,87 @@
+{
+  "en": {
+    "ratio": "Crop area",
+    "free": "Free",
+    "hint": "Drag to move. Resize from the corners or use the sliders.",
+    "size": "Size",
+    "x": "Horizontal position",
+    "y": "Vertical position",
+    "save": "Crop to MP4",
+    "play": "Play",
+    "pause": "Pause",
+    "time": "Preview time",
+    "reset": "Reset frame",
+    "faq": [
+      "Does cropping shorten my video?",
+      "The duration stays the same. Use Trim video to remove time from the beginning or end."
+    ]
+  },
+  "ko": {
+    "ratio": "화면 비율",
+    "free": "자유",
+    "hint": "영역을 끌어 이동하세요. 모서리나 슬라이더로 크기를 조절할 수 있어요.",
+    "size": "크기",
+    "x": "가로 위치",
+    "y": "세로 위치",
+    "save": "화면 잘라 MP4로 저장",
+    "play": "재생",
+    "pause": "일시 정지",
+    "time": "미리보기 시간",
+    "reset": "영역 초기화",
+    "faq": [
+      "영상을 자르면 길이도 짧아지나요?",
+      "화면만 잘라내고 재생 시간은 유지해요. 앞뒤 시간을 줄이려면 동영상 구간 자르기를 이용하세요."
+    ]
+  },
+  "ja": {
+    "ratio": "縦横比",
+    "free": "自由",
+    "hint": "枠をドラッグして移動し、四隅やスライダーでサイズを調整します。",
+    "size": "サイズ",
+    "x": "横位置",
+    "y": "縦位置",
+    "save": "切り抜いてMP4に保存",
+    "play": "再生",
+    "pause": "一時停止",
+    "time": "再生位置",
+    "reset": "枠をリセット",
+    "faq": [
+      "動画の長さも変わりますか？",
+      "再生時間は変わりません。前後の時間を短くするには動画のトリミングを使います。"
+    ]
+  },
+  "es": {
+    "ratio": "Proporción",
+    "free": "Libre",
+    "hint": "Arrastra el marco para moverlo. Ajusta el tamaño desde las esquinas o con los controles.",
+    "size": "Tamaño",
+    "x": "Posición horizontal",
+    "y": "Posición vertical",
+    "save": "Recortar y guardar en MP4",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "time": "Posición de reproducción",
+    "reset": "Restablecer marco",
+    "faq": [
+      "¿Se acorta el vídeo?",
+      "La duración se mantiene. Para quitar tiempo al principio o al final, usa el corte por tiempo."
+    ]
+  },
+  "pt": {
+    "ratio": "Proporção",
+    "free": "Livre",
+    "hint": "Arraste o quadro para mover. Ajuste o tamanho pelos cantos ou pelos controles.",
+    "size": "Tamanho",
+    "x": "Posição horizontal",
+    "y": "Posição vertical",
+    "save": "Recortar e salvar em MP4",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "time": "Posição da reprodução",
+    "reset": "Redefinir quadro",
+    "faq": [
+      "O recorte encurta o vídeo?",
+      "A duração permanece igual. Para remover tempo do início ou do fim, use o corte por tempo."
+    ]
+  }
+}

@@ -238,6 +238,12 @@
       "Exporte imagens sem perdas",
       "Transforme páginas de PDF em PNG para apresentações. Selecione o intervalo e a resolução e baixe individualmente ou em ZIP.",
       "Para linhas finas, experimente 150 DPI. Resoluções maiores exigem mais memória."
+    ],
+    [
+      "Recortar a área do vídeo",
+      "Salve parte da tela em MP4",
+      "Arraste o quadro sobre a área que deseja manter. Escolha a proporção e exporte um MP4 com ou sem áudio.",
+      "O mesmo recorte vale para o vídeo inteiro. Confira vários momentos para evitar cortes indesejados."
     ]
   ],
   "media": {

@@ -16,6 +16,7 @@ import {
 import { read, check, compositor } from './frames';
 import {
   dimensions,
+  editSize,
   validClip,
   plan,
   type VideoEdit,
@@ -199,6 +200,22 @@ async function exportEdit(
 ) {
   const cap = limits(mobile);
   const trim = edit.mode === 'trim';
+  const compress = edit.mode === 'compress';
+  const crop = edit.mode === 'crop' ? edit.crop : undefined;
+  if (edit.mode === 'crop')
+    check(
+      crop &&
+        [crop.left, crop.top, crop.width, crop.height].every(
+          Number.isInteger,
+        ) &&
+        crop.left >= 0 &&
+        crop.top >= 0 &&
+        crop.width >= 2 &&
+        crop.height >= 2 &&
+        crop.left + crop.width <= meta.w &&
+        crop.top + crop.height <= meta.h,
+    );
+
   const keep = edit.audio && meta.audio > 0;
   const { start, end } = edit;
   const duration = trim ? end - start : meta.seconds;
@@ -208,7 +225,7 @@ async function exportEdit(
   );
   const budget = plan(meta, edit, mobile, file.size);
   check(
-    trim ||
+    !compress ||
       (budget.maxBytes > 0 &&
         budget.maxBytes <= cap.mb * 1e6 &&
         budget.rate >= 32000),
@@ -221,14 +238,14 @@ async function exportEdit(
   };
   if (keep) check(await canEncodeAudio('aac', audio), 'audioError');
   let rate = budget.rate;
-  const maxAttempts = trim ? 1 : 4;
+  const maxAttempts = compress ? 4 : 1;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const input = open(file);
     try {
       const target = new BufferTarget();
       const output = new Output({ format: new Mp4OutputFormat(), target });
       target.onwrite = (_, end) => check(end <= cap.mb * 1e6, 'heavy');
-      const height = trim
+      const height = !compress
         ? cap.height
         : Math.max(
             144,
@@ -237,8 +254,8 @@ async function exportEdit(
                 (edit.height ? 1 : [1, 0.85, 0.65, 0.5][attempt - 1]),
             ),
           );
-      const size = dimensions(meta, height);
-      const bitrate = trim ? QUALITY_HIGH : rate;
+      const size = editSize(meta, edit, height);
+      const bitrate = compress ? rate : QUALITY_HIGH;
       check(await canEncodeVideo('avc', { ...size, bitrate }), 'unsupported');
       const job = await Conversion.init({
         input,
@@ -251,6 +268,7 @@ async function exportEdit(
         video: {
           codec: 'avc',
           ...size,
+          ...(crop && { crop, allowTransformationMetadata: false }),
           fit: 'contain',
           bitrate,
           forceTranscode: true,
@@ -275,7 +293,7 @@ async function exportEdit(
       await job.execute();
       check(target.buffer?.byteLength, 'failed');
       const length = target.buffer.byteLength;
-      if (!trim && length > budget.maxBytes) {
+      if (compress && length > budget.maxBytes) {
         // Only the video budget can shrink when keeping AAC.
         const audioBytes = (budget.audioRate * duration) / 8;
         const next = Math.floor(
@@ -290,6 +308,8 @@ async function exportEdit(
       const verify = open(blob);
       try {
         const result = await metadata(verify);
+        if (crop)
+          check(result.w === size.width && result.h === size.height, 'failed');
         check(result.audio === (keep ? 1 : 0), 'audioError');
         check(
           result.codec === 'avc' && Math.abs(result.seconds - duration) <= 0.25,

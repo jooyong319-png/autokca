@@ -238,6 +238,12 @@
       "Exporta imágenes sin pérdida",
       "Convierte páginas PDF en imágenes PNG para presentaciones. Elige el intervalo y la resolución y guarda por separado o en ZIP.",
       "Prueba 150 DPI para líneas finas. Una resolución mayor requiere más memoria."
+    ],
+    [
+      "Recortar el encuadre de un vídeo",
+      "Guarda una zona del vídeo en MP4",
+      "Arrastra el marco sobre la zona que quieras conservar. Elige la proporción y exporta un MP4 con o sin audio.",
+      "El encuadre se aplica a todo el vídeo. Revisa varios momentos para no cortar al sujeto."
     ]
   ],
   "media": {

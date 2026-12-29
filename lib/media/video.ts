@@ -41,8 +41,16 @@ export function dimensions(meta: VideoMeta, height: number) {
   return { width: even(meta.w), height: even(meta.h) };
 }
 
+export type CropBox = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
 export type VideoEdit = {
-  mode: 'compress' | 'trim';
+  mode: 'compress' | 'trim' | 'crop';
+  crop?: CropBox;
+  ratio?: number;
   start: number;
   end: number;
   target: number;
@@ -102,4 +110,12 @@ export function plan(
     ((Math.max(0, rate) + audioRate) * seconds) / 8 + 2048,
   );
   return { maxBytes, rate, height, estimate, audioRate };
+}
+
+export function editSize(meta: VideoMeta, edit: VideoEdit, height: number) {
+  const box = edit.mode === 'crop' && edit.crop;
+  return dimensions(
+    box ? { ...meta, w: box.width, h: box.height } : meta,
+    height,
+  );
 }

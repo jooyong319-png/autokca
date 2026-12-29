@@ -191,6 +191,14 @@ export const tools = [
     'Render PDF pages as PNG images for slides or diagrams. Pick the range and resolution and download individually or as a ZIP.',
     'For fine lines, try 150 DPI first. Higher resolutions use more memory.',
   ],
+  [
+    'crop-video',
+    'Crop video',
+    'Keep part of the frame',
+    'MP4, MOV, WebM',
+    'Drag a frame over the part of your video to keep. Choose an aspect ratio and export an MP4 with or without audio.',
+    'Check the frame at several points. The same area is kept for the entire video.',
+  ],
 ].map(([slug, name, summary, formats, intro, tip], id) => ({
   slug,
   name,

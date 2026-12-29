@@ -1,6 +1,7 @@
 import { recent, clearRecent } from './recent';
 import { useState, useEffect } from 'react';
 import {
+  Crop,
   ArrowUpRight,
   Files,
   FileOutput,
@@ -54,12 +55,13 @@ const icons = [
   LayoutGrid,
   FileImage,
   Images,
+  Crop,
 ];
 const groups = [
   [0, 1, 2, 3, 4, 5, 7],
   [19, 20, 21, 22, 23, 6],
   [11, 9, 10, 12, 13, 14, 8],
-  [17, 18, 15, 16],
+  [17, 18, 24, 15, 16],
 ];
 export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
   const { ui: u, list, link } = localize(lang),
@@ -121,12 +123,12 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     return (
       <div id="tools">
         {cards(
-          (except >= 19 || except === 6
+          ((except >= 19 && except <= 23) || except === 6
             ? [19, 20, 21, 22, 23, 6]
             : except < 8
               ? [0, 1, 2, 7, 6, 5]
               : except === 8 || except >= 15
-                ? [17, 18, 16, 8, 15]
+                ? [17, 18, 24, 16, 8, 15]
                 : [9, 10, 12, 13, 14, 15]
           )
             .filter((i) => i !== except)
@@ -161,6 +163,7 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     21: 'pdf 순서 회전 삭제 복사 rotate reorder delete girar ordenar remover 回転 並べ替え',
     22: 'pdf 사진 이미지 jpeg',
     23: 'pdf 이미지 사진',
+    24: '동영상 화면 자르기 영역 크롭 세로 비율 crop video frame 9:16 16:9 1:1 動画 クロップ recortar vídeo',
   };
   const allMatches = !query.trim()
     ? []

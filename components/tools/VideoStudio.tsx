@@ -2,6 +2,7 @@
 import { remember } from './recent';
 import { useState, useEffect, useRef } from 'react';
 import {
+  Crop,
   FileVideo,
   VolumeX,
   Scissors,
@@ -23,6 +24,8 @@ import {
   type VideoMeta,
   type VideoJob,
 } from '@/lib/media/video';
+import CropPreview, { centered } from './CropPreview';
+import cropCopy from '@/lib/image/messages/crop.json';
 import Continue, { type MediaProps } from './Continue';
 import { VideoOptions, ClipTimeline } from './VideoOptions';
 function useUrl(file?: Blob) {
@@ -57,10 +60,11 @@ export default function VideoStudio({
     gif = id === 15,
     compress = id === 17,
     trim = id === 18,
-    editing = compress || trim;
+    crop = id === 24,
+    editing = compress || trim || crop;
   const [attempt, pass] = useState(1);
   const [edit, setEdit] = useState<VideoEdit>({
-    mode: trim ? 'trim' : 'compress',
+    mode: crop ? 'crop' : trim ? 'trim' : 'compress',
     start: 0,
     end: 0,
     target: 10,
@@ -72,7 +76,13 @@ export default function VideoStudio({
     clear();
     setEdit((prev) => ({ ...prev, ...patch }));
   }
-  const Icon = trim ? Scissors : compress ? ChevronsDownUp : VolumeX;
+  const Icon = crop
+    ? Crop
+    : trim
+      ? Scissors
+      : compress
+        ? ChevronsDownUp
+        : VolumeX;
   const [mobile, setMobile] = useState<boolean>();
   const [file, setFile] = useState<File>(),
     [meta, inspect] = useState<VideoMeta>(),
@@ -95,18 +105,24 @@ export default function VideoStudio({
     output = useUrl(result?.blob);
   const showOutput = !!result && !original;
   const size = meta ? dimensions(meta, height) : null;
-  const invalid = trim
-    ? !validClip(edit.start, edit.end)
-    : compress
-      ? !Number.isFinite(edit.target) ||
-        edit.target < 0.001 ||
-        edit.target > cap.mb ||
-        (edit.bitrate !== 0 && (edit.bitrate < 32 || edit.bitrate > 12000)) ||
-        !!(file && meta && plan(meta, edit, !!mobile, file.size).rate < 32000)
-      : !Number.isInteger(plays) ||
-        plays < 1 ||
-        plays > 20 ||
-        (!!meta && meta.seconds * plays > cap.seconds + 0.001);
+  const invalid = crop
+    ? !source ||
+      !edit.crop ||
+      previewError ||
+      edit.crop.width < 2 ||
+      edit.crop.height < 2
+    : trim
+      ? !validClip(edit.start, edit.end)
+      : compress
+        ? !Number.isFinite(edit.target) ||
+          edit.target < 0.001 ||
+          edit.target > cap.mb ||
+          (edit.bitrate !== 0 && (edit.bitrate < 32 || edit.bitrate > 12000)) ||
+          !!(file && meta && plan(meta, edit, !!mobile, file.size).rate < 32000)
+        : !Number.isInteger(plays) ||
+          plays < 1 ||
+          plays > 20 ||
+          (!!meta && meta.seconds * plays > cap.seconds + 0.001);
   const silent = id === 16 && meta?.audio === 0;
   function event(name: string, values: Record<string, string | number> = {}) {
     (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
@@ -185,7 +201,8 @@ export default function VideoStudio({
           inspect(d.meta);
           if (editing)
             setEdit({
-              mode: trim ? 'trim' : 'compress',
+              mode: crop ? 'crop' : trim ? 'trim' : 'compress',
+              ...(crop && { crop: centered(d.meta, 1), ratio: 1 }),
               start: 0,
               end: Math.floor(d.meta.seconds * 1000) / 1000,
               target: initialTarget(d.meta, f.size),
@@ -378,42 +395,55 @@ export default function VideoStudio({
               ) : (
                 <strong>{u.original}</strong>
               )}
-              <div
-                className="preview"
-                style={
-                  gif && !showOutput
-                    ? { backgroundColor: background, backgroundImage: 'none' }
-                    : undefined
-                }
-              >
-                {showOutput ? (
-                  output && (
-                    <video
-                      key={output}
-                      src={output}
-                      controls
-                      playsInline
-                      preload="auto"
-                    />
-                  )
-                ) : gif ? (
-                  source && <img src={source} alt={u.original} />
-                ) : previewError ? (
-                  <p>{v.preview}</p>
-                ) : (
-                  source && (
-                    <video
-                      ref={player}
-                      key={source}
-                      src={source}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      onError={() => unavailable(true)}
-                    />
-                  )
-                )}
-              </div>
+              {crop && !showOutput && !previewError && source && edit.crop ? (
+                <CropPreview
+                  key={source}
+                  src={source}
+                  lang={lang}
+                  meta={meta}
+                  edit={edit}
+                  change={change}
+                  busy={busy}
+                  failed={() => unavailable(true)}
+                />
+              ) : (
+                <div
+                  className="preview"
+                  style={
+                    gif && !showOutput
+                      ? { backgroundColor: background, backgroundImage: 'none' }
+                      : undefined
+                  }
+                >
+                  {showOutput ? (
+                    output && (
+                      <video
+                        key={output}
+                        src={output}
+                        controls
+                        playsInline
+                        preload="auto"
+                      />
+                    )
+                  ) : gif ? (
+                    source && <img src={source} alt={u.original} />
+                  ) : previewError ? (
+                    <p>{v.preview}</p>
+                  ) : (
+                    source && (
+                      <video
+                        ref={player}
+                        key={source}
+                        src={source}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        onError={() => unavailable(true)}
+                      />
+                    )
+                  )}
+                </div>
+              )}
               {trim && !showOutput && (
                 <ClipTimeline
                   src={source}
@@ -518,13 +548,15 @@ export default function VideoStudio({
                       className="primary"
                       onClick={() => run(file, true)}
                     >
-                      {trim
-                        ? v.trim
-                        : compress
-                          ? v.compress
-                          : gif
-                            ? v.convert
-                            : v.mute}
+                      {crop
+                        ? cropCopy[lang].save
+                        : trim
+                          ? v.trim
+                          : compress
+                            ? v.compress
+                            : gif
+                              ? v.convert
+                              : v.mute}
                     </button>
                   )}
               {result && output && (
