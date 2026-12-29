@@ -1,6 +1,6 @@
 # autokca SEO-A
 
-2026-12-29 · 로컬 구현, 미배포. 이전 기록 [[workspace-ux]]. 이전 오또케 문서와 기준이 다르면 여기의 색인 정책을 적용한다.
+2026-12-29 · [운영 배포 완료](https://autokca.com/ko) · [8a72880](https://github.com/jooyong319-png/autokca/commit/8a728805077df3348159f54d140d64218fdc5105) · Vercel dpl_78Eeo2kc8yjfZeLk3Wy7g5d1PicZ READY. 이전 기록 [[workspace-ux]]. 이전 오또케 문서와 기준이 다르면 여기의 색인 정책을 적용한다.
 
 ## 색인과 사이트맵
 
@@ -19,6 +19,12 @@
 ## 검증 및 배포 후 점검
 
 - npm run typecheck, 운영 도메인 기준 npm run build 성공. 생성 HTML의 대표 URL·언어 링크 870개·구조화 데이터·광고 확인 태그, 기존 페이지 220개의 robots와 사이트맵 대조 통과.
-- 로컬 검증 자료는 C:/Make_Web/seo-audit/ottoke-market/seo-a/에 있다. 운영 배포 후 /ads.txt, /sitemap.xml과 대표 URL의 헤더 및 HTML을 다시 확인하고 Search Console에서 새 안내와 기존 제외 질문을 각각 검사한다. 계정 승인이나 검색 노출은 별도 확인한다.
+- 로컬 검증 자료는 C:/Make_Web/seo-audit/ottoke-market/seo-a/에 있다. Search Console에서 새 안내와 기존 제외 질문을 각각 검사한다. 계정 승인이나 검색 노출은 별도 확인한다.
 
 - Edge 개발 서버에서 1440×900 및 390×900 모바일 에뮬레이션으로 각각 145개 URL의 응답·화면 폭·언어·구조화 데이터를 확인했다. 예전 #privacy 이동, 이미지 압축 결과 유지와 오류 문구 언어 전환도 통과했다. 전체 변환 엔진의 기능 재시험은 범위에 포함하지 않았다.
+
+## 운영 검증
+
+- autokca.com의 운영 커밋을 확인했다. 사이트맵 152개, robots.txt와 ads.txt 정상. 기존 220개 주소의 HTML robots 지시를 대조해 7개 허용, 213개 제외를 확인했다.
+- 파일 도구 영역 145개 주소의 canonical, OG URL, 상호 hreflang 870개, JSON-LD, GA4 스크립트와 광고 계정 메타 태그를 확인했다. 검사한 도구 및 기존 페이지에 광고 스크립트가 없다. 실제 광고 심사 결과와 검색엔진의 재색인 상태는 별도다.
+- Edge 1440×900과 모바일 에뮬레이션 390×900에서 en, ko, ja, es, pt 각각 29개 경로씩 총 290건 통과. 소개 해시 이동, 이미지 압축 결과와 설정 유지, 언어별 오류 문구도 통과했다. 외부 분석 전송은 브라우저 테스트에서 차단했다. 자료는 C:/Make_Web/seo-audit/ottoke-market/prod-8a72880/에 있다.
