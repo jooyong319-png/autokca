@@ -1,0 +1,317 @@
+{
+  "en": {
+    "compare": "Compare tools",
+    "choose": "What do you need to do?",
+    "tool": "Tool",
+    "use": "Best for",
+    "input": "Input",
+    "output": "Output",
+    "workflow": "Suggested workflow",
+    "warning": "Watch out for",
+    "others": "Other categories",
+    "breadcrumb": "Breadcrumb",
+    "same": "Same format",
+    "pages": [
+      {
+        "name": "Image tools",
+        "description": "Resize a photo, meet a file size limit or convert WebP and PNG. Choose by the requirement on your upload form.",
+        "goals": [
+          "Stay under 100 KB",
+          "Set exact pixel dimensions",
+          "Resize a whole folder"
+        ],
+        "title": "Prepare a profile photo",
+        "steps": "Set the frame first. For a square portrait, compare a center crop with padding. Then check the saved copy against the upload limit and compress only if needed.",
+        "tip": "Reducing quality cannot fix the wrong aspect ratio. Keep a PNG copy if you need a transparent background."
+      },
+      {
+        "name": "PDF tools",
+        "description": "Combine documents, extract pages or turn a PDF into images. Choose whether to work with files or individual pages.",
+        "goals": [
+          "Combine several documents",
+          "Extract a chapter",
+          "Fix a sideways scan"
+        ],
+        "title": "Assemble a submission",
+        "steps": "Merge the files in reading order. Inspect the combined pages, rotate scans and remove blank pages. Split off a separate appendix if requested.",
+        "tip": "Page ranges count the cover as page 1, even when the printed page numbers start later. Keep signed originals."
+      },
+      {
+        "name": "GIF tools",
+        "description": "Create an animation from pictures or a clip, edit frame timing and reduce file size for sharing.",
+        "goals": [
+          "Animate still images",
+          "Loop a video clip",
+          "Shrink a large GIF"
+        ],
+        "title": "Make a lightweight demo",
+        "steps": "Trim idle frames, resize to the width of the article and then adjust the palette. Compare the final loop with the original at its display size.",
+        "tip": "Speed changes adjust frame delays. To reduce the frame count, cut the unused part of the loop."
+      },
+      {
+        "name": "Video tools",
+        "description": "Compare cropping, trimming and compression for MP4, MOV and WebM. Keep the right part of a clip and export it as MP4.",
+        "goals": [
+          "Remove unwanted seconds",
+          "Keep part of the frame",
+          "Fit an attachment limit"
+        ],
+        "title": "Prepare a vertical clip",
+        "steps": "Trim to the moment you need. Choose a 9:16 frame and check the subject at the start and end. Compress last if there is a size limit.",
+        "tip": "Cropping keeps the full duration. Trimming keeps the full frame. Check whether you need sound before exporting."
+      }
+    ]
+  },
+  "ko": {
+    "compare": "도구 비교",
+    "choose": "무엇을 하고 싶으세요?",
+    "tool": "도구",
+    "use": "이럴 때 추천해요",
+    "input": "입력",
+    "output": "결과",
+    "workflow": "추천 작업 순서",
+    "warning": "확인할 점",
+    "others": "다른 카테고리",
+    "breadcrumb": "현재 위치",
+    "same": "원본 형식",
+    "pages": [
+      {
+        "name": "이미지 도구",
+        "description": "사진 크기와 용량을 조절하고 WebP와 PNG를 변환하세요. 제출 조건이 픽셀인지 파일 용량인지에 따라 도구를 고를 수 있어요.",
+        "goals": [
+          "100 KB 이하로 맞추기",
+          "가로·세로 픽셀 지정하기",
+          "여러 장을 한 번에 줄이기"
+        ],
+        "title": "프로필 사진 준비하기",
+        "steps": "먼저 사진 구도를 정하세요. 정사각형이라면 중앙 자르기와 여백 추가를 비교해 보세요. 저장한 사진이 제출 용량을 넘을 때만 압축하세요.",
+        "tip": "품질을 낮춰도 가로세로 비율은 바뀌지 않아요. 투명 배경이 필요하면 PNG 사본을 보관하세요."
+      },
+      {
+        "name": "PDF 도구",
+        "description": "문서를 합치고 필요한 쪽만 추출하거나 PDF를 이미지로 바꾸세요. 파일 전체를 다룰지, 개별 페이지를 다룰지에 따라 선택하세요.",
+        "goals": [
+          "여러 문서를 하나로 합치기",
+          "원하는 챕터만 추출하기",
+          "옆으로 누운 스캔 바로잡기"
+        ],
+        "title": "제출 서류 한 번에 정리하기",
+        "steps": "읽을 순서대로 파일을 합치세요. 합친 문서에서 스캔 방향을 바로잡고 빈 쪽을 지우세요. 부록을 따로 제출해야 한다면 마지막에 분리하세요.",
+        "tip": "쪽수는 표지를 포함해 첫 장부터 1로 세세요. 인쇄된 번호와 다를 수 있어요. 전자서명된 원본은 따로 보관하세요."
+      },
+      {
+        "name": "GIF 도구",
+        "description": "사진이나 영상으로 움짤을 만들고 재생 속도와 크기를 조절하세요. 공유할 곳에 맞춰 프레임과 용량을 정리할 수 있어요.",
+        "goals": [
+          "사진 여러 장으로 움짤 만들기",
+          "동영상 한 장면 반복하기",
+          "무거운 GIF 용량 줄이기"
+        ],
+        "title": "가벼운 사용 설명 GIF 만들기",
+        "steps": "기다리는 장면을 먼저 잘라내고 본문 폭에 맞게 크기를 줄이세요. 마지막으로 색상 수를 조절하고 실제 게시 크기에서 원본과 비교하세요.",
+        "tip": "배속을 바꾸면 프레임이 표시되는 시간이 달라져요. 프레임 수를 줄이려면 불필요한 구간을 잘라내세요."
+      },
+      {
+        "name": "동영상 도구",
+        "description": "MP4·MOV·WebM의 구간 자르기, 화면 자르기, 압축을 비교하세요. 원하는 장면과 영역을 골라 MP4로 저장할 수 있어요.",
+        "goals": [
+          "앞뒤 불필요한 시간 줄이기",
+          "화면에서 원하는 부분만 남기기",
+          "첨부 용량 제한 맞추기"
+        ],
+        "title": "가로 영상으로 세로 클립 만들기",
+        "steps": "필요한 시간만 남긴 뒤 9:16 영역을 선택하세요. 처음과 끝에서 인물이 잘리지 않는지 살펴보고 용량 제한이 있으면 마지막에 압축하세요.",
+        "tip": "화면 자르기는 재생 시간을 유지하고, 구간 자르기는 화면 전체를 남겨요. 저장 전에 소리가 필요한지도 확인하세요."
+      }
+    ]
+  },
+  "ja": {
+    "compare": "ツールを比較",
+    "choose": "何をしたいですか？",
+    "tool": "ツール",
+    "use": "用途",
+    "input": "入力",
+    "output": "出力",
+    "workflow": "おすすめの手順",
+    "warning": "確認のポイント",
+    "others": "他のカテゴリ",
+    "breadcrumb": "現在の位置",
+    "same": "元の形式",
+    "pages": [
+      {
+        "name": "画像ツール",
+        "description": "写真の寸法や容量を調整し、WebPやPNGを変換できます。提出条件がピクセル数か容量かを確認して選びましょう。",
+        "goals": [
+          "100 KB以内に収める",
+          "縦横のピクセル数を指定する",
+          "複数の画像を一括縮小する"
+        ],
+        "title": "プロフィール写真を準備する",
+        "steps": "先に構図を決めます。正方形なら中央の切り抜きと余白を比較し、保存した写真が容量制限を超える場合だけ圧縮します。",
+        "tip": "品質を下げても縦横比は変わりません。透明な背景が必要ならPNGも保存してください。"
+      },
+      {
+        "name": "PDFツール",
+        "description": "文書の結合、ページの抽出、画像への変換ができます。ファイル単位かページ単位かで選びましょう。",
+        "goals": [
+          "複数の文書をまとめる",
+          "章を取り出す",
+          "横向きのスキャンを直す"
+        ],
+        "title": "提出書類をまとめる",
+        "steps": "読む順に結合し、スキャンの向きを直して空白ページを削除します。付録を別に提出する場合は最後に分割します。",
+        "tip": "表紙を1ページ目として数えます。印刷された番号とは異なる場合があります。署名済みの原本は保管してください。"
+      },
+      {
+        "name": "GIFツール",
+        "description": "写真や動画からGIFを作成し、再生速度や大きさを変更できます。共有先に合わせて容量を調整しましょう。",
+        "goals": [
+          "写真をアニメーションにする",
+          "動画の一部をループさせる",
+          "GIFの容量を減らす"
+        ],
+        "title": "軽い操作説明GIFを作る",
+        "steps": "待ち時間を切り取り、記事の幅に縮小してから色数を調整します。実際の表示サイズで元の動きと比べましょう。",
+        "tip": "再生速度を変えると各コマの表示時間が変わります。コマ数を減らすには不要な区間を削ります。"
+      },
+      {
+        "name": "動画ツール",
+        "description": "MP4、MOV、WebMの時間カット、画面の切り抜き、圧縮を比較できます。必要な部分をMP4で保存しましょう。",
+        "goals": [
+          "前後の時間を削る",
+          "画面の一部を残す",
+          "添付容量に合わせる"
+        ],
+        "title": "横長動画を縦長にする",
+        "steps": "必要な時間だけ残し、9:16の枠を選びます。最初と最後で人物が収まるか確認し、容量制限があれば最後に圧縮します。",
+        "tip": "画面の切り抜きでは長さが保たれ、時間カットでは画面全体が残ります。保存前に音声も確認しましょう。"
+      }
+    ]
+  },
+  "es": {
+    "compare": "Comparar herramientas",
+    "choose": "¿Qué necesitas hacer?",
+    "tool": "Herramienta",
+    "use": "Para qué sirve",
+    "input": "Entrada",
+    "output": "Salida",
+    "workflow": "Orden recomendado",
+    "warning": "Ten en cuenta",
+    "others": "Otras categorías",
+    "breadcrumb": "Ruta de navegación",
+    "same": "Formato original",
+    "pages": [
+      {
+        "name": "Herramientas de imagen",
+        "description": "Redimensiona fotos, ajusta el peso o convierte WebP y PNG. Elige según los píxeles o el límite de tamaño que te pidan.",
+        "goals": [
+          "No superar los 100 KB",
+          "Fijar las medidas en píxeles",
+          "Reducir varias fotos a la vez"
+        ],
+        "title": "Preparar una foto de perfil",
+        "steps": "Elige primero el encuadre. Para un retrato cuadrado, compara el recorte central con los márgenes. Comprime la copia solo si supera el límite.",
+        "tip": "Bajar la calidad conserva la proporción. Guarda una copia PNG si necesitas un fondo transparente."
+      },
+      {
+        "name": "Herramientas PDF",
+        "description": "Une documentos, extrae páginas o convierte un PDF en imágenes. Elige si quieres trabajar con archivos completos o páginas sueltas.",
+        "goals": [
+          "Unir varios documentos",
+          "Extraer un capítulo",
+          "Girar una página escaneada"
+        ],
+        "title": "Preparar documentos para entregar",
+        "steps": "Combina los archivos en orden de lectura. Corrige la orientación y quita páginas en blanco. Si te piden un anexo aparte, sepáralo al final.",
+        "tip": "Cuenta la portada como página 1 aunque la numeración impresa empiece después. Conserva los originales firmados."
+      },
+      {
+        "name": "Herramientas GIF",
+        "description": "Crea animaciones con fotos o vídeos, ajusta el ritmo y reduce el peso del GIF para compartirlo.",
+        "goals": [
+          "Animar fotos",
+          "Repetir un fragmento de vídeo",
+          "Reducir el peso del GIF"
+        ],
+        "title": "Crear una demostración ligera",
+        "steps": "Elimina las pausas, ajusta el ancho al del artículo y después cambia la paleta. Compara el bucle final con el original al tamaño de publicación.",
+        "tip": "La velocidad cambia el tiempo de cada fotograma. Para reducir la cantidad de fotogramas, corta el tramo que sobra."
+      },
+      {
+        "name": "Herramientas de vídeo",
+        "description": "Compara cómo cortar la duración, recortar el encuadre o comprimir MP4, MOV y WebM. Guarda la parte que necesitas en MP4.",
+        "goals": [
+          "Quitar segundos al principio o al final",
+          "Conservar una zona de la pantalla",
+          "Ajustar el peso de un adjunto"
+        ],
+        "title": "Preparar un vídeo vertical",
+        "steps": "Corta el fragmento y elige un marco de 9:16. Comprueba que la persona se vea al principio y al final. Comprime al final si hay un límite de tamaño.",
+        "tip": "Recortar el encuadre conserva la duración. Cortar por tiempo conserva toda la imagen. Revisa el audio antes de exportar."
+      }
+    ]
+  },
+  "pt": {
+    "compare": "Comparar ferramentas",
+    "choose": "O que você quer fazer?",
+    "tool": "Ferramenta",
+    "use": "Quando usar",
+    "input": "Entrada",
+    "output": "Saída",
+    "workflow": "Ordem sugerida",
+    "warning": "Atenção",
+    "others": "Outras categorias",
+    "breadcrumb": "Caminho de navegação",
+    "same": "Formato original",
+    "pages": [
+      {
+        "name": "Ferramentas de imagem",
+        "description": "Redimensione fotos, ajuste o tamanho do arquivo ou converta WebP e PNG. Escolha de acordo com as dimensões ou o limite do formulário.",
+        "goals": [
+          "Ficar abaixo de 100 KB",
+          "Definir medidas em pixels",
+          "Reduzir várias fotos de uma vez"
+        ],
+        "title": "Preparar uma foto de perfil",
+        "steps": "Escolha o enquadramento. Para um retrato quadrado, compare o corte central com o preenchimento. Comprima a cópia apenas se ultrapassar o limite.",
+        "tip": "Reduzir a qualidade mantém a proporção. Guarde uma cópia PNG se precisar de fundo transparente."
+      },
+      {
+        "name": "Ferramentas de PDF",
+        "description": "Junte documentos, extraia páginas ou converta PDF em imagens. Escolha entre trabalhar com arquivos inteiros ou páginas individuais.",
+        "goals": [
+          "Juntar vários documentos",
+          "Extrair um capítulo",
+          "Girar uma página digitalizada"
+        ],
+        "title": "Organizar documentos para envio",
+        "steps": "Junte os arquivos na ordem de leitura. Corrija a orientação e remova páginas em branco. Se pedirem um anexo separado, divida o PDF no final.",
+        "tip": "Conte a capa como página 1 mesmo que a numeração impressa comece depois. Guarde os originais assinados."
+      },
+      {
+        "name": "Ferramentas de GIF",
+        "description": "Crie animações com fotos ou vídeos, ajuste a velocidade e reduza o tamanho do GIF para compartilhar.",
+        "goals": [
+          "Animar fotos",
+          "Repetir um trecho do vídeo",
+          "Reduzir o tamanho do GIF"
+        ],
+        "title": "Criar uma demonstração leve",
+        "steps": "Corte as pausas, ajuste a largura à do artigo e depois altere a paleta. Compare a animação com a original no tamanho de publicação.",
+        "tip": "A velocidade muda o tempo de cada quadro. Para reduzir a quantidade de quadros, corte o trecho desnecessário."
+      },
+      {
+        "name": "Ferramentas de vídeo",
+        "description": "Compare como cortar a duração, recortar a tela ou comprimir MP4, MOV e WebM. Salve a parte desejada em MP4.",
+        "goals": [
+          "Remover segundos do início ou do fim",
+          "Manter parte da tela",
+          "Respeitar o limite de um anexo"
+        ],
+        "title": "Preparar um vídeo vertical",
+        "steps": "Corte o trecho e escolha o quadro 9:16. Confira se a pessoa aparece no início e no fim. Comprima por último se houver limite de tamanho.",
+        "tip": "Recortar a tela mantém a duração. Cortar por tempo mantém o quadro inteiro. Confira o áudio antes de exportar."
+      }
+    ]
+  }
+}

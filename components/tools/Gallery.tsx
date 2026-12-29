@@ -1,3 +1,5 @@
+import { hubs, type Hub } from '@/lib/image/hubs';
+import { HubLink } from './CategoryHub';
 import { recent, clearRecent } from './recent';
 import { useState, useEffect } from 'react';
 import {
@@ -57,12 +59,7 @@ const icons = [
   Images,
   Crop,
 ];
-const groups = [
-  [0, 1, 2, 3, 4, 5, 7],
-  [19, 20, 21, 22, 23, 6],
-  [11, 9, 10, 12, 13, 14, 8],
-  [17, 18, 24, 15, 16],
-];
+const groups = hubs.map((h) => h.primary);
 export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
   const { ui: u, list, link } = localize(lang),
     m = messages[lang].media;
@@ -90,16 +87,19 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     .split(/\s+/);
 
   const home = except === undefined;
-  function cards(ids: number[], title: string, feature = false) {
+  function cards(ids: number[], title: string, feature = false, hub?: Hub) {
     if (!ids.length) return null;
     return (
       <section className={feature ? 'featured' : 'collection'}>
-        <h2>
-          {title}
-          {home && !feature && (
-            <small className="tool-count">{ids.length}</small>
-          )}
-        </h2>
+        <div className="collection-title">
+          <h2>
+            {title}
+            {home && !feature && (
+              <small className="tool-count">{ids.length}</small>
+            )}
+          </h2>
+          {hub && <HubLink hub={hub} lang={lang} />}
+        </div>
         <div className="cards">
           {ids.map((id) => {
             const t = list[id],
@@ -140,9 +140,7 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
         </a>
       </div>
     );
-  const visible = category
-    ? [[...groups[0], 6], groups[1], [...groups[2], 15], [8, ...groups[3]]]
-    : groups;
+  const visible = category ? hubs.map((h) => h.ids) : groups;
 
   const synonyms: Record<number, string> = {
     0: '이미지 사진 용량 줄이기 압축 크기 kb image compressor reducir peso foto diminuir tamanho imagem 画像 容量 圧縮',
@@ -410,6 +408,8 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
                       m.gifTools,
                       m.videoTools,
                     ][i],
+                    false,
+                    hubs[i],
                   )}
                 </div>
               ) : null,

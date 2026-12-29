@@ -1,3 +1,4 @@
+import { hubs } from './hubs';
 import { tools } from './catalog';
 export const names = {
   en: 'English',
@@ -14,7 +15,12 @@ export const infoSlugs = [
   'tool-terms',
   'tool-contact',
 ] as const;
-export const slugs = ['', ...tools.map((t) => t.slug), ...infoSlugs];
+export const slugs = [
+  '',
+  ...tools.map((t) => t.slug),
+  ...infoSlugs,
+  ...hubs.map((h) => h.slug),
+];
 export function pathFor(lang: Lang, slug = '') {
   return '/' + [lang === 'en' ? '' : lang, slug].filter(Boolean).join('/');
 }

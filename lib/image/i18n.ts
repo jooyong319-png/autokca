@@ -1,3 +1,4 @@
+import { hubFor, hubText } from './hubs';
 import pages from './messages/info.json';
 import { infoSlugs } from './locales';
 import en from './messages/en.json';
@@ -24,12 +25,15 @@ export function infoPage(lang: Lang, slug: string) {
 export function seo(lang: Lang, slug: string) {
   const { ui, list } = localize(lang);
   const tool = list.find((t) => t.slug === slug);
-  const info = infoPage(lang, slug);
+  const hub = hubFor(slug);
+  const info = hub ? hubText(lang, hub) : infoPage(lang, slug);
   const name = tool
     ? lang === 'en' && tool.id === 0
       ? 'Compress image to KB'
       : tool.name
-    : (info?.title ?? ui.title);
+    : hub
+      ? hubText(lang, hub).name
+      : (info?.title ?? ui.title);
   const title = name + ' | autokca';
   const description = tool
     ? tool.intro + ' ' + tool.formats + ' · ' + ui.stay

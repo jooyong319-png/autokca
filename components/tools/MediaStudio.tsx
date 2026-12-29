@@ -123,7 +123,7 @@ export default function MediaStudio({
     }
     setMeta(v);
     from(0);
-    to(Math.min(5, v.seconds));
+    to(Math.min(maxSeconds, v.seconds));
     setPercent(false);
     setWidth(
       Math.min(

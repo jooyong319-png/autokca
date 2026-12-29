@@ -1788,3 +1788,68 @@ background:linear-gradient(to right,transparent calc(100% - 1px),#ffffff75 0) 0 
 .crop-controls input[type=range] {min-width:0;width:100%;margin:0;padding:0;height:36px;accent-color:#5942dc}
 .crop-controls span {text-align:right;font-variant-numeric:tabular-nums}
 .crop-controls p {font-size:14px;margin:6px 0}
+
+/* Category navigation and comparisons */
+.collection-title,.hub-open,.hub-lead,.hub-goals span,.hub-table a,.hub-workflow div,.hub-workflow a,.hub-more,.hub-more a {
+ display:flex;align-items:center;gap:8px;
+}
+.collection-title {justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;gap:0 10px}
+.collection-title h2 {margin:0}
+.hub-open,.hub-more a,.hub-table a,.hub-workflow a {color:#4936be;font-weight:650;min-height:44px}
+.hub-open {font-size:14px}
+.hub-open:hover,.category-hub a:hover,.hub-trail a:hover {text-decoration:underline}
+nav.hub-trail {width:100%;height:auto;display:flex;flex-wrap:wrap;gap:0 5px;color:#565f78;font-size:14px;font-weight:500;line-height:1.4;margin:-16px 0 14px}
+.hub-trail a {display:inline-flex;align-items:center;color:#4936be;min-height:40px}
+.category-hub {--ink:#4936be;--wash:#eeebff;overflow-wrap:anywhere}
+.hub-1 {--ink:#a32e48;--wash:#ffedf0}
+.hub-2 {--ink:#89510d;--wash:#fff3db}
+.hub-3 {--ink:#136352;--wash:#dff7ef}
+.category-hub svg,.hub-open svg {flex-shrink:0}
+.hub-lead {padding:30px;gap:22px;background:var(--wash);border-radius:20px}
+.hub-symbol {display:grid;place-items:center;flex-shrink:0;width:66px;height:66px;background:white;color:var(--ink);border-radius:18px}
+.hub-lead h1 {font-size:clamp(28px,3vw,40px);margin:0 0 8px;line-height:1.18}
+.hub-lead p,.hub-workflow p {color:#414d67;line-height:1.65;margin:0;max-width:78ch}
+.category-hub section {margin-top:32px}
+.category-hub h2 {margin:0 0 14px}
+.hub-goals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hub-goals a,.hub-table {background:white;border:1px solid #dee3ef;border-radius:16px;overflow:hidden}
+.hub-goals a {padding:20px;display:grid;align-content:space-between;gap:12px}
+.hub-goals a:hover {border-color:var(--ink);text-decoration:none}
+.hub-goals span {color:var(--ink);font-weight:650;font-size:15px;justify-content:space-between}
+.hub-table table {width:100%;border-collapse:collapse;text-align:left;font-size:15px;color:#424c68}
+.hub-table th,.hub-table td {padding:12px 18px;text-align:start}
+.hub-table thead {background:#eff2fa;color:#37425f}
+.hub-table tbody tr {border-top:1px solid #e5e9f2}
+.hub-table tbody th {padding-block:5px;width:27%}
+.hub-table tbody td:first-of-type {width:35%}
+.hub-table tbody tr:hover {background:#fafaff}
+.hub-table td span {display:none}
+.hub-workflow {padding:26px;background:var(--wash);border-radius:18px}
+.hub-workflow>strong {color:var(--ink);font-size:14px}
+.hub-workflow h2 {margin-top:6px}
+.hub-workflow div,.hub-more {flex-wrap:wrap;gap:10px}
+.hub-workflow div {margin:16px 0}
+.hub-workflow a,.hub-more a {background:white;border-radius:12px;padding:8px 14px;font-size:15px}
+.hub-workflow a {color:var(--ink)}
+.hub-workflow b {background:var(--wash);border-radius:50%;width:24px;text-align:center;flex-shrink:0}
+.hub-more a {border:1px solid #dee3ef}
+@media(max-width:760px){
+ .collection-title h2,.category-hub h2 {font-size:20px}
+ .hub-open {font-size:13px;gap:4px}
+ .hub-open svg:first-child {display:none}
+ .hub-lead,.hub-workflow {padding:19px}
+ .hub-symbol {display:none}
+ .hub-lead p,.hub-workflow p {font-size:15px}
+ .hub-goals {grid-template-columns:1fr;gap:9px}
+ .hub-goals a {gap:4px;padding:13px 16px}
+ .category-hub section {margin-top:24px}
+ .hub-table table,.hub-table tbody {display:block}
+ .hub-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .hub-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;padding:8px 16px 15px}
+ .hub-table tbody tr:first-child {border:0}
+ .hub-table tbody th,.hub-table tbody td:first-of-type {grid-column:1/-1;width:auto;padding:0}
+ .hub-table td {padding:5px 0 0;font-size:14px}
+ .hub-table td span {display:block;font-size:12px;color:#5b6580;font-weight:600}
+ .hub-table a {justify-content:space-between;font-size:16px}
+ nav.hub-trail {font-size:13px;margin:-8px 0 12px}
+}

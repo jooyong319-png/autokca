@@ -1,4 +1,5 @@
-import { seo, infoPage } from '@/lib/image/i18n';
+import { hubFor, hubText, parentHub } from '@/lib/image/hubs';
+import { seo, infoPage, localize } from '@/lib/image/i18n';
 import { pathFor, type Lang } from '@/lib/image/locales';
 
 export function ToolSchema({
@@ -18,7 +19,13 @@ export function ToolSchema({
   const { title, description } = seo(lang, slug);
   const publisher = { '@id': base + '/#publisher' };
   const site = { '@id': base + '/#website' };
-  const name = tool ?? infoPage(lang, slug)?.title ?? title;
+  const { list } = localize(lang);
+  const hub = hubFor(slug);
+  const current = tool ? list.find((t) => t.slug === slug) : undefined;
+  const parent = current && parentHub(current.id);
+  const name = hub
+    ? hubText(lang, hub).name
+    : (tool ?? infoPage(lang, slug)?.title ?? title);
   const graph = [
     {
       '@type': 'Organization',
@@ -36,8 +43,9 @@ export function ToolSchema({
       publisher,
     },
     {
-      '@type':
-        slug === 'tool-info'
+      '@type': hub
+        ? 'CollectionPage'
+        : slug === 'tool-info'
           ? 'AboutPage'
           : slug === 'tool-contact'
             ? 'ContactPage'
@@ -49,6 +57,18 @@ export function ToolSchema({
       url,
       isPartOf: site,
       ...(slug && { breadcrumb: { '@id': url + '#breadcrumb' } }),
+      ...(hub && {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: hub.ids.length,
+          itemListElement: hub.ids.map((id, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: list[id].name,
+            url: base + pathFor(lang, list[id].slug),
+          })),
+        },
+      }),
       ...(tool && {
         mainEntity: {
           '@type': 'WebApplication',
@@ -76,7 +96,22 @@ export function ToolSchema({
                 name: 'autokca',
                 item: base + pathFor(lang),
               },
-              { '@type': 'ListItem', position: 2, name, item: url },
+              ...(parent
+                ? [
+                    {
+                      '@type': 'ListItem',
+                      position: 2,
+                      name: hubText(lang, parent).name,
+                      item: base + pathFor(lang, parent.slug),
+                    },
+                  ]
+                : []),
+              {
+                '@type': 'ListItem',
+                position: parent ? 3 : 2,
+                name,
+                item: url,
+              },
             ],
           },
         ]

@@ -7,6 +7,8 @@ import cropCopy from '@/lib/image/messages/crop.json';
 import { WorkedExample } from './WorkedExample';
 import { ToolSchema } from './ToolSchema';
 import { infoSlugs } from '@/lib/image/locales';
+import { CategoryHub, Trail } from './CategoryHub';
+import { hubFor, parentHub } from '@/lib/image/hubs';
 import { Gallery } from './Gallery';
 import dynamic from 'next/dynamic';
 const PdfStudio = dynamic(() => import('./PdfStudio'));
@@ -38,6 +40,8 @@ export default function ToolSite({
   const [lang, setLang] = useState(initial);
   const { ui: u, list, link } = localize(lang);
   const t = list.find((t) => t.slug === slug);
+  const hub = hubFor(slug);
+  const parent = t && parentHub(t.id);
   const info = infoPage(lang, slug);
   const labels = [u.about, u.privacy, u.terms, u.contact];
   const links = (footer = false) =>
@@ -165,7 +169,10 @@ export default function ToolSite({
         </nav>
       </header>
       <main>
-        {info ? (
+        {parent && t && <Trail hub={parent} lang={lang} tool={t} />}
+        {hub ? (
+          <CategoryHub hub={hub} lang={lang} />
+        ) : info ? (
           <article className="guide info-page">
             <div className="info-links">{links()}</div>
             <h1>{info.title}</h1>
