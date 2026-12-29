@@ -1,3 +1,4 @@
+import benchCopy from '@/lib/image/messages/benchmarks.json';
 import { useEffect, useRef } from 'react';
 import {
   ArrowRight,
@@ -73,6 +74,12 @@ export function CategoryHub({ lang, hub }: Props) {
   const { list, link, ui } = localize(lang);
   const c = copy[lang],
     page = hubText(lang, hub);
+  const example = [
+    'compress-image',
+    'pdf-to-png',
+    'gif-to-mp4',
+    'compress-video',
+  ][hub.index] as keyof typeof benchCopy.en.pages;
   const Icon = [Images, Files, Clapperboard, Film][hub.index];
   const last = useRef('');
   useEffect(() => {
@@ -159,6 +166,14 @@ export function CategoryHub({ lang, hub }: Props) {
           </table>
         </div>
       </section>
+      <a
+        className="bench-link"
+        href={link(example) + '#benchmark'}
+        onClick={() => track('hub_tool_click', hub, lang, 'benchmark', example)}
+      >
+        {benchCopy[lang].see} · {benchCopy[lang].pages[example].title}
+        <ArrowRight size={16} />
+      </a>
       <section className="hub-workflow">
         <strong>{c.workflow}</strong>
         <h2>{page.title}</h2>

@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-29",
+  "browser": "159.0.4402.78",
+  "tools": {
+    "compress-image": {
+      "file": "ridge.jpg",
+      "bytes": 321174,
+      "rows": [
+        {
+          "setting": 90,
+          "file": "compress-image-90.jpg",
+          "ms": 287,
+          "width": 1600,
+          "height": 900,
+          "bytes": 126279,
+          "runs": [
+            285,
+            287,
+            287
+          ]
+        },
+        {
+          "setting": 75,
+          "file": "compress-image-75.jpg",
+          "ms": 290,
+          "width": 1600,
+          "height": 900,
+          "bytes": 77487,
+          "runs": [
+            286,
+            290,
+            291
+          ]
+        },
+        {
+          "setting": 45,
+          "file": "compress-image-45.jpg",
+          "ms": 294,
+          "width": 1600,
+          "height": 900,
+          "bytes": 49498,
+          "runs": [
+            291,
+            294,
+            302
+          ]
+        }
+      ]
+    },
+    "gif-to-mp4": {
+      "file": "dusk.gif",
+      "bytes": 1287810,
+      "rows": [
+        {
+          "setting": 360,
+          "file": "gif-to-mp4-360.mp4",
+          "ms": 654,
+          "width": 640,
+          "height": 360,
+          "seconds": 4.01,
+          "bytes": 221859,
+          "runs": [
+            642,
+            654,
+            3686
+          ]
+        },
+        {
+          "setting": 480,
+          "file": "gif-to-mp4-480.mp4",
+          "ms": 534,
+          "width": 800,
+          "height": 450,
+          "seconds": 4.01,
+          "bytes": 427087,
+          "runs": [
+            517,
+            534,
+            534
+          ]
+        }
+      ]
+    },
+    "compress-video": {
+      "file": "dusk.mp4",
+      "bytes": 506919,
+      "rows": [
+        {
+          "setting": 0.12,
+          "file": "compress-video-0.12.mp4",
+          "ms": 455,
+          "width": 426,
+          "height": 240,
+          "seconds": 4,
+          "bytes": 51005,
+          "runs": [
+            450,
+            455,
+            483
+          ]
+        },
+        {
+          "setting": 0.22,
+          "file": "compress-video-0.22.mp4",
+          "ms": 481,
+          "width": 640,
+          "height": 360,
+          "seconds": 4,
+          "bytes": 90839,
+          "runs": [
+            464,
+            481,
+            511
+          ]
+        },
+        {
+          "setting": 0.35,
+          "file": "compress-video-0.35.mp4",
+          "ms": 912,
+          "width": 800,
+          "height": 450,
+          "seconds": 4,
+          "bytes": 144766,
+          "runs": [
+            884,
+            912,
+            970
+          ]
+        }
+      ]
+    },
+    "pdf-to-png": {
+      "file": "signal.pdf",
+      "bytes": 6092,
+      "rows": [
+        {
+          "setting": 72,
+          "file": "pdf-to-png-72.png",
+          "ms": 77,
+          "width": 576,
+          "height": 324,
+          "bytes": 35262,
+          "runs": [
+            73,
+            77,
+            93
+          ]
+        },
+        {
+          "setting": 150,
+          "file": "pdf-to-png-150.png",
+          "ms": 81,
+          "width": 1200,
+          "height": 675,
+          "bytes": 96149,
+          "runs": [
+            80,
+            81,
+            85
+          ]
+        },
+        {
+          "setting": 300,
+          "file": "pdf-to-png-300.png",
+          "ms": 88,
+          "width": 2400,
+          "height": 1350,
+          "bytes": 245939,
+          "runs": [
+            84,
+            88,
+            92
+          ]
+        }
+      ]
+    }
+  }
+}

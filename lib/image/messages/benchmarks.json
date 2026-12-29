@@ -1,0 +1,217 @@
+{
+  "ko": {
+    "badge": "실제 변환 비교",
+    "setting": "설정",
+    "size": "결과 용량",
+    "pixels": "해상도",
+    "median": "중앙값",
+    "change": "용량 변화",
+    "divider": "비교선 이동",
+    "zoom": "확대",
+    "method": "측정 방법",
+    "result": "결과",
+    "still": "첫 프레임 비교",
+    "pdf": "두 PNG의 차이를 비교하세요. 원본은 벡터 PDF예요.",
+    "note": "같은 예제 파일을 설정별로 3회씩 변환했습니다. 설정 적용 또는 변환 클릭부터 처리 완료까지 걸린 시간의 중앙값과 해당 실행의 파일입니다. 다운로드 시간은 제외했어요. 기기와 파일에 따라 결과가 달라집니다.",
+    "delay": "이미지 자동 처리 대기 240ms를 포함합니다.",
+    "see": "측정 결과 보기",
+    "times": "측정값",
+    "files": "파일 받기",
+    "cap": "출력 상한",
+    "target": "목표 용량",
+    "pages": {
+      "compress-image": {
+        "title": "JPG 품질과 파일 크기",
+        "insight": "같은 풍경 일러스트에서 품질 90%와 45%를 번갈아 보세요. 하늘의 색 변화와 해 주변의 가는 선을 확대하면 압축 차이를 확인하기 좋아요.",
+        "source": "1600 × 900 px · JPG · 원본 품질 98%"
+      },
+      "gif-to-mp4": {
+        "title": "GIF와 MP4의 용량 차이",
+        "insight": "같은 48프레임을 한 번 재생하는 MP4로 변환했어요. 480p 상한에서는 원본 크기가 유지되고, 360p에서는 해상도도 함께 줄어요.",
+        "source": "800 × 450 px · GIF · 4.01초 · 1회 재생"
+      },
+      "compress-video": {
+        "title": "동영상 목표 용량과 화질",
+        "insight": "목표 용량은 최대치예요. 이 무음 영상에서는 0.12 MB를 선택하면 240p, 0.35 MB에서는 원본 해상도로 저장됐어요. 능선과 작은 글자를 비교해 보세요.",
+        "source": "800 × 450 px · MP4 · 4초 · 무음 · 자동 해상도"
+      },
+      "pdf-to-png": {
+        "title": "PDF 해상도와 선명도",
+        "insight": "150 DPI에서 300 DPI로 올리면 픽셀 수가 4배가 돼요. 확대해서 0.5pt 곡선을 비교하고, 필요한 선명도를 얻는 가장 작은 파일을 고르세요.",
+        "source": "576 × 324 pt · PDF · 1쪽 · PNG 출력"
+      }
+    }
+  },
+  "en": {
+    "badge": "Conversion benchmark",
+    "setting": "Setting",
+    "size": "File size",
+    "pixels": "Dimensions",
+    "median": "Median",
+    "change": "Size change",
+    "divider": "Move comparison divider",
+    "zoom": "Zoom",
+    "method": "How we measured",
+    "result": "Result",
+    "still": "First frame comparison",
+    "pdf": "Compare two PNG renders. The source is a vector PDF.",
+    "note": "We converted the same sample three times per setting. Each file is from the median run, timed from applying the setting or clicking convert until processing finished. Downloads are excluded. Results vary by device and file.",
+    "delay": "Includes the 240 ms wait before automatic image processing.",
+    "see": "View benchmark",
+    "times": "Run times",
+    "files": "Download files",
+    "cap": "Resolution cap",
+    "target": "Size limit",
+    "pages": {
+      "compress-image": {
+        "title": "JPEG quality and file size",
+        "insight": "Switch between 90% and 45% quality on the same illustration. Zoom in on the sky gradient and fine rings around the sun to spot compression artifacts.",
+        "source": "1600 × 900 px · JPG · 98% source quality"
+      },
+      "gif-to-mp4": {
+        "title": "GIF vs. MP4 file size",
+        "insight": "We encoded the same 48 frames for one play. The 480p cap preserves the original dimensions. The 360p cap also reduces resolution.",
+        "source": "800 × 450 px · GIF · 4.01 s · One play"
+      },
+      "compress-video": {
+        "title": "Video size limits and detail",
+        "insight": "The target is a ceiling. This silent clip came out at 240p with a 0.12 MB limit and at its original resolution with 0.35 MB. Compare the ridge and small lettering.",
+        "source": "800 × 450 px · MP4 · 4 s · Silent · Auto resolution"
+      },
+      "pdf-to-png": {
+        "title": "PDF resolution and fine lines",
+        "insight": "Going from 150 to 300 DPI quadruples the pixel count. Zoom in on the 0.5 pt curve and pick the smallest file that preserves the detail you need.",
+        "source": "576 × 324 pt · PDF · One page · PNG output"
+      }
+    }
+  },
+  "ja": {
+    "badge": "実測データで比較",
+    "setting": "設定",
+    "size": "容量",
+    "pixels": "画像サイズ",
+    "median": "中央値",
+    "change": "容量の変化",
+    "divider": "比較位置を調整",
+    "zoom": "拡大",
+    "method": "測定方法",
+    "result": "結果",
+    "still": "先頭フレームの比較",
+    "pdf": "2つのPNGを比較します。元のファイルはベクターPDFです。",
+    "note": "同じサンプルを各設定で3回変換しました。設定の適用または変換のクリックから処理完了までを計測し、中央値の回のファイルを掲載しています。ダウンロード時間は含みません。結果は端末やファイルによって異なります。",
+    "delay": "画像の自動処理前の待ち時間240 msを含みます。",
+    "see": "実測結果を見る",
+    "times": "各回の時間",
+    "files": "ファイルを保存",
+    "cap": "解像度の上限",
+    "target": "容量の上限",
+    "pages": {
+      "compress-image": {
+        "title": "JPGの品質と容量",
+        "insight": "同じ風景のイラストで品質90%と45%を切り替えてください。空のグラデーションや太陽の周りの細い輪を拡大して比べましょう。",
+        "source": "1600 × 900 px · JPG · 元の品質98%"
+      },
+      "gif-to-mp4": {
+        "title": "GIFとMP4の容量比較",
+        "insight": "同じ48コマを1回再生するMP4にしました。上限480pでは元のサイズが保たれ、360pでは解像度も下がります。",
+        "source": "800 × 450 px · GIF · 4.01秒 · 1回再生"
+      },
+      "compress-video": {
+        "title": "動画の容量制限と画質",
+        "insight": "目標容量は上限です。この無音動画では0.12 MBで240p、0.35 MBで元の解像度になりました。山の稜線や小さい文字を比べてください。",
+        "source": "800 × 450 px · MP4 · 4秒 · 無音 · 自動解像度"
+      },
+      "pdf-to-png": {
+        "title": "PDFの解像度と細線",
+        "insight": "150 DPIから300 DPIにすると画素数は4倍です。0.5 ptの曲線を拡大し、必要な精細さが残る最小のファイルを選びましょう。",
+        "source": "576 × 324 pt · PDF · 1ページ · PNG出力"
+      }
+    }
+  },
+  "es": {
+    "badge": "Prueba de conversión",
+    "setting": "Ajuste",
+    "size": "Tamaño",
+    "pixels": "Dimensiones",
+    "median": "Mediana",
+    "change": "Variación",
+    "divider": "Mover la línea de comparación",
+    "zoom": "Ampliar",
+    "method": "Cómo lo medimos",
+    "result": "Resultado",
+    "still": "Comparación del primer fotograma",
+    "pdf": "Se comparan dos PNG. El original es un PDF vectorial.",
+    "note": "Convertimos la misma muestra tres veces por ajuste. Mostramos el archivo del tiempo mediano, desde aplicar el ajuste o pulsar convertir hasta finalizar el proceso. Se excluye la descarga. Los resultados varían según el dispositivo y el archivo.",
+    "delay": "Incluye la espera de 240 ms del procesamiento automático de imágenes.",
+    "see": "Ver la prueba",
+    "times": "Tiempos",
+    "files": "Descargar archivos",
+    "cap": "Resolución máxima",
+    "target": "Tamaño máximo",
+    "pages": {
+      "compress-image": {
+        "title": "Calidad y tamaño de JPG",
+        "insight": "Alterna entre un 90 % y un 45 % de calidad en la misma ilustración. Amplía el degradado del cielo y los anillos finos alrededor del sol para detectar diferencias.",
+        "source": "1600 × 900 px · JPG · Calidad original del 98 %"
+      },
+      "gif-to-mp4": {
+        "title": "Tamaño de GIF frente a MP4",
+        "insight": "Convertimos los mismos 48 fotogramas en un MP4 de una reproducción. El límite de 480p mantiene las dimensiones originales. El de 360p también reduce la resolución.",
+        "source": "800 × 450 px · GIF · 4,01 s · Una reproducción"
+      },
+      "compress-video": {
+        "title": "Límite de tamaño y detalle del vídeo",
+        "insight": "El objetivo es un máximo. Este vídeo sin sonido quedó en 240p con un límite de 0,12 MB y mantuvo su resolución con 0,35 MB. Compara las montañas y las letras pequeñas.",
+        "source": "800 × 450 px · MP4 · 4 s · Sin sonido · Resolución automática"
+      },
+      "pdf-to-png": {
+        "title": "Resolución del PDF y líneas finas",
+        "insight": "Pasar de 150 a 300 DPI cuadruplica los píxeles. Amplía la curva de 0,5 pt y elige el archivo más pequeño que conserve los detalles necesarios.",
+        "source": "576 × 324 pt · PDF · Una página · Salida PNG"
+      }
+    }
+  },
+  "pt": {
+    "badge": "Teste de conversão",
+    "setting": "Ajuste",
+    "size": "Tamanho",
+    "pixels": "Dimensões",
+    "median": "Mediana",
+    "change": "Variação",
+    "divider": "Mover a linha de comparação",
+    "zoom": "Ampliar",
+    "method": "Como medimos",
+    "result": "Resultado",
+    "still": "Comparação do primeiro quadro",
+    "pdf": "Compare dois arquivos PNG. O original é um PDF vetorial.",
+    "note": "Convertemos a mesma amostra três vezes por ajuste. Mostramos o arquivo da execução com tempo mediano, desde a alteração do ajuste ou o clique em converter até o fim do processamento. O download fica de fora. Os resultados variam conforme o dispositivo e o arquivo.",
+    "delay": "Inclui a espera de 240 ms do processamento automático de imagens.",
+    "see": "Ver teste",
+    "times": "Tempos",
+    "files": "Baixar arquivos",
+    "cap": "Resolução máxima",
+    "target": "Tamanho máximo",
+    "pages": {
+      "compress-image": {
+        "title": "Qualidade e tamanho do JPG",
+        "insight": "Alterne entre 90% e 45% de qualidade na mesma ilustração. Amplie o degradê do céu e os anéis finos ao redor do sol para conferir os efeitos da compressão.",
+        "source": "1600 × 900 px · JPG · Qualidade original de 98%"
+      },
+      "gif-to-mp4": {
+        "title": "Tamanho do GIF e do MP4",
+        "insight": "Convertemos os mesmos 48 quadros em um MP4 com uma reprodução. O limite de 480p mantém as dimensões originais. O de 360p também reduz a resolução.",
+        "source": "800 × 450 px · GIF · 4,01 s · Uma reprodução"
+      },
+      "compress-video": {
+        "title": "Limite de tamanho e detalhes do vídeo",
+        "insight": "A meta é um limite máximo. Este vídeo sem som ficou em 240p com 0,12 MB e manteve a resolução original com 0,35 MB. Compare as montanhas e as letras pequenas.",
+        "source": "800 × 450 px · MP4 · 4 s · Sem som · Resolução automática"
+      },
+      "pdf-to-png": {
+        "title": "Resolução do PDF e linhas finas",
+        "insight": "Passar de 150 para 300 DPI quadruplica a quantidade de pixels. Amplie a curva de 0,5 pt e escolha o menor arquivo que preserve os detalhes necessários.",
+        "source": "576 × 324 pt · PDF · Uma página · Saída PNG"
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { Globe, LayoutGrid, ShieldCheck } from 'lucide-react';
 import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo, infoPage } from '@/lib/image/i18n';
 import cropCopy from '@/lib/image/messages/crop.json';
+import { Benchmark, benchmarkKey } from './Benchmark';
 import { WorkedExample } from './WorkedExample';
 import { ToolSchema } from './ToolSchema';
 import { infoSlugs } from '@/lib/image/locales';
@@ -42,6 +43,7 @@ export default function ToolSite({
   const t = list.find((t) => t.slug === slug);
   const hub = hubFor(slug);
   const parent = t && parentHub(t.id);
+  const benchmark = benchmarkKey(slug);
   const info = infoPage(lang, slug);
   const labels = [u.about, u.privacy, u.terms, u.contact];
   const links = (footer = false) =>
@@ -256,6 +258,9 @@ export default function ToolSite({
                   );
                 })}
               </div>
+            )}
+            {benchmark && (
+              <Benchmark key={benchmark} slug={benchmark} lang={lang} />
             )}
             {t && (
               <section className="guide">
