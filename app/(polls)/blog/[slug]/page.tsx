@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: post.title,
     description: post.summary,
+    robots: { index: true, follow: true },
     alternates: { canonical },
     openGraph: {
       title: post.title,

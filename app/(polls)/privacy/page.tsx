@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: '개인정보처리방침',
   description: `${SITE.name}가 어떤 정보를 어떻게 다루는지 밝힙니다.`,
   alternates: { canonical: `${SITE.url}/privacy` },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 };
 
 export default function PrivacyPage() {
@@ -76,8 +76,8 @@ export default function PrivacyPage() {
       </ul>
 
       <h3 id="ads">라. 광고와 방문 통계에 쓰이는 쿠키</h3>
-      <p>광고 게재에 <strong>Google AdSense</strong>를, 방문 통계 분석에 Google Analytics를 사용합니다. 페이지를 열면 브라우저가 방문한 페이지 주소, IP 주소, 기기·브라우저 정보와 쿠키 식별자를 Google에 전송할 수 있습니다.</p>
-      <p>Google과 제3자 광고 사업자는 쿠키 및 유사 기술을 이용해 광고를 제공하고, 성과를 측정하며, 부정 클릭을 방지합니다. 이용자의 설정과 동의 여부에 따라 Google과 광고 파트너는 이 사이트와 다른 사이트의 방문 기록을 바탕으로 맞춤 광고를 표시할 수 있습니다.</p>
+      <p>현재 오또케는 광고를 게재하지 않습니다. 방문 통계에는 Google Analytics를 사용합니다. 다음 광고 설명은 Google AdSense를 다시 도입하는 경우에 적용됩니다. 페이지를 열면 브라우저가 방문한 페이지 주소, IP 주소, 기기·브라우저 정보와 쿠키 식별자를 Google에 전송할 수 있습니다.</p>
+      <p>광고를 재개할 경우 Google과 제3자 광고 사업자는 쿠키 및 유사 기술을 이용해 광고를 제공하고, 성과를 측정하며, 부정 클릭을 방지합니다. 이용자의 설정과 동의 여부에 따라 Google과 광고 파트너는 이 사이트와 다른 사이트의 방문 기록을 바탕으로 맞춤 광고를 표시할 수 있습니다.</p>
       <ul>
         <li><a href="https://adssettings.google.com/">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다. 맞춤 광고를 꺼도 일반 광고는 표시될 수 있습니다.</li>
         <li><a href="https://optout.aboutads.info/">AdChoices</a>에서 참여 광고 사업자의 맞춤 광고를 거부할 수 있습니다. 브라우저 설정에서 쿠키를 차단하거나 삭제할 수도 있습니다.</li>
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
         <li>서비스 운영과 장애 대응</li>
       </ul>
       <p>
-        투표·댓글 쿠키는 중복 참여 방지 등 서비스 운영에 사용합니다. 광고 게재와 성과 측정, 방문 통계 분석에는 제1항 라목의 정보가 사용될 수 있습니다. 이용자 정보를 판매하지 않습니다.
+        투표·댓글 쿠키는 중복 참여 방지 등 서비스 운영에 사용합니다. 방문 통계 분석과 향후 광고 게재 및 성과 측정에는 제1항 라목의 정보가 사용될 수 있습니다. 이용자 정보를 판매하지 않습니다.
       </p>
 
       <h2>3. 보유 기간과 파기</h2>
@@ -155,8 +155,8 @@ export default function PrivacyPage() {
       </div>
 
       <p>
-        Google LLC는 페이지를 열 때 브라우저에서 전송된 제1항 라목의 정보를 광고 게재와 성과 측정,
-        부정 클릭 방지 및 방문 통계 분석을 위해 미국 등 해외 서버에서 처리할 수 있습니다.
+        Google LLC는 페이지를 열 때 브라우저에서 전송된 제1항 라목의 정보를 방문 통계 분석과 향후 광고 재개 시 광고 게재와 성과 측정,
+        부정 클릭 방지를 위해 미국 등 해외 서버에서 처리할 수 있습니다.
         정보별 보관 기간과 처리 장소는 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>을,
         쿠키 차단과 맞춤 광고 거부 방법은 <a href="#ads">광고와 방문 통계에 쓰이는 쿠키</a>를 참고하세요.
       </p>

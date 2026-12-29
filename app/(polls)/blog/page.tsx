@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: '읽을거리',
   description:
     '오또케 집계와 댓글을 놓고 쓴 글. 숫자보다 "왜 그렇게 답했는지"가 재미있어서 따로 정리합니다.',
+  robots: { index: true, follow: true },
   alternates: { canonical: `${SITE.url}/blog` },
 };
 

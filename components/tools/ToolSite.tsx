@@ -2,7 +2,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { Globe, LayoutGrid, ShieldCheck } from 'lucide-react';
 import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
-import { localize, messages, seo } from '@/lib/image/i18n';
+import { localize, messages, seo, infoPage } from '@/lib/image/i18n';
+import { ToolSchema } from './ToolSchema';
+import { infoSlugs } from '@/lib/image/locales';
 import { Gallery } from './Gallery';
 import dynamic from 'next/dynamic';
 const PdfStudio = dynamic(() => import('./PdfStudio'));
@@ -34,6 +36,26 @@ export default function ToolSite({
   const [lang, setLang] = useState(initial);
   const { ui: u, list, link } = localize(lang);
   const t = list.find((t) => t.slug === slug);
+  const info = infoPage(lang, slug);
+  const labels = [u.about, u.privacy, u.terms, u.contact];
+  const links = (footer = false) =>
+    infoSlugs.map((key, i) => (
+      <a
+        key={key}
+        id={!footer && slug === 'tool-info' ? key.slice(5) : undefined}
+        href={link(key)}
+        aria-current={key === slug ? 'page' : undefined}
+      >
+        {labels[i]}
+      </a>
+    ));
+  useEffect(() => {
+    if (
+      slug === 'tool-info' &&
+      ['#privacy', '#terms', '#contact'].includes(location.hash)
+    )
+      location.replace(pathFor(lang, 'tool-' + location.hash.slice(1)));
+  }, [slug, lang]);
   function onNext(next: string, file: File) {
     const key = ++sequence.current;
     history.pushState({ task: key }, '', pathFor(lang, next));
@@ -110,6 +132,7 @@ export default function ToolSite({
   }
   return (
     <>
+      <ToolSchema {...{ lang, slug, base, email }} tool={t?.name} />
       <header>
         <nav>
           <a className="logo" href={link()}>
@@ -140,20 +163,39 @@ export default function ToolSite({
         </nav>
       </header>
       <main>
-        {slug === 'tool-info' ? (
-          <article className="guide">
-            <h1>autokca · {u.about}</h1>
-            <p>{u.intro}</p>
-            <h2 id="privacy">{u.privacy}</h2>
-            <p>{u.data}</p>
-            <p>{u.analytics}</p>
-            <p>{messages[lang].ux.storage}</p>
-            <h2 id="terms">{u.terms}</h2>
-            <p>{u.rules}</p>
-            <h2 id="contact">{u.contact}</h2>
-            <p>
-              <a href={'mailto:' + email}>{email}</a> · {u.help}
-            </p>
+        {info ? (
+          <article className="guide info-page">
+            <div className="info-links">{links()}</div>
+            <h1>{info.title}</h1>
+            <p>{info.description}</p>
+            {slug === 'tool-contact' && (
+              <a className="mail" href={'mailto:' + email}>
+                {email}
+              </a>
+            )}
+            {info.sections.map(({ heading, text }) => (
+              <section key={heading}>
+                <h2>{heading}</h2>
+                <p>{text}</p>
+              </section>
+            ))}
+            {slug === 'tool-privacy' && (
+              <div className="info-links">
+                <a href="https://policies.google.com/technologies/partner-sites">
+                  Google
+                </a>
+                <a href="https://myadcenter.google.com/">My Ad Center</a>
+                <a href="https://vercel.com/legal/privacy-policy">Vercel</a>
+              </div>
+            )}
+            {slug !== 'tool-contact' && (
+              <a className="mail" href={'mailto:' + email}>
+                JuDev · {email}
+              </a>
+            )}
+            {(slug === 'tool-terms' || slug === 'tool-privacy') && (
+              <time dateTime="2026-12-29">2026-12-29</time>
+            )}
           </article>
         ) : (
           <>
@@ -251,12 +293,7 @@ export default function ToolSite({
             <ShieldCheck size={17} />
             {u.stay}
           </span>
-          <a href={link('tool-info')}>{u.about}</a>
-          {(['privacy', 'terms', 'contact'] as const).map((k) => (
-            <a key={k} href={link('tool-info') + '#' + k}>
-              {u[k]}
-            </a>
-          ))}
+          {links(true)}
         </div>
       </footer>
     </>

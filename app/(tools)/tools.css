@@ -1709,3 +1709,13 @@ label [role='alert'] {
     bottom: calc(12px + env(safe-area-inset-bottom));
   }
 }
+
+.guide.info-page {max-width:780px;margin:0 auto;padding:clamp(18px,4vw,44px);overflow-wrap:anywhere;line-height:1.75}
+.info-page .info-links {display:flex;flex-wrap:wrap;gap:0 20px;border-bottom:1px solid #e2e6ef;margin-bottom:28px}
+.info-page .info-links a,.info-page .mail {display:inline-flex;min-height:44px;align-items:center;font-weight:600;font-size:15px}
+.info-page .info-links a[aria-current]{color:#172343;box-shadow:inset 0 -3px #5156de}
+.guide.info-page h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin-bottom:14px}
+.info-page section{margin:26px 0}
+.info-page section h2{font-size:19px;line-height:1.4;margin-bottom:6px}
+.info-page p{color:#45516a}
+.info-page time{display:block;font-size:14px;color:#56637a}

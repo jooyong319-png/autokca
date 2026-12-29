@@ -35,7 +35,7 @@ export const SITE = {
    *  전자상거래법 제10조(통신판매업자)에서 나오고, 오또케는 재화·용역을 팔지 않는다. */
   privacyOfficer: 'JuDev',
   /** 방침·약관 시행일. 내용을 고치면 이 날짜도 함께 올릴 것. */
-  effectiveDate: '2026-11-04',
+  effectiveDate: '2026-12-29',
 } as const;
 
 /* 표본 임계치는 `lib/tiers.ts`에 있다.

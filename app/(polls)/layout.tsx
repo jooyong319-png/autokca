@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { WebSiteJsonLd } from '@/components/JsonLd';
 import { TotalVotes } from '@/components/TotalVotes';
 import { SITE, VERIFICATION } from '@/lib/site';
 import { HeaderNav } from '@/components/HeaderNav';
@@ -7,6 +6,7 @@ import { Analytics } from '@/components/Analytics';
 import './globals.css';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.wordmark} — ${SITE.tagline}`,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.wordmark} — ${SITE.tagline}`,
     description: SITE.description,
-    url: SITE.url,
+    url: SITE.url + '/polls',
   },
   /* 검색엔진 소유 확인 — 값은 `lib/site.ts`의 `VERIFICATION`에 있다.
    *  비밀이 아니라 코드에 기본값을 두고, 환경변수가 있으면 그쪽이 이긴다(거기 주석 참고). */
@@ -46,15 +46,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `next/script`를 쓰면 HTML에 실제 태그가 안 들어가 구글이 감지하지 못한다.
           App Router에서는 `<head>`를 직접 열어 넣을 수 있다. */}
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2847198878846961"
-          crossOrigin="anonymous"
-        />
         <Analytics />
       </head>
       <body>
-        <WebSiteJsonLd />
+
         {/* 🔴 7차 §5-3 — `sticky`에서 `fixed`로 바꿨다.
          *
          *  증상은 문서가 맞았다(스크롤하면 헤더가 사라진다). 원인은 달랐다:

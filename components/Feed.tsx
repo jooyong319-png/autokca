@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import type { Question } from '@/lib/questions';
 import type { Tally } from '@/lib/votes';
 import type { TopPair } from '@/lib/comments';
-import { AdSlot } from './AdSlot';
 import { Ballot } from './Ballot';
 import { Talk } from './Talk';
 import styles from './Feed.module.css';
@@ -175,11 +174,7 @@ export function Feed({
                  다음이 없어 버튼이 나오지 않고, 다음 묶음이 도착하면 생긴다. */
               nextSlug={items[i + 1]?.question.slug}
             />
-            {/* 🔴 방식 B — 카드 하단 배너(3차 §4). 광고 전용 슬라이드(방식 A)는
-                전면이 광고라 이탈률이 크게 오른다. 같은 화면 안, 카드 아래에 둔다.
-                4장마다 하나만 — 그 이상은 화면 대비 광고 비율 정책에 걸린다.
-                환경변수가 없으면 AdSlot이 null이라 빈 상자가 생기지 않는다. */}
-            {(i + 1) % 4 === 0 && <AdSlot />}
+
           </>
         );
         return snap ? (

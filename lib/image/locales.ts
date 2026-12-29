@@ -8,7 +8,13 @@ export const names = {
 };
 export type Lang = keyof typeof names;
 export const langs = Object.keys(names) as Lang[];
-export const slugs = ['', ...tools.map((t) => t.slug), 'tool-info'];
+export const infoSlugs = [
+  'tool-info',
+  'tool-privacy',
+  'tool-terms',
+  'tool-contact',
+] as const;
+export const slugs = ['', ...tools.map((t) => t.slug), ...infoSlugs];
 export function pathFor(lang: Lang, slug = '') {
   return '/' + [lang === 'en' ? '' : lang, slug].filter(Boolean).join('/');
 }

@@ -1,0 +1,352 @@
+{
+  "en": {
+    "tool-info": {
+      "title": "About autokca",
+      "description": "Use free image, GIF, video and PDF tools in your browser without an account. JuDev operates autokca.",
+      "sections": [
+        {
+          "heading": "How it works",
+          "text": "Select a file and choose the output settings. Your browser processes it on this device. Preview the result and download a copy. Where available, pass the result directly to another tool."
+        },
+        {
+          "heading": "Try a workflow",
+          "text": "Turn a short video clip into a GIF, then reduce its width if the file is too large. For a PDF, arrange pages before merging and check the final page order."
+        },
+        {
+          "heading": "Device limits",
+          "text": "Available memory and codec support vary. If processing stops, try fewer pages or a shorter clip. Download results before reloading or closing this tab."
+        }
+      ]
+    },
+    "tool-privacy": {
+      "title": "Privacy policy",
+      "description": "This policy covers autokca file tools. Files are processed locally. Site visits and support requests involve separate data.",
+      "sections": [
+        {
+          "heading": "Files and recent tools",
+          "text": "Processing does not upload your files to our servers. Close the tab to end the session. Downloads remain on your device. Local storage keeps up to four recent tool IDs until you clear the list or site data."
+        },
+        {
+          "heading": "Hosting and analytics",
+          "text": "Vercel may process IP addresses and request logs for delivery and security. Google Analytics 4 uses cookies and may receive page URLs, device details and tool events such as successful conversions to measure usage. You can block or clear cookies in browser settings."
+        },
+        {
+          "heading": "Advertising",
+          "text": "We do not currently serve ads. If enabled, Google AdSense and its partners may use cookies and identifiers to measure ads, prevent fraud and personalize ads based on visits to this and other sites, subject to your choices and applicable consent."
+        },
+        {
+          "heading": "Support and rights",
+          "text": "JuDev uses your email address and message to respond to requests. Ask for access, correction or deletion by email. Google and Vercel may process data abroad. See their policies for processing and retention details."
+        }
+      ]
+    },
+    "tool-terms": {
+      "title": "Terms of use",
+      "description": "Use autokca only with files you have permission to process. You retain your rights and are responsible for how you use the results.",
+      "sections": [
+        {
+          "heading": "Acceptable use",
+          "text": "Do not violate privacy or copyright, disrupt the service or bypass its limits. No payment, registration or ad click is required."
+        },
+        {
+          "heading": "Before sharing",
+          "text": "Keep the original. Conversion can affect quality, metadata, PDF forms or digital signatures. Verify the output before submitting it. Browser support and tool availability can change."
+        }
+      ]
+    },
+    "tool-contact": {
+      "title": "Contact JuDev",
+      "description": "Send feedback, bug reports and privacy requests about autokca to JuDev by email.",
+      "sections": [
+        {
+          "heading": "Reporting an issue",
+          "text": "Include the tool name, browser version, device, file format, approximate size and error message. Describe the steps that triggered it."
+        },
+        {
+          "heading": "Protect your information",
+          "text": "Do not attach original documents, personal photos or passwords. Redact sensitive details from screenshots."
+        }
+      ]
+    }
+  },
+  "ko": {
+    "tool-info": {
+      "title": "autokca 소개",
+      "description": "JuDev가 운영하는 무료 파일 도구입니다. 가입 없이 브라우저에서 이미지, GIF, 동영상과 PDF를 편집할 수 있습니다.",
+      "sections": [
+        {
+          "heading": "처리 방식",
+          "text": "파일을 선택하고 원하는 결과에 맞게 옵션을 조정하세요. 지금 사용하는 기기에서 파일을 처리합니다. 결과를 확인하고 사본을 내려받거나 지원되는 다음 도구로 바로 넘길 수 있습니다."
+        },
+        {
+          "heading": "이렇게 써보세요",
+          "text": "짧은 영상에서 원하는 구간만 GIF로 만들고, 용량이 크면 GIF 너비를 줄여 보세요. PDF는 합치기 전에 순서를 정하고 완성본에서 페이지 순서를 다시 확인하세요."
+        },
+        {
+          "heading": "기기별 제약",
+          "text": "사용 가능한 메모리와 코덱은 기기마다 다릅니다. 처리가 멈추면 페이지 수나 영상 길이를 줄여 보세요. 새로고침하거나 탭을 닫기 전에 결과를 저장하세요."
+        }
+      ]
+    },
+    "tool-privacy": {
+      "title": "개인정보처리방침",
+      "description": "autokca 파일 도구에 적용되는 방침입니다. 파일은 기기에서 처리하며 방문 통계와 문의 정보는 별도로 처리합니다.",
+      "sections": [
+        {
+          "heading": "파일과 최근 도구",
+          "text": "처리를 위해 파일을 서버에 업로드하지 않습니다. 탭을 닫으면 작업이 종료되며 내려받은 파일은 기기에 남습니다. 최근 도구 번호는 최대 4개까지 브라우저에 저장하며 목록이나 사이트 데이터를 지우면 삭제됩니다."
+        },
+        {
+          "heading": "호스팅과 방문 통계",
+          "text": "Vercel은 사이트 제공과 보안을 위해 IP 주소와 요청 기록을 처리할 수 있습니다. Google Analytics 4는 이용 통계에 쿠키를 사용하며 페이지 주소, 기기 정보, 변환 성공 등 도구 이용 이벤트를 받을 수 있습니다. 브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있습니다."
+        },
+        {
+          "heading": "광고",
+          "text": "현재 광고를 게재하지 않습니다. 도입 시 Google AdSense와 협력사는 광고 성과 측정과 부정 이용 방지에 쿠키와 식별자를 사용할 수 있습니다. 설정과 필요한 동의에 따라 이 사이트와 다른 사이트 방문 기록을 기반으로 맞춤 광고를 제공할 수 있습니다."
+        },
+        {
+          "heading": "문의와 권리 행사",
+          "text": "JuDev는 문의에 답하기 위해 이메일 주소와 내용을 이용합니다. 열람·정정·삭제 요청은 이메일로 보내 주세요. Google과 Vercel은 국외에서 정보를 처리할 수 있습니다. 처리 방식과 보관 기준은 각 회사의 방침을 참고하세요."
+        }
+      ]
+    },
+    "tool-terms": {
+      "title": "이용약관",
+      "description": "처리할 권한이 있는 파일만 이용하세요. 파일에 대한 권리는 이용자에게 그대로 있으며 결과물 사용에 대한 책임도 이용자에게 있습니다.",
+      "sections": [
+        {
+          "heading": "이용 기준",
+          "text": "타인의 개인정보와 저작권을 침해하거나 서비스 운영을 방해하거나 이용 제한을 우회하지 마세요. 결제, 가입, 광고 클릭 없이 이용할 수 있습니다."
+        },
+        {
+          "heading": "공유하기 전에",
+          "text": "원본을 보관하세요. 변환 과정에서 화질, 메타데이터, PDF 양식이나 전자서명이 달라질 수 있습니다. 제출 전에 결과를 검토하세요. 지원 브라우저와 제공 기능은 변경될 수 있습니다."
+        }
+      ]
+    },
+    "tool-contact": {
+      "title": "JuDev에 문의하기",
+      "description": "autokca 기능 제안, 오류 신고, 개인정보 관련 요청은 운영자 JuDev에게 이메일로 보내 주세요.",
+      "sections": [
+        {
+          "heading": "오류 신고 방법",
+          "text": "도구 이름, 브라우저 버전, 기기, 파일 형식과 대략적인 용량, 오류 문구를 알려 주세요. 문제가 발생하기까지 어떤 순서로 작업했는지도 적어 주세요."
+        },
+        {
+          "heading": "개인정보 보호",
+          "text": "문서 원본, 개인 사진, 비밀번호는 보내지 마세요. 화면을 첨부할 때는 민감한 정보를 가려 주세요."
+        }
+      ]
+    }
+  },
+  "ja": {
+    "tool-info": {
+      "title": "autokca について",
+      "description": "JuDev が運営する無料のファイル処理サービスです。登録なしでブラウザから画像、GIF、動画、PDF を編集できます。",
+      "sections": [
+        {
+          "heading": "処理の流れ",
+          "text": "ファイルを選び、出力設定を調整します。処理はお使いの端末で行われます。結果を確認して保存するか、対応する別のツールに直接渡せます。"
+        },
+        {
+          "heading": "活用例",
+          "text": "動画の一部を GIF に変換し、容量が大きければ横幅を縮めてみてください。PDF は結合前に並べ替え、完成後にページ順を確認しましょう。"
+        },
+        {
+          "heading": "端末の制限",
+          "text": "メモリや対応コーデックは端末によって異なります。処理が止まったらページ数や動画の長さを減らしてください。再読み込みやタブを閉じる前に結果を保存してください。"
+        }
+      ]
+    },
+    "tool-privacy": {
+      "title": "プライバシーポリシー",
+      "description": "autokca のファイル処理ツールに適用されます。ファイルは端末内で処理し、利用統計やお問い合わせの情報は別に扱います。",
+      "sections": [
+        {
+          "heading": "ファイルと使用履歴",
+          "text": "処理のためにサーバーにファイルを送信しません。タブを閉じると作業は終了し、保存済みのファイルは端末に残ります。最近使ったツールの ID は履歴またはサイトデータを消去するまでブラウザに最大4件保存されます。"
+        },
+        {
+          "heading": "配信と利用統計",
+          "text": "Vercel は配信と安全確保のため IP アドレスやリクエスト履歴を処理する場合があります。Google Analytics 4 は利用状況の分析に Cookie を使い、ページ URL、端末情報、変換成功などのイベントを受け取る場合があります。Cookie はブラウザで拒否・削除できます。"
+        },
+        {
+          "heading": "広告",
+          "text": "現在、広告は配信していません。導入する場合、Google AdSense と提携先が効果測定や不正防止に Cookie や識別子を使い、設定や必要な同意に応じて当サイトや他サイトの閲覧履歴に基づく広告を表示することがあります。"
+        },
+        {
+          "heading": "お問い合わせと権利",
+          "text": "JuDev は回答にメールアドレスとお問い合わせ内容を使用します。開示・訂正・削除はメールでご請求ください。Google と Vercel は国外で情報を処理する場合があります。取り扱いや保存期間は各社の方針をご参照ください。"
+        }
+      ]
+    },
+    "tool-terms": {
+      "title": "利用規約",
+      "description": "処理する権限のあるファイルのみお使いください。権利は利用者に残り、結果の利用はご自身の責任となります。",
+      "sections": [
+        {
+          "heading": "利用条件",
+          "text": "プライバシーや著作権の侵害、運営の妨害、制限の回避は禁止です。支払い、登録、広告のクリックは不要です。"
+        },
+        {
+          "heading": "共有する前に",
+          "text": "原本を保存してください。変換により画質、メタデータ、PDF フォーム、電子署名に影響が出る場合があります。提出前に結果をご確認ください。対応ブラウザや機能は変更されることがあります。"
+        }
+      ]
+    },
+    "tool-contact": {
+      "title": "JuDev へのお問い合わせ",
+      "description": "autokca の改善提案、不具合報告、個人情報に関するご依頼は運営者 JuDev にメールでお送りください。",
+      "sections": [
+        {
+          "heading": "不具合の報告",
+          "text": "ツール名、ブラウザのバージョン、端末、ファイル形式、およその容量、エラー表示、発生までの手順をお知らせください。"
+        },
+        {
+          "heading": "個人情報の保護",
+          "text": "原本、個人の写真、パスワードは送らないでください。画面の画像では機密情報を隠してください。"
+        }
+      ]
+    }
+  },
+  "es": {
+    "tool-info": {
+      "title": "Acerca de autokca",
+      "description": "JuDev ofrece herramientas gratuitas para editar imágenes, GIF, vídeos y PDF en el navegador sin crear una cuenta.",
+      "sections": [
+        {
+          "heading": "Cómo funciona",
+          "text": "Elige un archivo y ajusta las opciones de salida. El navegador lo procesa en tu dispositivo. Revisa el resultado y descarga una copia o pásalo a otra herramienta compatible."
+        },
+        {
+          "heading": "Ejemplos de uso",
+          "text": "Convierte un fragmento de vídeo en GIF y reduce su ancho si pesa demasiado. Antes de unir varios PDF, ordénalos y revisa las páginas del documento final."
+        },
+        {
+          "heading": "Límites del dispositivo",
+          "text": "La memoria y los códecs disponibles varían. Si se interrumpe el proceso, prueba con menos páginas o un vídeo más corto. Guarda el resultado antes de recargar o cerrar la pestaña."
+        }
+      ]
+    },
+    "tool-privacy": {
+      "title": "Política de privacidad",
+      "description": "Esta política cubre las herramientas de autokca. Los archivos se procesan localmente. Las visitas y las consultas se gestionan por separado.",
+      "sections": [
+        {
+          "heading": "Archivos y herramientas recientes",
+          "text": "El procesamiento no sube archivos a nuestros servidores. Cerrar la pestaña termina la sesión. Las descargas quedan en tu dispositivo. El navegador guarda hasta cuatro identificadores de herramientas recientes hasta que borres la lista o los datos del sitio."
+        },
+        {
+          "heading": "Alojamiento y estadísticas",
+          "text": "Vercel puede tratar direcciones IP y registros de solicitudes para prestar y proteger el servicio. Google Analytics 4 usa cookies y puede recibir URL, datos del dispositivo y eventos como conversiones completadas para medir el uso. Puedes bloquear o borrar las cookies en el navegador."
+        },
+        {
+          "heading": "Publicidad",
+          "text": "Actualmente no mostramos anuncios. Si se activan, Google AdSense y sus socios podrán usar cookies e identificadores para medir resultados, prevenir fraudes y personalizar anuncios según tus visitas a este y otros sitios, tus preferencias y el consentimiento aplicable."
+        },
+        {
+          "heading": "Consultas y derechos",
+          "text": "JuDev usa tu correo y mensaje para responder. Puedes solicitar acceso, rectificación o eliminación por correo. Google y Vercel pueden tratar datos en otros países. Consulta sus políticas de tratamiento y conservación."
+        }
+      ]
+    },
+    "tool-terms": {
+      "title": "Condiciones de uso",
+      "description": "Usa solo archivos que tengas permiso para procesar. Conservas tus derechos y eres responsable del uso del resultado.",
+      "sections": [
+        {
+          "heading": "Uso permitido",
+          "text": "Respeta la privacidad y los derechos de autor. No interfieras con el servicio ni eludas sus límites. No necesitas pagar, registrarte ni hacer clic en anuncios."
+        },
+        {
+          "heading": "Antes de compartir",
+          "text": "Guarda el original. La conversión puede afectar a la calidad, los metadatos, los formularios PDF o las firmas digitales. Revisa el resultado antes de enviarlo. Las funciones y los navegadores compatibles pueden cambiar."
+        }
+      ]
+    },
+    "tool-contact": {
+      "title": "Contacto con JuDev",
+      "description": "Envía por correo tus sugerencias, informes de errores y solicitudes sobre privacidad de autokca a JuDev.",
+      "sections": [
+        {
+          "heading": "Cómo informar de un error",
+          "text": "Indica la herramienta, la versión del navegador, el dispositivo, el formato, el tamaño aproximado del archivo, el mensaje de error y los pasos para reproducirlo."
+        },
+        {
+          "heading": "Protege tus datos",
+          "text": "No adjuntes documentos originales, fotos personales ni contraseñas. Oculta los datos sensibles en las capturas."
+        }
+      ]
+    }
+  },
+  "pt": {
+    "tool-info": {
+      "title": "Sobre o autokca",
+      "description": "A JuDev oferece ferramentas gratuitas para editar imagens, GIFs, vídeos e PDFs no navegador sem criar uma conta.",
+      "sections": [
+        {
+          "heading": "Como funciona",
+          "text": "Escolha um arquivo e ajuste as opções de saída. O navegador processa o arquivo no seu dispositivo. Confira o resultado e baixe uma cópia ou envie o resultado diretamente para outra ferramenta compatível."
+        },
+        {
+          "heading": "Exemplos de uso",
+          "text": "Converta um trecho de vídeo em GIF e reduza a largura se o arquivo ficar grande. Ao unir PDFs, organize os arquivos e confira a ordem das páginas no documento final."
+        },
+        {
+          "heading": "Limites do dispositivo",
+          "text": "A memória e os codecs disponíveis variam. Se o processamento parar, tente menos páginas ou um vídeo mais curto. Salve o resultado antes de recarregar ou fechar a aba."
+        }
+      ]
+    },
+    "tool-privacy": {
+      "title": "Política de privacidade",
+      "description": "Esta política abrange as ferramentas do autokca. Os arquivos são processados localmente. Visitas e solicitações de suporte são tratadas separadamente.",
+      "sections": [
+        {
+          "heading": "Arquivos e ferramentas recentes",
+          "text": "O processamento não envia seus arquivos aos nossos servidores. Fechar a aba encerra a sessão. Os downloads ficam no dispositivo. O navegador guarda até quatro identificadores de ferramentas recentes até você limpar a lista ou os dados do site."
+        },
+        {
+          "heading": "Hospedagem e estatísticas",
+          "text": "A Vercel pode tratar endereços IP e registros de solicitações para fornecer e proteger o serviço. O Google Analytics 4 usa cookies e pode receber URLs, dados do dispositivo e eventos como conversões concluídas para medir o uso. Você pode bloquear ou excluir cookies no navegador."
+        },
+        {
+          "heading": "Publicidade",
+          "text": "No momento não exibimos anúncios. Se ativados, o Google AdSense e seus parceiros poderão usar cookies e identificadores para medir resultados, evitar fraudes e personalizar anúncios com base em visitas a este e outros sites, conforme suas preferências e o consentimento aplicável."
+        },
+        {
+          "heading": "Contato e direitos",
+          "text": "A JuDev usa seu e-mail e sua mensagem para responder. Solicite acesso, correção ou exclusão por e-mail. O Google e a Vercel podem tratar dados no exterior. Consulte suas políticas de tratamento e retenção."
+        }
+      ]
+    },
+    "tool-terms": {
+      "title": "Termos de uso",
+      "description": "Use apenas arquivos que você tem permissão para processar. Você mantém seus direitos e responde pelo uso do resultado.",
+      "sections": [
+        {
+          "heading": "Uso permitido",
+          "text": "Respeite a privacidade e os direitos autorais. Não interfira no serviço nem contorne seus limites. Não é necessário pagar, criar conta ou clicar em anúncios."
+        },
+        {
+          "heading": "Antes de compartilhar",
+          "text": "Guarde o original. A conversão pode afetar a qualidade, os metadados, os formulários PDF ou as assinaturas digitais. Confira o resultado antes de enviá-lo. Os recursos e navegadores compatíveis podem mudar."
+        }
+      ]
+    },
+    "tool-contact": {
+      "title": "Contato com a JuDev",
+      "description": "Envie sugestões, relatos de erros e pedidos sobre a privacidade no autokca por e-mail à JuDev.",
+      "sections": [
+        {
+          "heading": "Como relatar um erro",
+          "text": "Informe a ferramenta, a versão do navegador, o dispositivo, o formato e tamanho aproximado do arquivo, a mensagem de erro e os passos para reproduzir o problema."
+        },
+        {
+          "heading": "Proteja seus dados",
+          "text": "Não envie documentos originais, fotos pessoais ou senhas. Oculte informações sensíveis nas capturas de tela."
+        }
+      ]
+    }
+  }
+}

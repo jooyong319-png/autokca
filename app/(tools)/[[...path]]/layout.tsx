@@ -3,6 +3,7 @@ import { VERIFICATION } from '@/lib/site';
 import { route } from '@/lib/image/locales';
 import '../tools.css';
 export const metadata = {
+  other: { 'google-adsense-account': 'ca-pub-2847198878846961' },
   verification: {
     google: VERIFICATION.google,
     other: { 'naver-site-verification': VERIFICATION.naver },
