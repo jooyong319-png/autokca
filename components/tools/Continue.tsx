@@ -88,14 +88,14 @@ export default function Continue({
                 new File(
                   [blob],
                   pdf
-                    ? 'autoke.pdf'
+                    ? 'autokca.pdf'
                     : image
                       ? blob.type === 'image/png'
-                        ? 'autoke.png'
-                        : 'autoke.jpg'
+                        ? 'autokca.png'
+                        : 'autokca.jpg'
                       : mp4
-                        ? 'autoke.mp4'
-                        : 'autoke.gif',
+                        ? 'autokca.mp4'
+                        : 'autokca.gif',
                   {
                     type: blob.type,
                   },

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Globe, LayoutGrid, ShieldCheck } from 'lucide-react';
 import { names, langs, pathFor, type Lang } from '@/lib/image/locales';
 import { localize, messages, seo } from '@/lib/image/i18n';
@@ -21,25 +21,66 @@ export default function ToolSite({
   email: string;
   base: string;
 }) {
-  const [slug, setSlug] = useState(original);
-  const [incoming, receive] = useState<File>();
+  // Keep at most two mounted workspaces. Files never enter browser history.
+  const [steps, setSteps] = useState<
+    { key: number; slug: string; file?: File }[]
+  >([{ key: 0, slug: original }]);
+  const [current, setCurrent] = useState(0);
+  const sequence = useRef(0);
+  const slug = steps.find((x) => x.key === current)!.slug;
+  const previous = steps.find((x) => x.key < current);
+  const workspace = useRef<HTMLDivElement>(null);
 
   const [lang, setLang] = useState(initial);
   const { ui: u, list, link } = localize(lang);
   const t = list.find((t) => t.slug === slug);
   function onNext(next: string, file: File) {
-    receive(file);
-    setSlug(next);
-    switchTo(lang, next);
+    const key = ++sequence.current;
+    history.pushState({ task: key }, '', pathFor(lang, next));
+    setSteps([
+      ...steps.filter((s) => s.key === current),
+      { key, slug: next, file },
+    ]);
+    setCurrent(key);
+    switchTo(lang, next, false);
     window.scrollTo(0, 0);
   }
-  function switchTo(l: Lang, slugToShow = slug) {
-    // Keep the workspace mounted. A direct request to this URL uses the same static metadata.
-    history.replaceState(
-      null,
-      '',
-      pathFor(l, slugToShow) + location.search + location.hash,
-    );
+  useEffect(() => {
+    const pop = (e: PopStateEvent) => {
+      const key = e.state?.task ?? 0;
+      const step = steps.find((s) => s.key === key);
+      if (
+        !step ||
+        !langs.some((l) => pathFor(l, step.slug) === location.pathname)
+      ) {
+        location.reload();
+        return;
+      }
+      setCurrent(key);
+      switchTo(lang, step.slug, true, key);
+      window.scrollTo(0, 0);
+    };
+    if (!t) return;
+    window.addEventListener('popstate', pop);
+    return () => window.removeEventListener('popstate', pop);
+  }, [steps, lang, slug]);
+  useEffect(() => {
+    workspace.current
+      ?.querySelectorAll<HTMLMediaElement>('[hidden] video, [hidden] audio')
+      .forEach((v) => v.pause());
+  }, [current]);
+  function switchTo(
+    l: Lang,
+    slugToShow = slug,
+    replace = true,
+    task = current,
+  ) {
+    if (replace)
+      history.replaceState(
+        { task },
+        '',
+        pathFor(l, slugToShow) + location.search + location.hash,
+      );
     setLang(l);
     document.documentElement.lang = l;
     const { title, description, locale } = seo(l, slugToShow);
@@ -73,7 +114,7 @@ export default function ToolSite({
         <nav>
           <a className="logo" href={link()}>
             <img src="/mark.svg" alt="" width="34" height="34" />
-            Autoke
+            autokca
           </a>
           <a className="all" href={link() + '#tools'}>
             <LayoutGrid size={17} />
@@ -101,11 +142,12 @@ export default function ToolSite({
       <main>
         {slug === 'tool-info' ? (
           <article className="guide">
-            <h1>Autoke · {u.about}</h1>
+            <h1>autokca · {u.about}</h1>
             <p>{u.intro}</p>
             <h2 id="privacy">{u.privacy}</h2>
             <p>{u.data}</p>
             <p>{u.analytics}</p>
+            <p>{messages[lang].ux.storage}</p>
             <h2 id="terms">{u.terms}</h2>
             <p>{u.rules}</p>
             <h2 id="contact">{u.contact}</h2>
@@ -115,53 +157,55 @@ export default function ToolSite({
           </article>
         ) : (
           <>
-            {t &&
-              (t.id >= 19 ? (
-                <PdfStudio
-                  key={slug}
-                  id={t.id}
-                  lang={lang}
-                  incoming={incoming}
-                  consumed={() => receive(undefined)}
-                  onNext={onNext}
-                />
-              ) : t.id >= 15 ? (
-                <VideoStudio
-                  key={slug}
-                  id={t.id}
-                  lang={lang}
-                  incoming={incoming}
-                  consumed={() => receive(undefined)}
-                  onNext={onNext}
-                />
-              ) : t.id >= 11 ? (
-                <GifEditor
-                  key={slug}
-                  id={t.id}
-                  lang={lang}
-                  incoming={incoming}
-                  consumed={() => receive(undefined)}
-                  onNext={onNext}
-                />
-              ) : t.id >= 8 ? (
-                <MediaStudio
-                  key={slug}
-                  incoming={incoming}
-                  consumed={() => receive(undefined)}
-                  onNext={onNext}
-                  id={t.id}
-                  lang={lang}
-                />
-              ) : (
-                <Studio
-                  key={slug}
-                  incoming={incoming}
-                  consumed={() => receive(undefined)}
-                  onNext={onNext}
-                  id={t.id}
-                  lang={lang}
-                />
-              ))}
+            {t && (
+              <div ref={workspace}>
+                {previous && (
+                  <button
+                    className="return-task"
+                    onClick={() => history.back()}
+                  >
+                    ← {messages[lang].ux.previous} ·{' '}
+                    {list.find((x) => x.slug === previous.slug)?.name}
+                  </button>
+                )}
+                {steps.map((step) => {
+                  const tool = list.find((x) => x.slug === step.slug)!;
+                  const Editor =
+                    tool.id >= 19
+                      ? PdfStudio
+                      : tool.id >= 15
+                        ? VideoStudio
+                        : tool.id >= 11
+                          ? GifEditor
+                          : tool.id >= 8
+                            ? MediaStudio
+                            : Studio;
+                  return (
+                    <div
+                      className="task"
+                      key={step.key}
+                      hidden={step.key !== current}
+                    >
+                      <Editor
+                        id={tool.id}
+                        lang={lang}
+                        incoming={step.file}
+                        consumed={() =>
+                          setSteps((old) =>
+                            old.map((x) =>
+                              x.key === step.key
+                                ? { ...x, file: undefined }
+                                : x,
+                            ),
+                          )
+                        }
+                        onNext={onNext}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
             {t && (
               <section className="guide">
                 <h2>{u.guide}</h2>

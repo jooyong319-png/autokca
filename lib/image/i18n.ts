@@ -25,7 +25,7 @@ export function seo(lang: Lang, slug: string) {
     : slug
       ? ui.about
       : ui.title;
-  const title = name + ' | Autoke';
+  const title = name + ' | autokca';
   const description = tool
     ? tool.intro + ' ' + tool.formats + ' · ' + ui.stay
     : slug

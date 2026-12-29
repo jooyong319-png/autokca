@@ -31,7 +31,7 @@ export async function generateMetadata(props: Props) {
       title,
       description,
       locale,
-      siteName: 'Autoke',
+      siteName: 'autokca',
       type: 'website',
     },
     twitter: { card: 'summary', title, description },

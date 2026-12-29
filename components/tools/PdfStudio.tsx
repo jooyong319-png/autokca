@@ -1,4 +1,5 @@
 'use client';
+import { remember } from './recent';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUp,
@@ -13,6 +14,7 @@ import {
 import { localize, messages } from '@/lib/image/i18n';
 import {
   bounds,
+  previewPage,
   inspect,
   produce,
   ranges,
@@ -57,6 +59,12 @@ export default function PdfStudio({
   const { ui: u, list } = localize(lang),
     t = list[id],
     m = messages[lang].pdf;
+  const ux = messages[lang].ux;
+  const [position, setPosition] = useState('');
+  const [zoom, setZoom] = useState<number>();
+  const [large, setLarge] = useState<Blob>();
+  const enlarged = useBlob(large);
+  const dialog = useRef<HTMLDialogElement>(null);
   const merge = id === 19,
     split = id === 20,
     organize = id === 21,
@@ -98,7 +106,28 @@ export default function PdfStudio({
     pick(0);
     warn(undefined);
   }
+  useEffect(() => {
+    if (zoom === undefined) return;
+    let valid = true;
+    dialog.current?.showModal();
+    previewPage(items[0].file, pages[zoom].page)
+      .then((blob) => {
+        if (valid) setLarge(blob);
+      })
+      .catch(() => {
+        if (valid) {
+          dialog.current?.close();
+          warn('bad');
+        }
+      });
+    return () => {
+      valid = false;
+    };
+  }, [zoom, items, pages]);
   function reset() {
+    setPosition('');
+    setZoom(undefined);
+    setLarge(undefined);
     invalidate();
     setItems([]);
     setPages([]);
@@ -164,6 +193,7 @@ export default function PdfStudio({
           Array.from({ length: n }, (_, i) => ({ page: i + 1, angle: 0 })),
         );
       }
+      remember(id);
       track('file_selected');
     });
   }
@@ -246,7 +276,7 @@ export default function PdfStudio({
       onDragOver: (e: React.DragEvent) => e.preventDefault(),
       onDrop: (e: React.DragEvent) => {
         e.preventDefault();
-        if (!busy && drag.current>=0) move(drag.current, index);
+        if (!busy && drag.current >= 0) move(drag.current, index);
         drag.current = -1;
       },
     };
@@ -324,7 +354,17 @@ export default function PdfStudio({
             <h1>{t.name}</h1>
             <p>{t.summary}</p>
           </div>
-          {items.length ? <button onClick={reset}>{u.reset}</button> : uploader}
+          {items.length ? (
+            <button
+              onClick={() => {
+                if (window.confirm(messages[lang].ux.confirm)) reset();
+              }}
+            >
+              {u.reset}
+            </button>
+          ) : (
+            uploader
+          )}
         </div>
         {!!items.length && (
           <div className="pdf-layout">
@@ -352,85 +392,157 @@ export default function PdfStudio({
               {organize && (
                 <>
                   <p>{m.move}</p>
-                  <div className="pdf-row">
-                    <button
-                      onClick={() =>
-                        select(
-                          selection.length === pages.length
-                            ? []
-                            : pages.map((_, i) => i),
-                        )
-                      }
-                    >
-                      {selection.length === pages.length ? m.clear : m.select}
-                    </button>
-                    <button
-                      onClick={() =>
-                        edit(
-                          pages.map((p) => ({
-                            ...p,
-                            angle: (p.angle + 90) % 360,
-                          })),
-                        )
-                      }
-                    >
-                      <RotateCw size={16} />
-                      {m.rotateAll}
-                    </button>
-                    <button
-                      disabled={!history.length}
-                      onClick={() => {
-                        invalidate();
-                        setPages(history[history.length - 1]);
-                        saveHistory(history.slice(0, -1));
-                        select([]);
-                      }}
-                    >
-                      <Undo2 size={16} />
-                      {m.undo}
-                    </button>
+                  <div className="page-toolbar">
+                    <div className="page-count">
+                      {u.pages} · {pages.length}{' '}
+                      <span>
+                        {m.selected} · {selection.length}
+                      </span>
+                    </div>
+                    <div className="pdf-row">
+                      <button
+                        onClick={() =>
+                          select(
+                            selection.length === pages.length
+                              ? []
+                              : pages.map((_, i) => i),
+                          )
+                        }
+                      >
+                        {selection.length === pages.length ? m.clear : m.select}
+                      </button>
+                      <button
+                        onClick={() =>
+                          edit(
+                            pages.map((p) => ({
+                              ...p,
+                              angle: (p.angle + 90) % 360,
+                            })),
+                          )
+                        }
+                      >
+                        <RotateCw size={16} />
+                        {m.rotateAll}
+                      </button>
+                      <button
+                        disabled={!history.length}
+                        onClick={() => {
+                          invalidate();
+                          setPages(history[history.length - 1]);
+                          saveHistory(history.slice(0, -1));
+                          select([]);
+                        }}
+                      >
+                        <Undo2 size={16} />
+                        {m.undo}
+                      </button>
+                    </div>
+                    <div className="pdf-row pdf-actions">
+                      <button
+                        disabled={!selection.length}
+                        onClick={() =>
+                          edit(
+                            pages.map((p, i) =>
+                              selection.includes(i)
+                                ? { ...p, angle: (p.angle + 90) % 360 }
+                                : p,
+                            ),
+                          )
+                        }
+                      >
+                        {m.rotate}
+                      </button>
+                      <button
+                        disabled={!selection.length}
+                        onClick={() =>
+                          edit(
+                            pages.flatMap((p, i) =>
+                              selection.includes(i) ? [p, { ...p }] : [p],
+                            ),
+                          )
+                        }
+                      >
+                        {m.duplicate}
+                      </button>
+                      <button
+                        disabled={
+                          !selection.length || selection.length === pages.length
+                        }
+                        onClick={() =>
+                          edit(pages.filter((_, i) => !selection.includes(i)))
+                        }
+                      >
+                        {u.remove}
+                      </button>
+                    </div>
+                    {selection.length === 1 && (
+                      <div className="jump">
+                        <label>
+                          {ux.destination}
+                          <input
+                            type="number"
+                            min={1}
+                            max={pages.length}
+                            value={position}
+                            placeholder={String(selection[0] + 1)}
+                            onChange={(e) => setPosition(e.target.value)}
+                          />
+                        </label>
+                        <button
+                          disabled={
+                            !Number.isInteger(+position) ||
+                            +position < 1 ||
+                            +position > pages.length ||
+                            +position === selection[0] + 1
+                          }
+                          onClick={() => {
+                            const to = +position - 1;
+                            move(selection[0], to);
+                            select([to]);
+                            setPosition('');
+                            requestAnimationFrame(() =>
+                              document
+                                .querySelectorAll<HTMLButtonElement>(
+                                  '.task:not([hidden]) .pdf-grid button[aria-pressed]',
+                                )
+                                [to]?.focus(),
+                            );
+                          }}
+                        >
+                          {ux.move}
+                        </button>
+                      </div>
+                    )}
                   </div>
-                  <div className="pdf-row pdf-actions">
-                    <small>
-                      {m.selected} · {selection.length}
-                    </small>
-                    <button
-                      disabled={!selection.length}
-                      onClick={() =>
-                        edit(
-                          pages.map((p, i) =>
-                            selection.includes(i)
-                              ? { ...p, angle: (p.angle + 90) % 360 }
-                              : p,
-                          ),
-                        )
-                      }
-                    >
-                      {m.rotate}
-                    </button>
-                    <button
-                      disabled={!selection.length}
-                      onClick={() =>
-                        edit(
-                          pages.flatMap((p, i) =>
-                            selection.includes(i) ? [p, { ...p }] : [p],
-                          ),
-                        )
-                      }
-                    >
-                      {m.duplicate}
-                    </button>
-                    <button
-                      disabled={
-                        !selection.length || selection.length === pages.length
-                      }
-                      onClick={() =>
-                        edit(pages.filter((_, i) => !selection.includes(i)))
-                      }
-                    >
-                      {u.remove}
-                    </button>
-                  </div>
+                  <dialog
+                    className="zoom-page"
+                    ref={dialog}
+                    onClose={() => {
+                      setZoom(undefined);
+                      setLarge(undefined);
+                    }}
+                  >
+                    <div className="line">
+                      <strong>
+                        {ux.source} · {pages[zoom ?? 0]?.page}
+                      </strong>
+                      <button onClick={() => dialog.current?.close()}>
+                        {ux.close}
+                      </button>
+                    </div>
+                    {enlarged ? (
+                      <img
+                        alt={u.preview}
+                        src={enlarged}
+                        style={{
+                          transform:
+                            'rotate(' + pages[zoom ?? 0]?.angle + 'deg)',
+                        }}
+                      />
+                    ) : (
+                      u.preparing
+                    )}
+                  </dialog>
                   <div className="pdf-grid">
                     {pages.map((p, i) => (
                       <div key={i} {...draggable(i)}>
@@ -450,9 +562,21 @@ export default function PdfStudio({
                             alt=""
                             style={{ transform: 'rotate(' + p.angle + 'deg)' }}
                           />
-                          {p.page} · {p.angle}°
+                          <span>
+                            {i + 1} · {p.angle}°
+                          </span>
+                          <small>
+                            {ux.source} {p.page}
+                          </small>
                         </button>
                         {arrows(i, pages.length)}
+                        <button
+                          className="zoom-trigger"
+                          onClick={() => setZoom(i)}
+                          aria-label={ux.zoom + ' ' + (i + 1)}
+                        >
+                          {ux.zoom}
+                        </button>
                       </div>
                     ))}
                   </div>
@@ -535,23 +659,33 @@ export default function PdfStudio({
                 {m.outputs} · {amount}
               </p>
               {merge && items.length < 2 && <p>{m.minimum}</p>}
-              <button
-                className="primary"
-                disabled={!amount || (merge && items.length < 2)}
-                onClick={run}
-              >
-                {m.export}
-              </button>
+              {!output && !busy && (
+                <button
+                  className="primary"
+                  disabled={!amount || (merge && items.length < 2)}
+                  onClick={run}
+                >
+                  {m.export} ·{' '}
+                  {organize || merge
+                    ? u.pages + ' ' + (merge ? count : pages.length)
+                    : m.outputs + ' ' + amount}
+                </button>
+              )}
               {output && (
                 <div ref={resultBox} className="pdf-results">
+                  <div className="success" role="status">
+                    <strong>✓ {ux.ready}</strong>
+                    {output.name}
+                  </div>
                   {results.length > 1 && (
                     <>
                       <button
+                        className="primary"
                         onClick={() =>
                           job(async (signal) => {
                             const blob = await bundle(results);
                             signal.throwIfAborted();
-                            download({ blob, name: 'autoke.zip' });
+                            download({ blob, name: 'autokca.zip' });
                             track('download_click');
                           })
                         }
@@ -574,6 +708,7 @@ export default function PdfStudio({
                   )}
                   {preview && <img src={preview} alt={u.preview} />}
                   <button
+                    className={results.length === 1 ? 'primary' : ''}
                     onClick={() => {
                       download(output);
                       track('download_click');
@@ -582,15 +717,17 @@ export default function PdfStudio({
                     <Download size={16} />
                     {u.download} · {bytes(output.blob.size)}
                   </button>
-                  <Continue
-                    blob={output.blob}
-                    id={id}
-                    lang={lang}
-                    onNext={onNext}
-                  />
                 </div>
               )}
             </aside>
+            {output && (
+              <Continue
+                blob={output.blob}
+                id={id}
+                lang={lang}
+                onNext={onNext}
+              />
+            )}
           </div>
         )}
       </fieldset>

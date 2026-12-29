@@ -1,4 +1,5 @@
 'use client';
+import { remember } from './recent';
 import { useState, useEffect, useRef } from 'react';
 import {
   FileVideo,
@@ -158,6 +159,7 @@ export default function VideoStudio({
       unavailable(false);
       repeat(1);
       resize(limits(small).height);
+      remember(id);
       event('file_selected', { input_method: incoming ? 'chain' : 'manual' });
     }
     try {
@@ -247,7 +249,7 @@ export default function VideoStudio({
   const status = (
     <>
       {busy && (
-        <div className="video-status" role="status">
+        <div className="video-status job-status" role="status">
           {meta
             ? (compress ? m.attempt + ' ' + attempt + '/4 · ' : '') +
               v.processing +
@@ -350,6 +352,7 @@ export default function VideoStudio({
             <h1>{t.name}</h1>
             <button
               onClick={() => {
+                if (!window.confirm(messages[lang].ux.confirm)) return;
                 if (busy) event('process_cancel');
                 reset();
               }}
@@ -527,6 +530,7 @@ export default function VideoStudio({
               {result && output && (
                 <>
                   <div className="success" role="status">
+                    <b>{messages[lang].ux.ready}</b>
                     <strong>
                       {bytes(file.size)} → {bytes(result.blob.size)}
                     </strong>
@@ -546,16 +550,18 @@ export default function VideoStudio({
                     <Download size={18} />
                     {u.download} MP4
                   </a>
-                  <Continue
-                    id={id}
-                    lang={lang}
-                    onNext={onNext}
-                    blob={result.blob}
-                    hasAudio={!!result.meta.audio}
-                  />
                 </>
               )}
             </aside>
+            {result && output && (
+              <Continue
+                id={id}
+                lang={lang}
+                onNext={onNext}
+                blob={result.blob}
+                hasAudio={!!result.meta.audio}
+              />
+            )}
           </div>
         </>
       )}

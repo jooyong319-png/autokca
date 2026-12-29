@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { recent, clearRecent } from './recent';
+import { useState, useEffect } from 'react';
 import {
   ArrowUpRight,
   Files,
@@ -65,7 +66,27 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     m = messages[lang].media;
   const [query, search] = useState(''),
     [category, filter] = useState(0);
-  const words = query.toLowerCase().trim().split(/\s+/);
+  const ux = messages[lang].ux;
+  const [used, setUsed] = useState<number[]>([]);
+  useEffect(() => {
+    function refresh() {
+      setUsed(recent());
+    }
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    return () => window.removeEventListener('pageshow', refresh);
+  }, []);
+  const normalize = (v: string) =>
+    v
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .normalize('NFC')
+      .toLowerCase()
+      .trim();
+  const words = normalize(query)
+    .replace(/pdf(?=圧縮|結合|分割|回転|합치기|압축|나누기|병합)/g, 'pdf ')
+    .split(/\s+/);
+
   const home = except === undefined;
   function cards(ids: number[], title: string, feature = false) {
     if (!ids.length) return null;
@@ -100,49 +121,92 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
     return (
       <div id="tools">
         {cards(
-          except >= 19
-            ? [19, 20, 21, 22, 23, 6].filter((i) => i !== except)
-            : list.filter((t) => t.id !== except).map((t) => t.id),
-          u.more,
+          (except >= 19 || except === 6
+            ? [19, 20, 21, 22, 23, 6]
+            : except < 8
+              ? [0, 1, 2, 7, 6, 5]
+              : except === 8 || except >= 15
+                ? [17, 18, 16, 8, 15]
+                : [9, 10, 12, 13, 14, 15]
+          )
+            .filter((i) => i !== except)
+            .slice(0, 4),
+          ux.related,
         )}
+        <a className="sub" href={link() + '#tools'}>
+          {u.all} ({list.length}) →
+        </a>
       </div>
     );
   const visible = category
     ? [[...groups[0], 6], groups[1], [...groups[2], 15], [8, ...groups[3]]]
     : groups;
+
+  const synonyms: Record<number, string> = {
+    0: '이미지 사진 용량 줄이기 압축 크기 kb image compressor reducir peso foto diminuir tamanho imagem 画像 容量 圧縮',
+    1: '이미지 사진 리사이즈 크기 조절 사이즈 변경 resize picture dimensions redimensionar imagen tamanho imagem 画像 リサイズ サイズ変更',
+    2: '사진 이미지 용량 줄이기 압축 compress photo comprimir foto reduzir peso 画像圧縮',
+    6: '사진 이미지 pdf 만들기 jpeg',
+    8: '비디오 동영상 움짤 만들기 video to gif',
+    9: '움짤 용량 줄이기',
+    10: '움짤 리사이즈',
+    11: '움짤 만들기',
+    12: '움짤 자르기',
+    15: '움짤 동영상 mp4',
+    16: '비디오 음소거 무음 오디오 삭제 mute quitar audio remover audio 消音',
+    17: '비디오 동영상 압축 용량 줄이기 compress video mb reduzir peso 動画圧縮',
+    18: '비디오 동영상 편집 자르기 trim cut video recortar cortar 動画カット',
+    19: 'pdf 병합 결합 합치기 combine join fusionar juntar unir 結合',
+    20: 'pdf 자르기 분할 추출 나누기 extract separate separar dividir cortar 分割 切り出し',
+    21: 'pdf 순서 회전 삭제 복사 rotate reorder delete girar ordenar remover 回転 並べ替え',
+    22: 'pdf 사진 이미지 jpeg',
+    23: 'pdf 이미지 사진',
+  };
+  const allMatches = !query.trim()
+    ? []
+    : list
+        .map((t) => {
+          const label = normalize(
+            t.name +
+              ' ' +
+              catalog[t.id].name +
+              ' ' +
+              t.slug.replaceAll('-', ' '),
+          );
+          const aliases = normalize(
+            (synonyms[t.id] || '') + ' ' + t.formats + ' ' + t.summary,
+          );
+          const intro = normalize(t.intro);
+          const scores = words.map((w) =>
+            label.includes(w)
+              ? 5
+              : aliases.includes(w)
+                ? 3
+                : intro.includes(w)
+                  ? 1
+                  : 0,
+          );
+          return {
+            id: t.id,
+            score: scores.includes(0)
+              ? 0
+              : scores.reduce<number>((a, b) => a + b, 0) +
+                (label.includes(normalize(query)) ? 8 : 0),
+          };
+        })
+        .filter((x) => x.score)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.id);
   const picks = visible.map((ids, i) =>
-    ids.filter((id) => {
-      if (category !== 0 && category !== i + 1) return false;
-      const t = list[id];
-      const keywords = [
-        t.name,
-        t.summary,
-        id === 17
-          ? 'compress video mb 동영상 압축 비디오 용량 줄이기'
-          : id === 18
-            ? 'video cutter trim clip 동영상 편집 자르기'
-            : '',
-        id === 19
-          ? 'pdf 병합 결합 합치기 combine join'
-          : id === 20
-            ? 'pdf 분할 추출 나누기 extract'
-            : id === 21
-              ? 'pdf 순서 회전 삭제 복사 rotate reorder delete'
-              : '',
-        t.intro,
-        t.formats,
-        t.slug,
-        catalog[id].name,
-        id >= 8 && id <= 15 ? 'gif 움짤 ジフ' : '',
-        id === 8 || (id >= 15 && id < 19)
-          ? '동영상 비디오 movie video mp4'
-          : '',
-      ]
-        .join(' ')
-        .toLowerCase();
-      return words.every((w) => keywords.includes(w));
-    }),
+    category && category !== i + 1 ? [] : ids,
   );
+  const matches = allMatches.filter((id) => picks.flat().includes(id));
+  const fallback = !!category && !matches.length && !!allMatches.length;
+  const unsupported =
+    words.includes('pdf') &&
+    words.some((w) =>
+      ['압축', 'compress', 'compression', 'comprimir', '圧縮'].includes(w),
+    );
   return (
     <div id="tools" className="directory">
       <section className="banner">
@@ -273,36 +337,82 @@ export function Gallery({ except, lang }: { except?: number; lang: Lang }) {
           </button>
         ))}
       </div>
-      {!category && !query.trim() && cards([0, 19, 17], m.featured, true)}
-      <div className="sections">
-        {picks.map((ids, i) =>
-          ids.length ? (
-            <div key={i} className={['photos', 'pdfs', 'gifs', 'videos'][i]}>
-              {cards(
-                ids,
-                [
-                  u.gallery,
-                  messages[lang].pdf.heading,
-                  m.gifTools,
-                  m.videoTools,
-                ][i],
-              )}
+
+      {query.trim() ? (
+        <div className="matches">
+          {fallback && (
+            <div className="line" role="status">
+              <strong>{ux.elsewhere}</strong>
+              <button onClick={() => filter(0)}>{ux.searchAll}</button>
             </div>
-          ) : null,
-        )}
-      </div>
-      {!picks.flat().length && (
-        <div className="panel" role="status">
-          <p>{m.nothing}</p>
-          <button
-            onClick={() => {
-              filter(0);
-              search('');
-            }}
-          >
-            {m.clear}
-          </button>
+          )}
+          {allMatches.length ? (
+            cards(fallback ? allMatches : matches, ux.matches)
+          ) : (
+            <div className="panel" role="status">
+              <p>{unsupported ? ux.unsupported : ux.empty}</p>
+              {unsupported && (
+                <a className="sub" href={link(list[20].slug)}>
+                  {list[20].name} →
+                </a>
+              )}
+              <button
+                onClick={() => {
+                  filter(0);
+                  search('');
+                }}
+              >
+                {m.clear}
+              </button>
+            </div>
+          )}
         </div>
+      ) : (
+        <>
+          {!category && used.length > 0 && (
+            <section className="recent">
+              <div className="line">
+                <h2>{ux.recent}</h2>
+                <button
+                  onClick={() => {
+                    clearRecent();
+                    setUsed([]);
+                  }}
+                >
+                  {ux.clear}
+                </button>
+              </div>
+              <div>
+                {used.map((id) => (
+                  <a key={id} href={link(list[id].slug)}>
+                    {list[id].name} ↗
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+          {!category && !query.trim() && cards([0, 19, 17], m.featured, true)}
+          <div className="sections">
+            {picks.map((ids, i) =>
+              ids.length ? (
+                <div
+                  key={i}
+                  className={['photos', 'pdfs', 'gifs', 'videos'][i]}
+                >
+                  {cards(
+                    ids,
+                    [
+                      u.gallery,
+                      messages[lang].pdf.heading,
+                      m.gifTools,
+                      m.videoTools,
+                    ][i],
+                  )}
+                </div>
+              ) : null,
+            )}
+          </div>
+        </>
       )}
     </div>
   );

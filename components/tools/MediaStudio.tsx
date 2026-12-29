@@ -1,4 +1,5 @@
 'use client';
+import { remember } from './recent';
 import { useEffect, useRef, useState } from 'react';
 import {
   Download,
@@ -154,6 +155,7 @@ export default function MediaStudio({
     }
     fileSize.current = f.size;
     setFile(f);
+    remember(id);
     track('file_selected');
     if (movie) return;
     const a = (task.current = new AbortController());
@@ -275,7 +277,11 @@ export default function MediaStudio({
         <>
           <div className="line">
             <h1>{t.name}</h1>
-            <button onClick={reset}>
+            <button
+              onClick={() => {
+                if (window.confirm(messages[lang].ux.confirm)) reset();
+              }}
+            >
               <RotateCcw size={16} />
               {u.reset}
             </button>
@@ -529,7 +535,7 @@ export default function MediaStudio({
                     </p>
                   )}
                   {busy ? (
-                    <div role="status">
+                    <div role="status" className="job-status">
                       <progress max={100} value={step[1]} />
                       <div className="line">
                         {m.attempt} {step[0]} · {step[1]}%
@@ -561,6 +567,7 @@ export default function MediaStudio({
               {result && output && (
                 <>
                   <div className="success" role="status">
+                    <b>{messages[lang].ux.ready}</b>
                     <strong>{bytes(result.blob.size, lang)} · GIF</strong>
                     {result.w} × {result.h} px · {result.seconds} s<br />
                     {m.frames} · {result.count} ·{' '}
@@ -577,21 +584,23 @@ export default function MediaStudio({
                   <a
                     className="primary"
                     href={output}
-                    download={file.name.replace(/\.[^.]*$/, '') + '-autoke.gif'}
+                    download={file.name.replace(/\.[^.]*$/, '') + '-autokca.gif'}
                     onClick={() => track('download_click')}
                   >
                     <Download size={18} />
                     {u.download} GIF · {bytes(result.blob.size, lang)}
                   </a>
-                  <Continue
-                    blob={result.blob}
-                    id={id}
-                    lang={lang}
-                    onNext={onNext}
-                  />
                 </>
               )}
             </aside>
+            {result && output && (
+              <Continue
+                blob={result.blob}
+                id={id}
+                lang={lang}
+                onNext={onNext}
+              />
+            )}
           </div>
         </>
       )}

@@ -1,4 +1,6 @@
-# index — Autoke · 오또케 위키 페이지 카탈로그
+# index — autokca · 오또케 위키 페이지 카탈로그
+
+- [[workspace-ux]] — autokca 표기 통일과 UX 감사 10개 개선, 다국어·모바일 로컬 검증. 운영 배포 전
 
 - [[pdf-tools]] — 3-A PDF 도구 5개, 연속 작업, 24개 도구와 130개 경로. e358a02 운영 배포 및 검증 완료
 
@@ -6,11 +8,11 @@
 
 - [[video-tools]] — 2-C-1 GIF → MP4, 소리 제거, 17개 도구와 95개 경로 운영 검증. 92d0197 배포 완료
 
-- [[gif-editing]] — Autoke 2-B GIF 도구 4종과 연속 편집, GA4 이벤트, 5개 언어 85개 경로 운영 검증, 8c78601 배포 완료
+- [[gif-editing]] — autokca 2-B GIF 도구 4종과 연속 편집, GA4 이벤트, 5개 언어 85개 경로 운영 검증, 8c78601 배포 완료
 
-- [[media-tools]] — Autoke 2-A 홈 및 GIF 도구 3종, 5개 언어 65개 경로 운영 검증, fecdc38 배포 완료
+- [[media-tools]] — autokca 2-A 홈 및 GIF 도구 3종, 5개 언어 65개 경로 운영 검증, fecdc38 배포 완료
 
-- [[image-tools]] — 2026-12-28 Autoke 이미지 도구 8종, 5개 언어와 SEO 50개 경로 검증, 기존 투표 홈 /polls, 350cc01 운영 배포 완료
+- [[image-tools]] — 2026-12-28 autokca 이미지 도구 8종, 5개 언어와 SEO 50개 경로 검증, 기존 투표 홈 /polls, 350cc01 운영 배포 완료
 
 - [[adsense-privacy]] — 2026-12-16 약관·개인정보처리방침 배포와 광고 고지 검증
 

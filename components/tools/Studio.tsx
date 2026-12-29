@@ -1,6 +1,8 @@
 'use client';
+import { previewPage } from '@/lib/image/pdfTools';
+import { remember } from './recent';
 import Continue, { trackGif, type MediaProps } from './Continue';
-import { localize } from '@/lib/image/i18n';
+import { localize, messages } from '@/lib/image/i18n';
 import type { Lang } from '@/lib/image/locales';
 import { useState, useEffect, useRef } from 'react';
 import {
@@ -39,6 +41,71 @@ function useUrl(file?: Blob) {
   }, [file]);
   return pair && pair.file === file ? pair.url : undefined;
 }
+function PaperPreview({
+  blob,
+  count,
+  lang,
+}: {
+  blob: Blob;
+  count: number;
+  lang: Lang;
+}) {
+  const [index, pick] = useState(0),
+    [image, update] = useState<Blob>(),
+    [failed, fail] = useState(false);
+  const preview = useUrl(image),
+    u = messages[lang].ui;
+  useEffect(() => {
+    let active = true;
+    update(undefined);
+    fail(false);
+    previewPage(new File([blob], 'result.pdf'), index + 1)
+      .then((b) => {
+        if (active) update(b);
+      })
+      .catch(() => {
+        if (active) fail(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [blob, index]);
+  return (
+    <div className="paper">
+      <div className="line">
+        <strong>{u.preview}</strong>
+        <span>
+          {index + 1} / {count}
+        </span>
+      </div>
+      <div className="preview">
+        {preview ? (
+          <img src={preview} alt={u.preview} />
+        ) : failed ? (
+          u.empty
+        ) : (
+          u.preparing
+        )}
+      </div>
+      <div className="page-switch">
+        <button
+          disabled={!index}
+          aria-label={u.up}
+          onClick={() => pick(index - 1)}
+        >
+          ←
+        </button>
+        <button
+          disabled={index + 1 >= count}
+          aria-label={u.down}
+          onClick={() => pick(index + 1)}
+        >
+          →
+        </button>
+      </div>
+    </div>
+  );
+}
 export default function Studio({
   id,
   home = false,
@@ -75,7 +142,7 @@ export default function Studio({
     [retry, again] = useState(0);
   const input = useRef<HTMLInputElement>(null),
     active = useRef<AbortController | null>(null);
-  const source = useUrl(!multi && result ? files[0] : undefined),
+  const source = useUrl(!multi ? files[0] : undefined),
     output = useUrl(result?.blob);
   function reset() {
     active.current?.abort();
@@ -100,6 +167,7 @@ export default function Studio({
     }
     reset();
     setFiles(next);
+    remember(id);
     event(id, 'file_selected');
   }
   function change(p: Partial<Options>) {
@@ -115,11 +183,19 @@ export default function Studio({
   }, [id]);
   useEffect(() => {
     function paste(e: ClipboardEvent) {
-      if (e.clipboardData?.files.length)
+      if (
+        !input.current?.closest('.task[hidden]') &&
+        e.clipboardData?.files.length
+      )
         choose(Array.from(e.clipboardData.files), multi);
     }
     function leave(e: BeforeUnloadEvent) {
-      if (files.length && !result && !error) {
+      if (
+        !input.current?.closest('.task[hidden]') &&
+        files.length &&
+        !result &&
+        !error
+      ) {
         e.preventDefault();
         e.returnValue = true;
       }
@@ -202,6 +278,18 @@ export default function Studio({
       {multi ? u.many : u.choose}
     </button>
   );
+  const fieldError =
+    id === 0 && ['tooSmall', 'kbLimit'].includes(error)
+      ? 'cap'
+      : id === 6 && error === 'marginLimit'
+        ? 'margin'
+        : [0, 1, 7].includes(id) && error === 'pixelLimit'
+          ? id === 7
+            ? 'edge'
+            : id === 1 && o.mode === 'percent'
+              ? 'percent'
+              : 'width'
+          : null;
   function number(
     key: 'cap' | 'width' | 'height' | 'percent' | 'edge' | 'margin',
     label: string,
@@ -211,6 +299,8 @@ export default function Studio({
         {label}
         <input
           type="number"
+          aria-invalid={key === fieldError}
+          aria-describedby={key === fieldError ? 'error-' + id : undefined}
           min={key === 'margin' ? 0 : 1}
           placeholder={u.Auto}
           value={o[key] || (key === 'margin' ? 0 : '')}
@@ -225,6 +315,11 @@ export default function Studio({
             });
           }}
         />
+        {key === fieldError && (
+          <span role="alert" id={'error-' + id}>
+            {message(error)}
+          </span>
+        )}
       </label>
     );
   }
@@ -325,8 +420,8 @@ export default function Studio({
       </section>
     );
   const filename = multi
-    ? 'autoke'
-    : files[0].name.replace(/\.[^.]+$/, '') + '-autoke';
+    ? 'autokca'
+    : files[0].name.replace(/\.[^.]+$/, '') + '-autokca';
   return (
     <section className={'studio ' + (drag ? 'drag' : '')} {...dragEvents}>
       {picker}
@@ -334,6 +429,7 @@ export default function Studio({
         <h1>{t.name}</h1>
         <button
           onClick={() => {
+            if (!window.confirm(messages[lang].ux.confirm)) return;
             reset();
             setFiles([]);
             set(defaults);
@@ -384,6 +480,13 @@ export default function Studio({
                   + {u.add}
                 </button>
               </div>
+              {id === 6 && result && (
+                <PaperPreview
+                  blob={result.blob}
+                  count={files.length}
+                  lang={lang}
+                />
+              )}
               <ol>
                 {files.map((f, i) => (
                   <li key={i}>
@@ -504,7 +607,7 @@ export default function Studio({
           {id === 7 && number('edge', u.edge)}
           <div aria-live="polite">
             {busy && (
-              <div className="line">
+              <div className="line job-status" role="status">
                 {message(busy)} {busy.split(':')[1]}
                 <button
                   onClick={() => {
@@ -516,7 +619,7 @@ export default function Studio({
                 </button>
               </div>
             )}
-            {error && (
+            {error && !fieldError && (
               <div role="alert">
                 {message(error)}{' '}
                 <button
@@ -531,7 +634,8 @@ export default function Studio({
             )}
             {result && (
               <>
-                <div className="success">
+                <div className="success" role="status">
+                  <b>{messages[lang].ux.ready}</b>
                   <strong>
                     <CheckCircle2 size={17} />
                     {size(result.blob.size, lang)} · {result.ext.toUpperCase()}
@@ -569,14 +673,7 @@ export default function Studio({
                     </button>
                   </p>
                 )}
-                {id === 6 && output && (
-                  <Continue
-                    blob={result.blob}
-                    id={id}
-                    lang={lang}
-                    onNext={onNext}
-                  />
-                )}
+
                 {output && (
                   <a
                     className="primary"
@@ -593,6 +690,9 @@ export default function Studio({
             )}
           </div>
         </aside>
+        {id === 6 && result && output && (
+          <Continue blob={result.blob} id={id} lang={lang} onNext={onNext} />
+        )}
       </div>
     </section>
   );

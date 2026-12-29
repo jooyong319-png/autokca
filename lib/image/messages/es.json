@@ -418,5 +418,24 @@
       "¿Se puede seleccionar el texto?",
       "PNG conserva los píxeles sin pérdidas. Guarda el PDF para copiar el texto."
     ]
-  ]
+  ],
+  "ux": {
+    "recent": "Usadas recientemente",
+    "clear": "Borrar historial",
+    "related": "Herramientas relacionadas",
+    "elsewhere": "Resultados en otras categorías",
+    "searchAll": "Buscar en todas",
+    "empty": "Sin coincidencias. Prueba con otro formato o tarea.",
+    "previous": "Tarea anterior",
+    "confirm": "¿Descartar los archivos y resultados de esta tarea?",
+    "ready": "Listo para descargar",
+    "destination": "Mover a la página",
+    "move": "Mover",
+    "zoom": "Ampliar",
+    "close": "Cerrar",
+    "storage": "El historial solo guarda los identificadores de las herramientas en este navegador. Puedes borrarlo en el inicio.",
+    "unsupported": "La compresión de PDF aún no está disponible. Usa Dividir PDF para conservar solo las páginas necesarias.",
+    "source": "Página original",
+    "matches": "Resultados de búsqueda"
+  }
 }

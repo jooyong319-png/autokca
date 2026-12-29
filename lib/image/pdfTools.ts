@@ -96,6 +96,17 @@ async function render(
     page.cleanup();
   }
 }
+export function previewPage(file: File, page: number) {
+  return readPdf(file, async (doc) => {
+    const view = (await doc.getPage(page)).getViewport({ scale: 1 });
+    return (await render(
+      doc,
+      page,
+      Math.min(144, (1440 * 72) / Math.max(view.width, view.height)),
+      true,
+    )) as Blob;
+  });
+}
 export async function inspect(
   file: File,
   all: boolean,

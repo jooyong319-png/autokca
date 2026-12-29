@@ -1,4 +1,5 @@
 'use client';
+import { remember } from './recent';
 import { useEffect, useState, useRef } from 'react';
 import {
   ArrowUp,
@@ -235,6 +236,7 @@ export default function GifEditor({
   async function choose(files: File[]) {
     if (!files.length || busy) return;
     clear();
+    remember(id);
     track('file_selected');
     if (!maker) {
       if (files.length !== 1 || files[0].size > 25e6) return fail('heavy');
@@ -318,8 +320,8 @@ export default function GifEditor({
   const status = (
     <>
       {busy && (
-        <>
-          <progress max={100} value={progress} />
+        <div role="status" className="job-status">
+          {u.processing} {progress}%<progress max={100} value={progress} />
           <button
             onClick={() => {
               stop();
@@ -329,7 +331,7 @@ export default function GifEditor({
           >
             {u.cancel}
           </button>
-        </>
+        </div>
       )}
       {error && (
         <p role="alert">
@@ -399,7 +401,11 @@ export default function GifEditor({
         <>
           <div className="line">
             <h1>{t.name}</h1>
-            <button onClick={reset}>
+            <button
+              onClick={() => {
+                if (window.confirm(messages[lang].ux.confirm)) reset();
+              }}
+            >
               <RotateCcw size={16} />
               {u.reset}
             </button>
@@ -454,13 +460,13 @@ export default function GifEditor({
                           draggable
                           onDragStart={(ev) =>
                             ev.dataTransfer.setData(
-                              'application/x-autoke',
+                              'application/x-autokca',
                               String(i),
                             )
                           }
                           onDrop={(ev) => {
                             const v = ev.dataTransfer.getData(
-                              'application/x-autoke',
+                              'application/x-autokca',
                             );
                             if (v) {
                               ev.preventDefault();
@@ -733,6 +739,7 @@ export default function GifEditor({
               {result && (
                 <>
                   <div className="success" role="status">
+                    <b>{messages[lang].ux.ready}</b>
                     {e.result} · {size(result.blob.size)}
                     {!split && ' · ' + result.w + ' × ' + result.h + ' px'}
                   </div>
@@ -745,12 +752,12 @@ export default function GifEditor({
                     <Download size={18} />
                     {u.download} {split ? 'ZIP' : 'GIF'}
                   </a>
-                  {!split && (
-                    <Continue {...{ lang, id, onNext }} blob={result.blob} />
-                  )}
                 </>
               )}
             </aside>
+            {result && !split && (
+              <Continue {...{ lang, id, onNext }} blob={result.blob} />
+            )}
           </div>
         </>
       )}
