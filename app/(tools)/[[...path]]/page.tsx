@@ -32,7 +32,7 @@ export async function generateMetadata(props: Props) {
       description,
       locale,
       siteName: 'autokca',
-      type: 'website',
+      type: slug.startsWith('guides/') ? 'article' : 'website',
     },
     twitter: { card: 'summary', title, description },
   };

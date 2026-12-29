@@ -1,3 +1,5 @@
+import { guideCopy } from '@/lib/image/guides';
+import guides from '@/lib/image/messages/guides.json';
 import { useState } from 'react';
 import {
   ChevronsLeftRight,
@@ -18,7 +20,12 @@ export function benchmarkKey(slug: string) {
 export function Benchmark({ slug, lang }: { slug: Key; lang: Lang }) {
   const c = copy[lang],
     u = messages[lang].ui,
-    page = c.pages[slug];
+    guide = guideCopy(lang, slug),
+    g = guides[lang],
+    page = guide ?? c.pages[slug as keyof typeof c.pages];
+  const kb = slug === 'guides/image-size',
+    width = slug === 'guides/gif-quality',
+    plays = slug === 'guides/gif-vs-mp4';
   const { file, bytes, rows } = data.tools[slug];
   const pdf = slug === 'pdf-to-png',
     photo = slug === 'compress-image',
@@ -29,10 +36,34 @@ export function Benchmark({ slug, lang }: { slug: Key; lang: Lang }) {
   const row = rows[selected];
   const num = (n: number) =>
     n.toLocaleString(lang, { maximumFractionDigits: 2 });
-  const size = (n: number) => num(n / 1000) + ' KB';
+  const size = (n: number) =>
+    slug === 'guides/video-size' ? num(n / 1e6) + ' MB' : num(n / 1000) + ' KB';
   const setting = (n: number) =>
-    num(n) + (pdf ? ' DPI' : photo ? '%' : gif ? 'p' : ' MB');
-  const label = photo ? u.quality : gif ? c.cap : pdf ? 'DPI' : c.target;
+    num(n) +
+    (kb
+      ? ' KB'
+      : width
+        ? ' px'
+        : plays
+          ? '×'
+          : pdf
+            ? ' DPI'
+            : photo
+              ? '%'
+              : gif
+                ? 'p'
+                : ' MB');
+  const label = plays
+    ? g.plays
+    : width
+      ? u.width
+      : photo
+        ? u.quality
+        : gif
+          ? c.cap
+          : pdf
+            ? 'DPI'
+            : c.target;
   const still = (name: string) =>
     root + name + (/\.(gif|mp4)$/.test(name) ? '.png' : '');
   const ref = pdf ? rows[selected === 0 ? 1 : 0] : null;
@@ -51,8 +82,8 @@ export function Benchmark({ slug, lang }: { slug: Key; lang: Lang }) {
         <ChartNoAxesColumn size={18} />
         {c.badge}
       </div>
-      <h2 id="bench-title">{page.title}</h2>
-      <p>{page.insight}</p>
+      <h2 id="bench-title">{guide ? guide.insight : page.title}</h2>
+      {!guide && <p>{page.insight}</p>}
       <div className="bench-grid">
         <div>
           <div className="bench-pair">
@@ -95,7 +126,11 @@ export function Benchmark({ slug, lang }: { slug: Key; lang: Lang }) {
             />
           </div>
           <div className="bench-source">
-            {pdf ? c.pdf : photo ? page.source : c.still + ' · ' + page.source}
+            {pdf
+              ? c.pdf
+              : photo || kb
+                ? page.source
+                : c.still + ' · ' + page.source}
           </div>
         </div>
         <div className="bench-options">
@@ -133,7 +168,19 @@ export function Benchmark({ slug, lang }: { slug: Key; lang: Lang }) {
                     <button
                       type="button"
                       aria-pressed={i === selected}
-                      onClick={() => select(i)}
+                      onClick={() => {
+                        select(i);
+                        if (guide)
+                          (
+                            window as Window & {
+                              gtag?: (...args: unknown[]) => void;
+                            }
+                          ).gtag?.('event', 'guide_setting_select', {
+                            guide_id: slug,
+                            language: lang,
+                            setting: r.setting,
+                          });
+                      }}
                     >
                       {setting(r.setting)}
                     </button>
@@ -159,10 +206,11 @@ export function Benchmark({ slug, lang }: { slug: Key; lang: Lang }) {
           {data.date} · Windows · Edge {data.browser} · 1440 × 900 · autokca dev
         </p>
         <p>
-          {page.source} · {num(bytes)} B
+          {page.source} · {slug === 'guides/video-size' && g.video + ' · '}
+          {num(bytes)} B
         </p>
         <p>
-          {c.note} {photo && c.delay} 1 KB = {num(1000)} B · 1 MB ={' '}
+          {c.note} {(photo || kb) && c.delay} 1 KB = {num(1000)} B · 1 MB ={' '}
           {num(1000000)} B
         </p>
         <strong>{c.times}</strong>

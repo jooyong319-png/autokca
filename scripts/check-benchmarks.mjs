@@ -14,7 +14,7 @@ for (const [slug, source] of Object.entries(tools)) {
     assert.equal(bytes.length, row.bytes, row.file);
     assert.equal(row.runs.length, 3);
     assert.equal([...row.runs].sort((a, b) => a - b)[1], row.ms);
-    let image = bytes;
+    let image = row.file.endsWith('.gif') ? file(row.file + '.png') : bytes;
     if (row.file.endsWith('.mp4')) {
       const input = new Input({
         formats: [MP4],

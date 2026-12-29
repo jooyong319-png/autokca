@@ -1,0 +1,332 @@
+{
+  "ko": {
+    "title": "실전 가이드",
+    "description": "직접 변환한 파일로 설정별 차이를 비교하고 내 파일에 맞는 방법을 찾아보세요.",
+    "steps": "따라 하기",
+    "results": "측정에서 확인한 점",
+    "related": "관련 가이드",
+    "all": "가이드 전체 보기",
+    "plays": "재생 횟수",
+    "colors": "색상 수",
+    "video": "자동 해상도 · 무음 · 4초 장면 15회",
+    "palette": "색상 비교는 너비 800px로 고정했습니다.",
+    "pages": [
+      {
+        "title": "이미지를 50·100·200KB 이하로 줄이는 방법",
+        "description": "제출처가 요구한 픽셀 크기를 먼저 맞추고 최대 용량을 입력하세요. 100KB가 한도라면 결과가 100,000바이트 이하인지 확인하세요.",
+        "steps": [
+          "JPG를 열고 원본 비율을 유지하세요. 지정된 크기가 없다면 너비는 그대로 두세요.",
+          "50·100·200KB 중 제출 한도를 선택하세요. 결과 파일의 작은 글자를 원본 크기로 확인하세요.",
+          "글자가 흐리면 불필요한 여백을 잘라 다시 시도하세요. 요구 해상도보다 작아지지 않도록 주의하세요."
+        ],
+        "question": "왜 100KB를 골라도 98KB가 나오나요?",
+        "answer": "한도 안에 들어가는 품질을 찾기 때문입니다. 이 그림은 너비를 그대로 두고 100KB에서 98,041바이트가 됐어요. 해 주변의 가는 선을 50KB 결과와 비교하세요.",
+        "insight": "같은 JPG의 용량 한도 비교",
+        "source": "1600 × 900 · JPG"
+      },
+      {
+        "title": "동영상을 5·10·25MB 이하로 압축하는 방법",
+        "description": "먼저 필요 없는 구간을 자르세요. 같은 10MB라도 60초를 30초로 줄이면 초당 쓸 수 있는 데이터가 두 배가 됩니다.",
+        "steps": [
+          "영상 길이와 소리 필요 여부를 확인하세요. 예시에서는 무음 60초를 사용했어요.",
+          "목표 용량을 입력하고 해상도는 자동으로 두세요. 60초·10MB라면 오디오와 파일 구조를 빼기 전 약 1.33Mb/s입니다.",
+          "움직임이 많은 구간과 자막을 재생해 확인하세요. 흐리면 짧게 자른 원본으로 다시 압축하세요."
+        ],
+        "question": "왜 10MB보다 훨씬 작나요?",
+        "answer": "4초 장면을 반복한 무음 영상이라 압축에 유리해요. 한도가 10MB일 때 약 3.70MB였어요. 소리와 장면 전환이 많은 영상은 결과가 달라집니다.",
+        "insight": "60초 영상의 용량 한도 비교",
+        "source": "800 × 450 · MP4 · 60 s"
+      },
+      {
+        "title": "GIF 화질을 지키며 용량 줄이기",
+        "description": "너비와 색상 수를 한 번에 바꾸면 원인을 알기 어려워요. 색상을 고정하고 실제 표시할 너비부터 비교하세요.",
+        "steps": [
+          "원본 GIF를 열고 자동으로 입력된 목표 용량을 지우세요. 고급 설정에서 64색을 고르세요.",
+          "너비 800·600·400px를 비교하세요. 가는 선과 글자를 읽을 수 있는 가장 작은 결과를 고르세요.",
+          "하늘에 색 띠가 생기면 너비는 그대로 두고 색상 수를 늘리세요. 원본이 더 작으면 원본을 유지하세요."
+        ],
+        "question": "색을 줄였는데 왜 더 커지나요?",
+        "answer": "이미 최적화된 GIF는 다시 인코딩하면 커질 수 있어요. 800px에서는 32색도 원본보다 컸지만 600px·64색은 약 1.08MB였습니다.",
+        "insight": "64색 GIF의 너비 비교",
+        "source": "800 × 450 · GIF · 64색"
+      },
+      {
+        "title": "GIF와 MP4, 반복 재생하면 어느 쪽이 작을까?",
+        "description": "한 번만 재생할 때는 이 MP4가 더 작았어요. 동일한 장면을 파일에 네 번 넣으면 원본 GIF보다 커집니다.",
+        "steps": [
+          "GIF를 열고 출력 상한을 480p로 설정하세요. 예시의 800 × 450 해상도는 유지됩니다.",
+          "1회·2회·4회를 비교하세요. 4.01초 장면을 네 번 넣으면 16.04초 영상이 됩니다.",
+          "플레이어가 반복을 지원하면 1회 파일을 반복하세요. 투명 배경이 필요하면 원본 GIF를 확인하세요."
+        ],
+        "question": "MP4로 바꾸면 항상 더 작나요?",
+        "answer": "1회는 0.43MB, 4회는 1.71MB였습니다. 1.29MB GIF와 비교할 때 화면 크기뿐 아니라 재생 시간도 맞춰야 합니다.",
+        "insight": "MP4 재생 횟수와 파일 크기",
+        "source": "800 × 450 · GIF · 4.01 s → MP4 ≤ 480p"
+      }
+    ]
+  },
+  "en": {
+    "title": "Practical guides",
+    "description": "Compare real conversions and choose settings that work for your files.",
+    "steps": "Steps",
+    "results": "What we measured",
+    "related": "Related guides",
+    "all": "All guides",
+    "plays": "Plays",
+    "colors": "Colors",
+    "video": "Auto resolution · Silent · 15 repeats of a 4 s scene",
+    "palette": "The color test keeps the width at 800 px.",
+    "pages": [
+      {
+        "title": "How to fit an image under 50, 100 or 200 KB",
+        "description": "Match the required dimensions first. For a 100 KB limit, check that the output is at most 100,000 bytes.",
+        "steps": [
+          "Open a JPG and keep its aspect ratio. Leave the width unchanged unless the form specifies one.",
+          "Choose the 50, 100 or 200 KB cap. Inspect fine text at actual size.",
+          "If letters blur, crop unused margins before trying again. Stay above the minimum dimensions."
+        ],
+        "question": "Why does a 100 KB limit give me 98 KB?",
+        "answer": "The encoder looks for a quality level that fits. This image kept its width at 98,041 bytes. Compare the thin rings around the sun with the 50 KB version.",
+        "insight": "JPG size limits compared",
+        "source": "1600 × 900 · JPG"
+      },
+      {
+        "title": "How to compress a video under 5, 10 or 25 MB",
+        "description": "Trim unused footage first. With a 10 MB budget, shortening 60 seconds to 30 doubles the data available per second.",
+        "steps": [
+          "Check duration and whether you need sound. Our sample is silent and lasts 60 seconds.",
+          "Enter the limit and leave resolution on auto. At 10 MB for 60 seconds you have about 1.33 Mb/s before audio and container overhead.",
+          "Play a fast scene and read the captions. If blurry, trim the original and compress again."
+        ],
+        "question": "Why is the file far below 10 MB?",
+        "answer": "Our silent clip repeats a four-second scene, making it easy to compress. The 10 MB cap produced about 3.70 MB. Audio and frequent cuts can change that result.",
+        "insight": "Size limits for a 60-second video",
+        "source": "800 × 450 · MP4 · 60 s"
+      },
+      {
+        "title": "How to shrink a GIF while keeping details sharp",
+        "description": "Change one setting at a time. Fix the color count and start with the width where the GIF will appear.",
+        "steps": [
+          "Open the original, clear the suggested size target and select 64 colors in advanced settings.",
+          "Compare 800, 600 and 400 px. Pick the smallest version with legible text and fine lines.",
+          "If the sky shows bands, increase colors at the same width. Keep the original if it is smaller."
+        ],
+        "question": "Why did fewer colors make the GIF bigger?",
+        "answer": "Re-encoding an optimized GIF can add bytes. Even 32 colors at 800 px exceeded our original, while 600 px with 64 colors took about 1.08 MB.",
+        "insight": "GIF widths at 64 colors",
+        "source": "800 × 450 · GIF · 64 colors"
+      },
+      {
+        "title": "GIF vs MP4 for loops: which file is smaller?",
+        "description": "Our MP4 was smaller for one play. Encoding the scene four times made it larger than the source GIF.",
+        "steps": [
+          "Open the GIF and set a 480p ceiling. Our 800 × 450 frame stays intact.",
+          "Compare one, two and four plays. Four copies of the 4.01-second scene last 16.04 seconds.",
+          "If your player can loop, repeat the single-play file there. Keep the GIF if you need transparency."
+        ],
+        "question": "Is MP4 always smaller?",
+        "answer": "One play used 0.43 MB and four used 1.71 MB. Match duration as well as dimensions when comparing with the 1.29 MB GIF.",
+        "insight": "MP4 play count and size",
+        "source": "800 × 450 · GIF · 4.01 s → MP4 ≤ 480p"
+      }
+    ]
+  },
+  "ja": {
+    "title": "実践ガイド",
+    "description": "実際の変換結果を見比べて、ファイルに合う設定を選びましょう。",
+    "steps": "手順",
+    "results": "実測結果",
+    "related": "関連ガイド",
+    "all": "ガイド一覧",
+    "plays": "再生回数",
+    "colors": "色数",
+    "video": "自動解像度 · 無音 · 4秒の映像を15回反復",
+    "palette": "色数の比較では幅を800pxに固定しました。",
+    "pages": [
+      {
+        "title": "画像を50・100・200KB以下にする方法",
+        "description": "まず指定のピクセル数に合わせます。上限が100KBなら、出力が100,000バイト以下か確認してください。",
+        "steps": [
+          "JPGを開いて縦横比を保ちます。指定がなければ幅は変えません。",
+          "50・100・200KBから上限を選び、細かい文字を等倍で確認します。",
+          "文字がぼやけたら余白を切り取って再試行します。必要なサイズを下回らないようにしましょう。"
+        ],
+        "question": "100KBを選んでも98KBになるのはなぜ？",
+        "answer": "上限に収まる画質を探すためです。この画像は幅を変えずに98,041バイトになりました。太陽の周りの細い線を50KBの結果と比べてください。",
+        "insight": "JPGの容量上限を比較",
+        "source": "1600 × 900 · JPG"
+      },
+      {
+        "title": "動画を5・10・25MB以下に圧縮する方法",
+        "description": "不要な部分を先にカットします。同じ10MBでも60秒を30秒にすると、1秒あたりのデータ量を倍にできます。",
+        "steps": [
+          "長さと音声の必要性を確認します。例は無音の60秒です。",
+          "容量を指定し、解像度は自動にします。60秒で10MBなら音声や管理情報を引く前で約1.33Mb/sです。",
+          "動きの速い場面と字幕を確認します。ぼやけたら元の動画を短くして再圧縮します。"
+        ],
+        "question": "10MBよりずっと小さいのはなぜ？",
+        "answer": "4秒の場面を繰り返す無音動画は圧縮しやすく、上限10MBで約3.70MBになりました。音声や場面転換が多いと結果は変わります。",
+        "insight": "60秒の動画で上限を比較",
+        "source": "800 × 450 · MP4 · 60秒"
+      },
+      {
+        "title": "細部を保ちながらGIFを軽くする方法",
+        "description": "一度に一つの設定を変えます。色数を固定し、実際に表示する幅から試してください。",
+        "steps": [
+          "GIFを開き、目標容量を空欄にします。詳細設定で64色を選びます。",
+          "幅800・600・400pxを比較し、文字と細線が見える最小のものを選びます。",
+          "空に色の段差が出たら幅を変えずに色数を増やします。元が小さければそのまま使います。"
+        ],
+        "question": "減色しても大きくなるのはなぜ？",
+        "answer": "最適化済みのGIFは再変換で大きくなることがあります。幅800pxでは32色でも元より大きく、600px・64色なら約1.08MBでした。",
+        "insight": "64色のGIFで幅を比較",
+        "source": "800 × 450 · GIF · 64色"
+      },
+      {
+        "title": "GIFとMP4、ループ再生ではどちらが軽い？",
+        "description": "1回再生ならこのMP4が小さく、同じ場面を4回収録すると元のGIFより大きくなりました。",
+        "steps": [
+          "GIFを開き、上限を480pにします。例の800 × 450は維持されます。",
+          "1・2・4回で比較します。4.01秒の場面を4回入れると16.04秒です。",
+          "プレーヤーで反復できるなら1回分を使います。透過が必要ならGIFを残します。"
+        ],
+        "question": "MP4は必ず小さくなる？",
+        "answer": "1回は0.43MB、4回は1.71MBでした。1.29MBのGIFと比べる際は、解像度と再生時間をそろえましょう。",
+        "insight": "MP4の再生回数と容量",
+        "source": "800 × 450 · GIF · 4.01秒 → MP4 ≤ 480p"
+      }
+    ]
+  },
+  "es": {
+    "title": "Guías prácticas",
+    "description": "Compara conversiones reales y elige los ajustes que mejor se adapten a tus archivos.",
+    "steps": "Pasos",
+    "results": "Resultados de la prueba",
+    "related": "Guías relacionadas",
+    "all": "Todas las guías",
+    "plays": "Reproducciones",
+    "colors": "Colores",
+    "video": "Resolución automática · Sin audio · 15 repeticiones de 4 s",
+    "palette": "Para comparar los colores fijamos el ancho en 800 px.",
+    "pages": [
+      {
+        "title": "Cómo reducir una imagen a 50, 100 o 200 KB",
+        "description": "Ajusta primero las dimensiones exigidas. Para un límite de 100 KB, comprueba que el archivo no supere los 100.000 bytes.",
+        "steps": [
+          "Abre un JPG y conserva las proporciones. Mantén el ancho si el formulario no lo especifica.",
+          "Elige 50, 100 o 200 KB y revisa el texto pequeño a tamaño real.",
+          "Si las letras se ven borrosas, recorta los márgenes y repite sin bajar de las dimensiones mínimas."
+        ],
+        "question": "¿Por qué obtengo 98 KB si elijo 100 KB?",
+        "answer": "El codificador busca una calidad que respete el límite. La imagen mantuvo su ancho con 98.041 bytes. Compara los anillos del sol con la versión de 50 KB.",
+        "insight": "Límites de tamaño para JPG",
+        "source": "1600 × 900 · JPG"
+      },
+      {
+        "title": "Cómo comprimir un vídeo a 5, 10 o 25 MB",
+        "description": "Recorta primero las partes innecesarias. Con 10 MB, pasar de 60 a 30 segundos duplica los datos disponibles por segundo.",
+        "steps": [
+          "Comprueba la duración y si necesitas sonido. La muestra dura 60 segundos y no tiene audio.",
+          "Introduce el límite y usa resolución automática. Para 10 MB y 60 segundos dispones de unos 1,33 Mb/s antes de descontar audio y contenedor.",
+          "Reproduce una escena rápida y revisa los subtítulos. Si pierdes nitidez, acorta el original y vuelve a comprimir."
+        ],
+        "question": "¿Por qué pesa mucho menos de 10 MB?",
+        "answer": "Repetir una escena de cuatro segundos sin audio facilita la compresión. Con el límite de 10 MB obtuvimos unos 3,70 MB. El sonido y los cortes frecuentes cambian el resultado.",
+        "insight": "Límites para un vídeo de 60 segundos",
+        "source": "800 × 450 · MP4 · 60 s"
+      },
+      {
+        "title": "Cómo reducir un GIF conservando los detalles",
+        "description": "Cambia un ajuste cada vez. Fija la cantidad de colores y prueba el ancho al que mostrarás el GIF.",
+        "steps": [
+          "Abre el original, borra el tamaño sugerido y selecciona 64 colores en los ajustes avanzados.",
+          "Compara 800, 600 y 400 px. Elige la versión más pequeña donde se lean las letras y se distingan los trazos finos.",
+          "Si aparecen franjas en el cielo, aumenta los colores sin cambiar el ancho. Si el original pesa menos, consérvalo."
+        ],
+        "question": "¿Por qué pesa más con menos colores?",
+        "answer": "Volver a codificar un GIF optimizado puede aumentar su tamaño. A 800 px incluso 32 colores superaron el original. A 600 px y 64 colores obtuvimos unos 1,08 MB.",
+        "insight": "Anchos de GIF con 64 colores",
+        "source": "800 × 450 · GIF · 64 colores"
+      },
+      {
+        "title": "GIF o MP4 en bucle: ¿cuál pesa menos?",
+        "description": "Con una reproducción el MP4 pesaba menos. Al guardar la misma escena cuatro veces, superó al GIF original.",
+        "steps": [
+          "Abre el GIF y fija un máximo de 480p. La muestra mantiene los 800 × 450 píxeles.",
+          "Compara una, dos y cuatro reproducciones. Cuatro copias de 4,01 segundos duran 16,04 segundos.",
+          "Si el reproductor permite bucles, repite allí la versión de una sola reproducción. Para conservar la transparencia, mantén el GIF."
+        ],
+        "question": "¿Siempre pesa menos el MP4?",
+        "answer": "Una reproducción ocupó 0,43 MB y cuatro, 1,71 MB. Al comparar con el GIF de 1,29 MB, iguala la duración y las dimensiones.",
+        "insight": "Reproducciones y tamaño del MP4",
+        "source": "800 × 450 · GIF · 4,01 s → MP4 ≤ 480p"
+      }
+    ]
+  },
+  "pt": {
+    "title": "Guias práticos",
+    "description": "Compare conversões reais e escolha os ajustes mais adequados para seus arquivos.",
+    "steps": "Passo a passo",
+    "results": "Resultados do teste",
+    "related": "Guias relacionados",
+    "all": "Todos os guias",
+    "plays": "Reproduções",
+    "colors": "Cores",
+    "video": "Resolução automática · Sem áudio · 15 repetições de 4 s",
+    "palette": "No teste de cores, fixamos a largura em 800 px.",
+    "pages": [
+      {
+        "title": "Como reduzir uma imagem para 50, 100 ou 200 KB",
+        "description": "Ajuste primeiro as dimensões exigidas. Para um limite de 100 KB, confira se o arquivo tem até 100.000 bytes.",
+        "steps": [
+          "Abra um JPG e mantenha a proporção. Preserve a largura se o formulário não exigir outra.",
+          "Escolha 50, 100 ou 200 KB e confira as letras pequenas em tamanho real.",
+          "Se as letras ficarem borradas, corte as margens e tente de novo sem ficar abaixo das dimensões mínimas."
+        ],
+        "question": "Por que recebo 98 KB se escolhi 100 KB?",
+        "answer": "O codificador procura uma qualidade que respeite o limite. A imagem manteve a largura com 98.041 bytes. Compare os anéis do sol com a versão de 50 KB.",
+        "insight": "Limites de tamanho para JPG",
+        "source": "1600 × 900 · JPG"
+      },
+      {
+        "title": "Como comprimir um vídeo para 5, 10 ou 25 MB",
+        "description": "Corte os trechos desnecessários primeiro. Com 10 MB, reduzir de 60 para 30 segundos dobra os dados disponíveis por segundo.",
+        "steps": [
+          "Confira a duração e se precisa de som. A amostra tem 60 segundos sem áudio.",
+          "Digite o limite e use resolução automática. Com 10 MB para 60 segundos, há cerca de 1,33 Mb/s antes de descontar áudio e contêiner.",
+          "Reproduza uma cena rápida e leia as legendas. Se perder nitidez, encurte o original e comprima novamente."
+        ],
+        "question": "Por que ficou bem abaixo de 10 MB?",
+        "answer": "A repetição de uma cena de quatro segundos sem áudio facilita a compressão. Com limite de 10 MB, obtivemos cerca de 3,70 MB. Som e cortes frequentes mudam o resultado.",
+        "insight": "Limites para um vídeo de 60 segundos",
+        "source": "800 × 450 · MP4 · 60 s"
+      },
+      {
+        "title": "Como reduzir um GIF preservando os detalhes",
+        "description": "Mude um ajuste por vez. Fixe a quantidade de cores e teste a largura em que o GIF será exibido.",
+        "steps": [
+          "Abra o original, apague a meta de tamanho sugerida e escolha 64 cores nos ajustes avançados.",
+          "Compare 800, 600 e 400 px. Escolha a menor versão que preserve letras e linhas finas.",
+          "Se surgirem faixas no céu, aumente as cores sem mudar a largura. Se o original for menor, mantenha-o."
+        ],
+        "question": "Por que menos cores aumentaram o arquivo?",
+        "answer": "Recodificar um GIF otimizado pode aumentar o tamanho. Com 800 px, até 32 cores superaram o original. Com 600 px e 64 cores, obtivemos cerca de 1,08 MB.",
+        "insight": "Larguras de GIF com 64 cores",
+        "source": "800 × 450 · GIF · 64 cores"
+      },
+      {
+        "title": "GIF ou MP4 em loop: qual ocupa menos espaço?",
+        "description": "Com uma reprodução, o MP4 ficou menor. Ao gravar a cena quatro vezes, o arquivo ficou maior que o GIF original.",
+        "steps": [
+          "Abra o GIF e limite a saída a 480p. A amostra mantém os 800 × 450 pixels.",
+          "Compare uma, duas e quatro reproduções. Quatro cópias da cena de 4,01 segundos duram 16,04 segundos.",
+          "Se o player aceitar loop, repita nele o arquivo de uma reprodução. Para manter a transparência, preserve o GIF."
+        ],
+        "question": "O MP4 é sempre menor?",
+        "answer": "Uma reprodução ocupou 0,43 MB e quatro, 1,71 MB. Para comparar com o GIF de 1,29 MB, iguale a duração e as dimensões.",
+        "insight": "Reproduções e tamanho do MP4",
+        "source": "800 × 450 · GIF · 4,01 s → MP4 ≤ 480p"
+      }
+    ]
+  }
+}

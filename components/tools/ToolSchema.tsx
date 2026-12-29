@@ -1,3 +1,5 @@
+import { guides, guideCopy, guideUpdated } from '@/lib/image/guides';
+import guideText from '@/lib/image/messages/guides.json';
 import { hubFor, hubText, parentHub } from '@/lib/image/hubs';
 import { seo, infoPage, localize } from '@/lib/image/i18n';
 import { pathFor, type Lang } from '@/lib/image/locales';
@@ -22,10 +24,17 @@ export function ToolSchema({
   const { list } = localize(lang);
   const hub = hubFor(slug);
   const current = tool ? list.find((t) => t.slug === slug) : undefined;
+  const article = guideCopy(lang, slug),
+    library = slug === 'guides',
+    heading = guideText[lang].title;
   const parent = current && parentHub(current.id);
-  const name = hub
-    ? hubText(lang, hub).name
-    : (tool ?? infoPage(lang, slug)?.title ?? title);
+  const name =
+    article?.title ??
+    (library
+      ? heading
+      : hub
+        ? hubText(lang, hub).name
+        : (tool ?? infoPage(lang, slug)?.title ?? title));
   const graph = [
     {
       '@type': 'Organization',
@@ -43,13 +52,14 @@ export function ToolSchema({
       publisher,
     },
     {
-      '@type': hub
-        ? 'CollectionPage'
-        : slug === 'tool-info'
-          ? 'AboutPage'
-          : slug === 'tool-contact'
-            ? 'ContactPage'
-            : 'WebPage',
+      '@type':
+        library || hub
+          ? 'CollectionPage'
+          : slug === 'tool-info'
+            ? 'AboutPage'
+            : slug === 'tool-contact'
+              ? 'ContactPage'
+              : 'WebPage',
       '@id': url + '#page',
       name,
       description,
@@ -57,6 +67,33 @@ export function ToolSchema({
       url,
       isPartOf: site,
       ...(slug && { breadcrumb: { '@id': url + '#breadcrumb' } }),
+
+      ...(library && {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: guides.length,
+          itemListElement: guides.map((g, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: guideText[lang].pages[i].title,
+            url: base + pathFor(lang, g.slug),
+          })),
+        },
+      }),
+      ...(article && {
+        mainEntity: {
+          '@type': 'Article',
+          '@id': url + '#article',
+          mainEntityOfPage: { '@id': url + '#page' },
+          headline: name,
+          description,
+          inLanguage: lang,
+          author: publisher,
+          dateModified: guideUpdated,
+          publisher,
+          url,
+        },
+      }),
       ...(hub && {
         mainEntity: {
           '@type': 'ItemList',
@@ -96,6 +133,16 @@ export function ToolSchema({
                 name: 'autokca',
                 item: base + pathFor(lang),
               },
+              ...(article
+                ? [
+                    {
+                      '@type': 'ListItem',
+                      position: 2,
+                      name: heading,
+                      item: base + pathFor(lang, 'guides'),
+                    },
+                  ]
+                : []),
               ...(parent
                 ? [
                     {
@@ -108,7 +155,7 @@ export function ToolSchema({
                 : []),
               {
                 '@type': 'ListItem',
-                position: parent ? 3 : 2,
+                position: article || parent ? 3 : 2,
                 name,
                 item: url,
               },

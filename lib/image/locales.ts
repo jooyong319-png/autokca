@@ -1,3 +1,4 @@
+import { guides } from './guides';
 import { hubs } from './hubs';
 import { tools } from './catalog';
 export const names = {
@@ -19,6 +20,8 @@ export const slugs = [
   '',
   ...tools.map((t) => t.slug),
   ...infoSlugs,
+  'guides',
+  ...guides.map((g) => g.slug),
   ...hubs.map((h) => h.slug),
 ];
 export function pathFor(lang: Lang, slug = '') {
@@ -26,7 +29,7 @@ export function pathFor(lang: Lang, slug = '') {
 }
 export function route(path: string[] = []) {
   const lang = langs.find((l) => l !== 'en' && l === path[0]) ?? 'en';
-  const slug = path[lang === 'en' ? 0 : 1] ?? '';
+  const slug = path.slice(lang === 'en' ? 0 : 1).join('/');
   if (!slugs.includes(slug) || pathFor(lang, slug) !== '/' + path.join('/'))
     return null;
   return { lang, slug };

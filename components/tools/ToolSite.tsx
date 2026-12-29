@@ -10,6 +10,7 @@ import { ToolSchema } from './ToolSchema';
 import { infoSlugs } from '@/lib/image/locales';
 import { CategoryHub, Trail } from './CategoryHub';
 import { hubFor, parentHub } from '@/lib/image/hubs';
+import { GuidePage, GuideLinks } from './Guides';
 import { Gallery } from './Gallery';
 import dynamic from 'next/dynamic';
 const PdfStudio = dynamic(() => import('./PdfStudio'));
@@ -172,7 +173,9 @@ export default function ToolSite({
       </header>
       <main>
         {parent && t && <Trail hub={parent} lang={lang} tool={t} />}
-        {hub ? (
+        {slug === 'guides' || slug.startsWith('guides/') ? (
+          <GuidePage lang={lang} slug={slug} />
+        ) : hub ? (
           <CategoryHub hub={hub} lang={lang} />
         ) : info ? (
           <article className="guide info-page">
@@ -306,7 +309,9 @@ export default function ToolSite({
                 </details>
               </section>
             )}
+            {t && <GuideLinks lang={lang} tool={slug} />}
             <Gallery except={t?.id} lang={lang} />
+            {!t && <GuideLinks lang={lang} />}
           </>
         )}
       </main>
